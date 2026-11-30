@@ -55,14 +55,9 @@ function Runs({ runs, sources }: { runs: Run[]; sources: Sources }) {
           );
         }
         if (run.em) {
-          // The words a Variant or Correction differs by, italic in the book.
+          // Show wording differences in italics, as in the source book.
           return (
-            <mark
-              key={i}
-              className="bg-[#f3e2b8] text-inherit italic rounded-sm px-0.5"
-            >
-              {run.text}
-            </mark>
+            <em key={i}>{run.text}</em>
           );
         }
         if (run.strong) return <strong key={i}>{run.text}</strong>;
@@ -75,13 +70,17 @@ function Runs({ runs, sources }: { runs: Run[]; sources: Sources }) {
 function Citations({
   citations,
   sources,
+  inline = false,
 }: {
   citations: Citation[];
   sources: Sources;
+  inline?: boolean;
 }) {
   if (citations.length === 0) return null;
+  const Tag = inline ? "span" : "p";
   return (
-    <p className="text-xs text-branding-black/65 leading-relaxed">
+    <Tag className="text-xs text-branding-black/65 leading-relaxed">
+      {inline && "("}
       {citations.map((c, i) => (
         <Fragment key={i}>
           {i > 0 && "; "}
@@ -93,7 +92,8 @@ function Citations({
           {c.pages && ` ${c.pages}`}
         </Fragment>
       ))}
-    </p>
+      {inline && ")"}
+    </Tag>
   );
 }
 
@@ -184,16 +184,20 @@ export function ProverbCard({
           </h3>
           <ul className="space-y-2.5">
             {entry.variants.map((variant, i) => (
-              <li
-                key={i}
-                className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6"
-              >
+              <li key={i}>
                 <p className="min-w-0 text-base leading-relaxed text-branding-black/85 break-words">
                   <Runs runs={variant.text} sources={sources} />
+                  {variant.citations.length > 0 && (
+                    <>
+                      {" "}
+                      <Citations
+                        citations={variant.citations}
+                        sources={sources}
+                        inline
+                      />
+                    </>
+                  )}
                 </p>
-                <div className="sm:max-w-[45%] shrink-0 sm:text-right">
-                  <Citations citations={variant.citations} sources={sources} />
-                </div>
               </li>
             ))}
           </ul>
