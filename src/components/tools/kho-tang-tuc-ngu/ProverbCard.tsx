@@ -1,10 +1,19 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Check, Link2, Scan } from "lucide-react";
 import { Merriweather } from "next/font/google";
-import { Citation, LIST_PATH, ProverbEntry, Run, Sources } from "./data";
+import {
+  Citation,
+  citesVc,
+  fetchTuDienMatches,
+  LIST_PATH,
+  ProverbEntry,
+  Run,
+  Sources,
+  TuDienMatch,
+} from "./data";
 import { SourcePopover } from "./SourcePopover";
 
 const focusClass =
@@ -46,14 +55,9 @@ function Runs({ runs, sources }: { runs: Run[]; sources: Sources }) {
           );
         }
         if (run.em) {
-          // The words a Variant or Correction differs by, italic in the book.
+          // Show wording differences in italics, as in the source book.
           return (
-            <mark
-              key={i}
-              className="bg-[#f3e2b8] text-inherit italic rounded-sm px-0.5"
-            >
-              {run.text}
-            </mark>
+            <em key={i}>{run.text}</em>
           );
         }
         if (run.strong) return <strong key={i}>{run.text}</strong>;
@@ -66,13 +70,17 @@ function Runs({ runs, sources }: { runs: Run[]; sources: Sources }) {
 function Citations({
   citations,
   sources,
+  inline = false,
 }: {
   citations: Citation[];
   sources: Sources;
+  inline?: boolean;
 }) {
   if (citations.length === 0) return null;
+  const Tag = inline ? "span" : "p";
   return (
-    <p className="text-xs text-branding-black/65 leading-relaxed">
+    <Tag className="text-xs text-branding-black/65 leading-relaxed">
+      {inline && "("}
       {citations.map((c, i) => (
         <Fragment key={i}>
           {i > 0 && "; "}
@@ -84,7 +92,8 @@ function Citations({
           {c.pages && ` ${c.pages}`}
         </Fragment>
       ))}
-    </p>
+      {inline && ")"}
+    </Tag>
   );
 }
 
@@ -96,16 +105,35 @@ export function ProverbCard({
   entry,
   sources,
   onSeeAlso,
+  onTuDien,
   onOpenImage,
 }: {
   entry: ProverbEntry;
   sources: Sources;
   onSeeAlso: (anchor: string) => void;
+  onTuDien: (match: TuDienMatch) => void;
   onOpenImage: (entry: ProverbEntry) => void;
 }) {
   const t = useTranslations("Tools.ca-dao-tuc-ngu.kho-tang");
   const locale = useLocale();
   const [copied, setCopied] = useState(false);
+  const [tuDienMatches, setTuDienMatches] = useState<TuDienMatch[]>([]);
+
+  // Only an entry citing VC can have a Từ điển Match, so only it downloads them.
+  useEffect(() => {
+    setTuDienMatches([]);
+    if (!citesVc(entry)) return;
+    let cancelled = false;
+    fetchTuDienMatches()
+      .then((matches) => {
+        if (!cancelled) setTuDienMatches(matches[entry.anchor] ?? []);
+      })
+      // Without the matches the card simply shows no links.
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [entry]);
 
   const copyLink = async () => {
     const url = `${window.location.origin}/${locale}${LIST_PATH}#${entry.anchor}`;
@@ -156,16 +184,20 @@ export function ProverbCard({
           </h3>
           <ul className="space-y-2.5">
             {entry.variants.map((variant, i) => (
-              <li
-                key={i}
-                className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-6"
-              >
+              <li key={i}>
                 <p className="min-w-0 text-base leading-relaxed text-branding-black/85 break-words">
                   <Runs runs={variant.text} sources={sources} />
+                  {variant.citations.length > 0 && (
+                    <>
+                      {" "}
+                      <Citations
+                        citations={variant.citations}
+                        sources={sources}
+                        inline
+                      />
+                    </>
+                  )}
                 </p>
-                <div className="sm:max-w-[45%] shrink-0 sm:text-right">
-                  <Citations citations={variant.citations} sources={sources} />
-                </div>
               </li>
             ))}
           </ul>
@@ -213,6 +245,18 @@ export function ProverbCard({
             <Citations citations={entry.citations} sources={sources} />
           </div>
         )}
+        {tuDienMatches.map((match) => (
+          <button
+            key={match.id}
+            type="button"
+            onClick={() => onTuDien(match)}
+            className={`mt-1 self-start text-left text-sm text-[#956319] underline underline-offset-2 hover:text-branding-black ${focusClass}`}
+          >
+            {match.kind === "approximate"
+              ? t("tu-dien-link-approximate")
+              : t("tu-dien-link")}
+          </button>
+        ))}
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-branding-black/65">
           <span>
             {entry.letter}.{entry.number}
@@ -243,6 +287,10 @@ export function ProverbCard({
                 <Link2 className="h-4 w-4" aria-hidden />
               )}
             </button>
+            {/* Announces the copy, since the button's new label is not read out. */}
+            <span role="status" className="sr-only">
+              {copied ? t("copied") : ""}
+            </span>
           </div>
         </div>
       </footer>

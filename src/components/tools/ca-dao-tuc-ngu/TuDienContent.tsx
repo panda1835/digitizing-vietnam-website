@@ -1,19 +1,13 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
-import {
-  Search,
-  Loader2,
-  X,
-  Maximize2,
-  ExternalLink,
-  ChevronDown,
-} from "lucide-react";
+import { Search, Loader2, X, ExternalLink, ChevronDown } from "lucide-react";
 import { Merriweather } from "next/font/google";
-import MiniSearch from "minisearch";
-import Image from "next/image";
 import { ScanLightbox } from "@/components/common/ScanLightbox";
+import { TuDienEntryCard } from "./TuDienEntryCard";
+import { TU_DIEN_ALPHABET, tuDienScanUrl } from "@/lib/dictionaries/tu-dien";
+import { useTuDienBrowser } from "./useTuDienBrowser";
 
 const merriweather = Merriweather({
   weight: ["300", "400", "700"],
@@ -26,263 +20,26 @@ export function TuDienContent({ locale }: { locale: string }) {
   // Guide state
   const [isGuideOpen, setIsGuideOpen] = useState(true);
 
-  // Client-side search and browse states
-  const [searchIndex, setSearchIndex] = useState<any[] | null>(null);
-  const [miniSearch, setMiniSearch] = useState<MiniSearch | null>(null);
-  const [searchLoading, setSearchLoading] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [searchResults, setSearchResults] = useState<any[]>([]);
-
-  // Category filter
-  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
-
-  // Alphabet browsing state
-  const [selectedLetter, setSelectedLetter] = useState<string>("A");
-  const [letterEntries, setLetterEntries] = useState<Record<string, any[]>>({});
-  const [letterLoading, setLetterLoading] = useState(false);
-
-  // Pagination state
-  const [visibleCount, setVisibleCount] = useState<number>(10);
+  const {
+    searchQuery,
+    searchLoading,
+    letterLoading,
+    selectedCategory,
+    setSelectedCategory,
+    selectedLetter,
+    visibleCount,
+    setVisibleCount,
+    highlightedId,
+    currentEntries,
+    detailsMap,
+    handleSearch,
+    handleLetterClick,
+    cancelHashLanding,
+  } = useTuDienBrowser();
 
   // Lightbox state
   const [activeScanId, setActiveScanId] = useState<string | null>(null);
   const closeLightbox = useCallback(() => setActiveScanId(null), []);
-
-  const ALPHABET = [
-    "A",
-    "B",
-    "C",
-    "D",
-    "Đ",
-    "E",
-    "G",
-    "H",
-    "I",
-    "K",
-    "L",
-    "M",
-    "N",
-    "O",
-    "P",
-    "Q",
-    "R",
-    "S",
-    "T",
-    "U",
-    "V",
-    "X",
-    "Y",
-  ];
-
-  // Helper to normalize the first character of the poem
-  const getCleanFirstChar = (poemText: string): string => {
-    const cleaned = poemText.replace(/^['"\s]+/, "");
-    if (!cleaned) return "A";
-    const char = cleaned.charAt(0).toUpperCase();
-    return char === "Đ" ? "Đ" : char;
-  };
-
-  // Helper to clean category text
-  const cleanCategory = (cat?: string) => {
-    if (!cat) return "";
-    return cat.replace(/[()]/g, "").trim().toUpperCase();
-  };
-
-  // In-flight fetch cache to prevent concurrent duplicate network calls
-  const letterPromisesRef = useRef<Record<string, Promise<any[]> | undefined>>(
-    {}
-  );
-
-  // Fetch partitioned letters JSON data
-  const fetchLetter = async (letter: string) => {
-    const baseFile = letter === "Đ" ? "D" : letter;
-    if (letterEntries[baseFile]) return letterEntries[baseFile];
-    const cachedPromise = letterPromisesRef.current[baseFile];
-    if (cachedPromise) return cachedPromise;
-
-    setLetterLoading(true);
-    const promise = (async () => {
-      try {
-        const res = await fetch(
-          `/data/ca-dao-tuc-ngu/letters/${baseFile}.json`
-        );
-        if (res.ok) {
-          const data = await res.json();
-          setLetterEntries((prev) => ({ ...prev, [baseFile]: data }));
-          setLetterLoading(false);
-          return data;
-        }
-      } catch (e) {
-        console.error("Error loading letter data:", e);
-      }
-      // If failed, clear cache entry so it can be retried
-      delete letterPromisesRef.current[baseFile];
-      setLetterLoading(false);
-      return [];
-    })();
-
-    letterPromisesRef.current[baseFile] = promise;
-    return promise;
-  };
-
-  // Load and compile search index
-  const loadSearchIndex = async () => {
-    if (miniSearch) return miniSearch;
-    setSearchLoading(true);
-    try {
-      const res = await fetch("/data/ca-dao-tuc-ngu/search-index.json");
-      if (res.ok) {
-        const data = await res.json();
-        setSearchIndex(data);
-        const ms = new MiniSearch({
-          fields: ["poem"], // Search only by poem text
-          storeFields: ["id", "poem", "category", "letter"],
-          searchOptions: {
-            prefix: true,
-            fuzzy: 0.2,
-          },
-        });
-        ms.addAll(data);
-        setMiniSearch(ms);
-        setSearchLoading(false);
-        return ms;
-      }
-    } catch (e) {
-      console.error("Error loading search index:", e);
-    }
-    setSearchLoading(false);
-    return null;
-  };
-
-  // Execute full-text search
-  const handleSearch = async (query: string) => {
-    setSearchQuery(query);
-    setVisibleCount(10); // Reset page count
-
-    if (!query.trim()) {
-      setSearchResults([]);
-      return;
-    }
-
-    let ms = miniSearch;
-    if (!ms) {
-      ms = await loadSearchIndex();
-    }
-    if (ms) {
-      const results = ms.search(query);
-      setSearchResults(results);
-    }
-  };
-
-  // Handle letter filter click
-  const handleLetterClick = (letter: string) => {
-    setSearchQuery("");
-    setSelectedLetter(letter);
-    setVisibleCount(10);
-    fetchLetter(letter);
-  };
-
-  // Load the initial letter chunk 'A'
-  useEffect(() => {
-    fetchLetter("A");
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Load missing explanation details for paginated results (especially during global search)
-  const [detailsMap, setDetailsMap] = useState<Record<string, any>>({});
-
-  // Filter & Resolve entries to display based on active letter/search and categories
-  const currentEntries = useMemo(() => {
-    let list: any[] = [];
-
-    if (searchQuery.trim()) {
-      list = searchResults;
-    } else {
-      const baseFile = selectedLetter === "Đ" ? "D" : selectedLetter;
-      const rawEntries = letterEntries[baseFile] || [];
-
-      // Separate D and Đ filter
-      if (selectedLetter === "D") {
-        list = rawEntries.filter((e) => getCleanFirstChar(e.poem) === "D");
-      } else if (selectedLetter === "Đ") {
-        list = rawEntries.filter((e) => getCleanFirstChar(e.poem) === "Đ");
-      } else {
-        list = rawEntries;
-      }
-    }
-
-    // Filter by Category
-    if (selectedCategory !== "ALL") {
-      list = list.filter((e) => {
-        const cat = e.category || detailsMap[e.id]?.category;
-        return cleanCategory(cat).includes(selectedCategory);
-      });
-    }
-
-    return list;
-  }, [
-    searchQuery,
-    searchResults,
-    selectedLetter,
-    letterEntries,
-    selectedCategory,
-    detailsMap,
-  ]);
-
-  useEffect(() => {
-    const loadDetails = async () => {
-      const neededEntries = currentEntries.slice(0, visibleCount);
-
-      // Determine unique letters we need to fetch
-      const missingLetters = Array.from(
-        new Set(
-          neededEntries
-            .filter((entry) => !entry.explanation && !detailsMap[entry.id])
-            .map((entry) => entry.letter)
-            .filter(Boolean)
-        )
-      );
-
-      if (missingLetters.length === 0) return;
-
-      // Fetch all missing letters in parallel (deduplicated by letterPromisesRef)
-      const dataArrays = await Promise.all(
-        missingLetters.map((l) => fetchLetter(l))
-      );
-
-      // Map letter files by their key for fast lookup
-      const loadedMap: Record<string, any[]> = {};
-      missingLetters.forEach((letter, index) => {
-        const baseFile = letter === "Đ" ? "D" : letter;
-        loadedMap[baseFile] = dataArrays[index];
-      });
-
-      const updatedDetails = { ...detailsMap };
-      let changed = false;
-
-      for (const entry of neededEntries) {
-        if (!entry.explanation && !updatedDetails[entry.id]) {
-          const baseFile = entry.letter;
-          if (baseFile) {
-            const letterData =
-              letterEntries[baseFile] || loadedMap[baseFile] || [];
-            const found = letterData.find((d: any) => d.id === entry.id);
-            if (found) {
-              updatedDetails[entry.id] = found;
-              changed = true;
-            }
-          }
-        }
-      }
-
-      if (changed) {
-        setDetailsMap(updatedDetails);
-      }
-    };
-
-    loadDetails();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentEntries, visibleCount]);
 
   const focusClass =
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-branding-brown";
@@ -370,6 +127,7 @@ export function TuDienContent({ locale }: { locale: string }) {
               aria-label={locale === "vi" ? "Phân loại" : "Category"}
               value={selectedCategory}
               onChange={(e) => {
+                cancelHashLanding();
                 setSelectedCategory(e.target.value);
                 setVisibleCount(10);
               }}
@@ -450,7 +208,7 @@ export function TuDienContent({ locale }: { locale: string }) {
           }
           className="w-full flex flex-wrap gap-2 py-4 border-y border-branding-black/10"
         >
-          {ALPHABET.map((letter) => {
+          {TU_DIEN_ALPHABET.map((letter) => {
             const isActive = selectedLetter === letter && !searchQuery;
             return (
               <button
@@ -490,78 +248,18 @@ export function TuDienContent({ locale }: { locale: string }) {
             currentEntries.slice(0, visibleCount).map((entry) => {
               // Resolve full details object (since index list doesn't have explanations)
               const detail = entry.explanation ? entry : detailsMap[entry.id];
-              const hasDetails = !!detail;
 
               return (
-                <article
+                <TuDienEntryCard
                   key={entry.id}
-                  className="bg-white/90 p-5 sm:p-6 rounded-xl border border-branding-black/10 flex flex-col md:flex-row gap-6 lg:gap-8 items-stretch"
-                >
-                  {/* Left Side: Content */}
-                  <div className="min-w-0 flex-1 flex flex-col gap-4">
-                    <div>
-                      <span className="inline-block px-2.5 py-1 text-xs font-medium rounded-md bg-branding-brown/10 text-[#805516]">
-                        {cleanCategory(detail?.category || entry.category)}
-                      </span>
-                    </div>
-
-                    {/* Poem text */}
-                    <h3
-                      className={`${merriweather.className} text-lg md:text-xl text-branding-black whitespace-pre-line break-words leading-[1.7] md:leading-[1.7]`}
-                    >
-                      {entry.poem}
-                    </h3>
-
-                    {/* Meaning & Explanation text */}
-                    <div className="border-t border-branding-black/10 pt-4 flex flex-col gap-2">
-                      {hasDetails ? (
-                        <p className="text-base text-branding-black/75 leading-relaxed whitespace-pre-line break-words max-w-prose">
-                          {detail.explanation}
-                        </p>
-                      ) : (
-                        <div className="flex items-center gap-2 py-4">
-                          <Loader2 className="animate-spin h-4 w-4 text-branding-brown" />
-                          <span className="text-xs text-branding-black/65">
-                            {locale === "vi"
-                              ? "Đang tải nghĩa giải thích..."
-                              : "Loading the explanation..."}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Right Side: Cropped Page Scan (Whole element clickable) */}
-                  <button
-                    type="button"
-                    aria-label={`${
-                      locale === "vi" ? "Xem bản quét" : "View scan"
-                    }: ${entry.poem}`}
-                    onClick={() => setActiveScanId(entry.id)}
-                    className={`w-full md:w-[32%] min-h-[240px] flex-shrink-0 border border-branding-black/10 rounded-lg overflow-hidden bg-branding-gray/50 flex items-center justify-center relative group cursor-zoom-in ${focusClass}`}
-                  >
-                    <Image
-                      src={`https://iiif.digitizingvietnam.com/iiif/2/tu-dien-thanh-ngu-tuc-ngu-ca-dao-viet-nam/output-folder/${entry.id}.png/full/full/0/default.jpg`}
-                      alt={
-                        locale === "vi"
-                          ? "Bản quét trang sách gốc"
-                          : "Scan of the original book page"
-                      }
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-contain"
-                      loading="lazy"
-                    />
-
-                    {/* Maximize zoom overlay */}
-                    <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                      <span className="px-4 py-2 bg-white/95 text-branding-black text-xs font-bold rounded-lg shadow-md flex items-center gap-1.5">
-                        <Maximize2 className="h-3.5 w-3.5" />
-                        {locale === "vi" ? "Xem phóng to" : "View larger"}
-                      </span>
-                    </div>
-                  </button>
-                </article>
+                  id={entry.id}
+                  poem={entry.poem}
+                  category={detail?.category || entry.category}
+                  explanation={detail ? detail.explanation ?? "" : undefined}
+                  locale={locale}
+                  highlighted={entry.id === highlightedId}
+                  onOpenScan={setActiveScanId}
+                />
               );
             })}
 
@@ -594,7 +292,7 @@ export function TuDienContent({ locale }: { locale: string }) {
       {/* Enlarged original scan */}
       {activeScanId && (
         <ScanLightbox
-          src={`https://iiif.digitizingvietnam.com/iiif/2/tu-dien-thanh-ngu-tuc-ngu-ca-dao-viet-nam/output-folder/${activeScanId}.png/full/full/0/default.jpg`}
+          src={tuDienScanUrl(activeScanId)}
           alt={locale === "vi" ? "Bản quét phóng to" : "Enlarged scan"}
           onClose={closeLightbox}
         />
