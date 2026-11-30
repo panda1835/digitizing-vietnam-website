@@ -484,6 +484,16 @@
         "prop_oral_desc": "In the past, word of mouth was the only common channel. Today, although literacy is higher and written records exist, oral transmission still continues naturally alongside them, showing its enduring vitality."
       },
       "kho-tang": {
+        "seo": {
+          "intro": {
+            "title": "Treasury of Vietnamese Proverbs: Introduction",
+            "description": "Explore the Treasury of Vietnamese Proverbs. Read the book’s introduction, abbreviations and editorial notes, then browse its Vietnamese texts by letter or topic."
+          },
+          "lookup": {
+            "title": "Treasury of Vietnamese Proverbs: Search & Browse",
+            "description": "Search Vietnamese proverbs by keyword, letter, topic and source. Read notes, compare variant wording and view scans of the original book. Texts are in Vietnamese."
+          }
+        },
         "title": "Treasury of Vietnamese Proverbs",
         "intro-subtitle": "The book's introduction, list of abbreviations and editorial notes, to read before you look up the proverbs. The book's text is in Vietnamese.",
         "list-title": "Look up proverbs",
