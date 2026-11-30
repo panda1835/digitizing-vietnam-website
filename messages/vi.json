@@ -485,6 +485,16 @@
         "prop_oral_desc": "Trước đây, truyền miệng là con đường phổ biến duy nhất. Ngày nay, dù dân trí cao hơn và có văn bản ghi chép, tính chất truyền miệng vẫn song hành tự nhiên, thể hiện sức sống bền bỉ."
       },
       "kho-tang": {
+        "seo": {
+          "intro": {
+            "title": "Kho tàng tục ngữ người Việt",
+            "description": "Khám phá Kho tàng tục ngữ người Việt: đọc lời giới thiệu, bảng chữ tắt và phàm lệ biên soạn, cùng công cụ tra cứu tục ngữ theo chữ cái và chủ đề."
+          },
+          "lookup": {
+            "title": "Tra cứu Kho tàng tục ngữ người Việt",
+            "description": "Tra cứu tục ngữ người Việt theo từ khóa, chữ cái, chủ đề và nguồn trích dẫn. Đọc chú thích, đối chiếu bản khác và xem bản quét sách gốc."
+          }
+        },
         "title": "Kho tàng Tục ngữ Người Việt",
         "intro-subtitle": "Lời giới thiệu, bảng chữ tắt và phàm lệ biên soạn của bộ sách, trước khi bạn tra cứu các câu tục ngữ.",
         "list-title": "Tra cứu tục ngữ",

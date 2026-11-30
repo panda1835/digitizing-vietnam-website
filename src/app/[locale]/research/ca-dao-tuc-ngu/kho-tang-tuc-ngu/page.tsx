@@ -1,14 +1,15 @@
-import { Metadata } from "next";
+import { getKhoTangMetadata } from "./metadata";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/common/PageHeader";
 import { IntroContent } from "@/components/tools/kho-tang-tuc-ngu/IntroContent";
 import { routing } from "@/i18n/routing";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
-  return {
-    title: `${t("Tools.ca-dao-tuc-ngu.kho-tang.title")} | Digitizing Việt Nam`,
-  };
+export function generateMetadata({
+  params: { locale },
+}: {
+  params: { locale: string };
+}) {
+  return getKhoTangMetadata(locale, "intro");
 }
 
 // Prerendered, so intro.md is read from disk at build time only.

@@ -1,16 +1,15 @@
+import { getKhoTangMetadata } from "../metadata";
 import { Suspense } from "react";
-import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/common/PageHeader";
 import { TraCuuContent } from "@/components/tools/kho-tang-tuc-ngu/TraCuuContent";
 
-export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations();
-  return {
-    title: `${t("Tools.ca-dao-tuc-ngu.kho-tang.list-title")} | ${t(
-      "Tools.ca-dao-tuc-ngu.kho-tang.title"
-    )} | Digitizing Việt Nam`,
-  };
+export function generateMetadata({
+  params: { locale },
+}: {
+  params: { locale: string };
+}) {
+  return getKhoTangMetadata(locale, "lookup");
 }
 
 export default async function KhoTangTraCuuPage({
