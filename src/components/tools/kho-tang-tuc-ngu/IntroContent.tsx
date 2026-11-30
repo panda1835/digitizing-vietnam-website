@@ -136,13 +136,11 @@ export function IntroContent({
   enterAlphabetLabel,
   enterTopicsLabel,
   tocLabel,
-  progressLabel,
 }: {
   enterLabel: string;
   enterAlphabetLabel: string;
   enterTopicsLabel: string;
   tocLabel: string;
-  progressLabel: string;
 }) {
   const intro = readIntro();
   // Second-level headings, each with the third-level headings under it.
@@ -261,13 +259,8 @@ export function IntroContent({
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="lg:hidden">
-          <EnterButton label={enterLabel} />
-        </div>
-        <p className="text-sm leading-relaxed text-branding-black/65">
-          {progressLabel}
-        </p>
+      <div className="lg:hidden">
+        <EnterButton label={enterLabel} />
       </div>
       <div className="flex flex-col lg:flex-row gap-6 xl:gap-8 items-start">
         {/* On desktop the enter button rides along with the sticky TOC. */}

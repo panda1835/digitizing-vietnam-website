@@ -13,15 +13,7 @@ const merriweather = Merriweather({
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-branding-brown";
 
-/** The cropped scan of a Từ điển Entry on its book page. */
-export const tuDienScanUrl = (id: string) =>
-  `https://iiif.digitizingvietnam.com/iiif/2/tu-dien-thanh-ngu-tuc-ngu-ca-dao-viet-nam/output-folder/${id}.png/full/full/0/default.jpg`;
-
-// Helper to clean category text
-export const cleanCategory = (cat?: string) => {
-  if (!cat) return "";
-  return cat.replace(/[()]/g, "").trim().toUpperCase();
-};
+import { cleanCategory, tuDienScanUrl } from "@/lib/dictionaries/tu-dien";
 
 /**
  * One Từ điển Entry: category, poem and explanation beside its scan. Shown on

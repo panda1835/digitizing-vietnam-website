@@ -1,39 +1,18 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
-import {
-  Search,
-  Loader2,
-  X,
-  ExternalLink,
-  ChevronDown,
-} from "lucide-react";
+import { Search, Loader2, X, ExternalLink, ChevronDown } from "lucide-react";
 import { Merriweather } from "next/font/google";
-import MiniSearch from "minisearch";
 import { ScanLightbox } from "@/components/common/ScanLightbox";
-import { cleanCategory, tuDienScanUrl, TuDienEntryCard } from "./TuDienEntryCard";
+import { TuDienEntryCard } from "./TuDienEntryCard";
+import { TU_DIEN_ALPHABET, tuDienScanUrl } from "@/lib/dictionaries/tu-dien";
+import { useTuDienBrowser } from "./useTuDienBrowser";
 
 const merriweather = Merriweather({
   weight: ["300", "400", "700"],
   subsets: ["vietnamese"],
 });
-
-// Helper to normalize the first character of the poem
-const getCleanFirstChar = (poemText: string): string => {
-  const cleaned = poemText.replace(/^['"\s]+/, "");
-  if (!cleaned) return "A";
-  const char = cleaned.charAt(0).toUpperCase();
-  return char === "Đ" ? "Đ" : char;
-};
-
-// Entries of one letter file shown under a letter (D and Đ share a file)
-const entriesForLetter = (rawEntries: any[], letter: string) => {
-  if (letter === "D" || letter === "Đ") {
-    return rawEntries.filter((e) => getCleanFirstChar(e.poem) === letter);
-  }
-  return rawEntries;
-};
 
 export function TuDienContent({ locale }: { locale: string }) {
   const t = useTranslations("Tools.ca-dao-tuc-ngu.tu-dien");
@@ -41,309 +20,26 @@ export function TuDienContent({ locale }: { locale: string }) {
   // Guide state
   const [isGuideOpen, setIsGuideOpen] = useState(true);
 
-  // Client-side search and browse states
-  const [searchIndex, setSearchIndex] = useState<any[] | null>(null);
-  const [miniSearch, setMiniSearch] = useState<MiniSearch | null>(null);
-  const [searchLoading, setSearchLoading] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [searchResults, setSearchResults] = useState<any[]>([]);
-
-  // Category filter
-  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
-
-  // Alphabet browsing state
-  const [selectedLetter, setSelectedLetter] = useState<string>("A");
-  const [letterEntries, setLetterEntries] = useState<Record<string, any[]>>({});
-  const [letterLoading, setLetterLoading] = useState(false);
-
-  // Pagination state
-  const [visibleCount, setVisibleCount] = useState<number>(10);
-
-  // Entry linked from the URL hash (#<id>), ringed until the reader changes
-  // the letter, search or category
-  const [highlightedId, setHighlightedId] = useState<string | null>(null);
-  const pendingScrollIdRef = useRef<string | null>(null);
-  // Bumped by reader actions so an in-flight hash landing doesn't override them
-  const landingTokenRef = useRef(0);
+  const {
+    searchQuery,
+    searchLoading,
+    letterLoading,
+    selectedCategory,
+    setSelectedCategory,
+    selectedLetter,
+    visibleCount,
+    setVisibleCount,
+    highlightedId,
+    currentEntries,
+    detailsMap,
+    handleSearch,
+    handleLetterClick,
+    cancelHashLanding,
+  } = useTuDienBrowser();
 
   // Lightbox state
   const [activeScanId, setActiveScanId] = useState<string | null>(null);
   const closeLightbox = useCallback(() => setActiveScanId(null), []);
-
-  const ALPHABET = [
-    "A",
-    "B",
-    "C",
-    "D",
-    "Đ",
-    "E",
-    "G",
-    "H",
-    "I",
-    "K",
-    "L",
-    "M",
-    "N",
-    "O",
-    "P",
-    "Q",
-    "R",
-    "S",
-    "T",
-    "U",
-    "V",
-    "X",
-    "Y",
-  ];
-
-  // In-flight fetch cache to prevent concurrent duplicate network calls
-  const letterPromisesRef = useRef<Record<string, Promise<any[]> | undefined>>(
-    {}
-  );
-
-  // Fetch partitioned letters JSON data
-  const fetchLetter = async (letter: string) => {
-    const baseFile = letter === "Đ" ? "D" : letter;
-    if (letterEntries[baseFile]) return letterEntries[baseFile];
-    const cachedPromise = letterPromisesRef.current[baseFile];
-    if (cachedPromise) return cachedPromise;
-
-    setLetterLoading(true);
-    const promise = (async () => {
-      try {
-        const res = await fetch(
-          `/data/ca-dao-tuc-ngu/letters/${baseFile}.json`
-        );
-        if (res.ok) {
-          const data = await res.json();
-          setLetterEntries((prev) => ({ ...prev, [baseFile]: data }));
-          setLetterLoading(false);
-          return data;
-        }
-      } catch (e) {
-        console.error("Error loading letter data:", e);
-      }
-      // If failed, clear cache entry so it can be retried
-      delete letterPromisesRef.current[baseFile];
-      setLetterLoading(false);
-      return [];
-    })();
-
-    letterPromisesRef.current[baseFile] = promise;
-    return promise;
-  };
-
-  // Load and compile search index
-  const loadSearchIndex = async () => {
-    if (miniSearch) return miniSearch;
-    setSearchLoading(true);
-    try {
-      const res = await fetch("/data/ca-dao-tuc-ngu/search-index.json");
-      if (res.ok) {
-        const data = await res.json();
-        setSearchIndex(data);
-        const ms = new MiniSearch({
-          fields: ["poem"], // Search only by poem text
-          storeFields: ["id", "poem", "category", "letter"],
-          searchOptions: {
-            prefix: true,
-            fuzzy: 0.2,
-          },
-        });
-        ms.addAll(data);
-        setMiniSearch(ms);
-        setSearchLoading(false);
-        return ms;
-      }
-    } catch (e) {
-      console.error("Error loading search index:", e);
-    }
-    setSearchLoading(false);
-    return null;
-  };
-
-  const cancelHashLanding = () => {
-    landingTokenRef.current++;
-    pendingScrollIdRef.current = null;
-    setHighlightedId(null);
-  };
-
-  // Execute full-text search
-  const handleSearch = async (query: string) => {
-    cancelHashLanding();
-    setSearchQuery(query);
-    setVisibleCount(10); // Reset page count
-
-    if (!query.trim()) {
-      setSearchResults([]);
-      return;
-    }
-
-    let ms = miniSearch;
-    if (!ms) {
-      ms = await loadSearchIndex();
-    }
-    if (ms) {
-      const results = ms.search(query);
-      setSearchResults(results);
-    }
-  };
-
-  // Handle letter filter click
-  const handleLetterClick = (letter: string) => {
-    cancelHashLanding();
-    setSearchQuery("");
-    setSelectedLetter(letter);
-    setVisibleCount(10);
-    fetchLetter(letter);
-  };
-
-  // Show the entry whose id is the URL hash: clear filters, select its letter,
-  // show enough entries to include it, then scroll to and ring it. Returns
-  // false when the id isn't in the data (or the reader acted first), so the
-  // caller falls back to the default view.
-  const landOnEntry = async (id: string) => {
-    const token = ++landingTokenRef.current;
-    const ms = await loadSearchIndex();
-    const fields = ms?.getStoredFields(id);
-    if (!fields || token !== landingTokenRef.current) return false;
-
-    const poem = String(fields.poem ?? "");
-    const fileLetter = String(fields.letter ?? "");
-    // Letter files file Đ under D; other letters keep their accented
-    // initials (Ă, Ô…) in the plain letter's file
-    const letter = fileLetter === "D" ? getCleanFirstChar(poem) : fileLetter;
-    if (!ALPHABET.includes(letter)) return false;
-
-    setSearchQuery("");
-    setSearchResults([]);
-    setSelectedCategory("ALL");
-    setSelectedLetter(letter);
-
-    const rawEntries = await fetchLetter(letter);
-    if (token !== landingTokenRef.current) return true;
-    const index = entriesForLetter(rawEntries, letter).findIndex(
-      (e) => e.id === id
-    );
-    if (index === -1) return true;
-
-    setVisibleCount(Math.max(10, index + 1));
-    setHighlightedId(id);
-    pendingScrollIdRef.current = id;
-    return true;
-  };
-
-  // Land on the hash's entry, or load the initial letter chunk 'A'
-  useEffect(() => {
-    let id = "";
-    try {
-      id = decodeURIComponent(window.location.hash.slice(1));
-    } catch {
-      // Malformed hash: show the default view
-    }
-    (async () => {
-      if (id && (await landOnEntry(id))) return;
-      fetchLetter("A");
-    })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  // Load missing explanation details for paginated results (especially during global search)
-  const [detailsMap, setDetailsMap] = useState<Record<string, any>>({});
-
-  // Filter & Resolve entries to display based on active letter/search and categories
-  const currentEntries = useMemo(() => {
-    let list: any[] = [];
-
-    if (searchQuery.trim()) {
-      list = searchResults;
-    } else {
-      const baseFile = selectedLetter === "Đ" ? "D" : selectedLetter;
-      list = entriesForLetter(letterEntries[baseFile] || [], selectedLetter);
-    }
-
-    // Filter by Category
-    if (selectedCategory !== "ALL") {
-      list = list.filter((e) => {
-        const cat = e.category || detailsMap[e.id]?.category;
-        return cleanCategory(cat).includes(selectedCategory);
-      });
-    }
-
-    return list;
-  }, [
-    searchQuery,
-    searchResults,
-    selectedLetter,
-    letterEntries,
-    selectedCategory,
-    detailsMap,
-  ]);
-
-  useEffect(() => {
-    const loadDetails = async () => {
-      const neededEntries = currentEntries.slice(0, visibleCount);
-
-      // Determine unique letters we need to fetch
-      const missingLetters = Array.from(
-        new Set(
-          neededEntries
-            .filter((entry) => !entry.explanation && !detailsMap[entry.id])
-            .map((entry) => entry.letter)
-            .filter(Boolean)
-        )
-      );
-
-      if (missingLetters.length === 0) return;
-
-      // Fetch all missing letters in parallel (deduplicated by letterPromisesRef)
-      const dataArrays = await Promise.all(
-        missingLetters.map((l) => fetchLetter(l))
-      );
-
-      // Map letter files by their key for fast lookup
-      const loadedMap: Record<string, any[]> = {};
-      missingLetters.forEach((letter, index) => {
-        const baseFile = letter === "Đ" ? "D" : letter;
-        loadedMap[baseFile] = dataArrays[index];
-      });
-
-      const updatedDetails = { ...detailsMap };
-      let changed = false;
-
-      for (const entry of neededEntries) {
-        if (!entry.explanation && !updatedDetails[entry.id]) {
-          const baseFile = entry.letter;
-          if (baseFile) {
-            const letterData =
-              letterEntries[baseFile] || loadedMap[baseFile] || [];
-            const found = letterData.find((d: any) => d.id === entry.id);
-            if (found) {
-              updatedDetails[entry.id] = found;
-              changed = true;
-            }
-          }
-        }
-      }
-
-      if (changed) {
-        setDetailsMap(updatedDetails);
-      }
-    };
-
-    loadDetails();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentEntries, visibleCount]);
-
-  // Scroll the hash's entry into view once it has rendered
-  useEffect(() => {
-    const id = pendingScrollIdRef.current;
-    if (!id || letterLoading || searchLoading) return;
-    const el = document.getElementById(id);
-    if (!el) return;
-    pendingScrollIdRef.current = null;
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, [highlightedId, currentEntries, visibleCount, letterLoading, searchLoading]);
 
   const focusClass =
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-branding-brown";
@@ -512,7 +208,7 @@ export function TuDienContent({ locale }: { locale: string }) {
           }
           className="w-full flex flex-wrap gap-2 py-4 border-y border-branding-black/10"
         >
-          {ALPHABET.map((letter) => {
+          {TU_DIEN_ALPHABET.map((letter) => {
             const isActive = selectedLetter === letter && !searchQuery;
             return (
               <button

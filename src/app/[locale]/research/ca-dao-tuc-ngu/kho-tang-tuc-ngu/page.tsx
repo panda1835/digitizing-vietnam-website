@@ -2,11 +2,6 @@ import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { PageHeader } from "@/components/common/PageHeader";
 import { IntroContent } from "@/components/tools/kho-tang-tuc-ngu/IntroContent";
-import {
-  AVAILABLE_LETTERS,
-  EXPORTED_PARTS,
-  TOTAL_PARTS,
-} from "@/components/tools/kho-tang-tuc-ngu/data";
 import { routing } from "@/i18n/routing";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -54,13 +49,6 @@ export default async function KhoTangTucNguPage({
             )}
             enterTopicsLabel={t("Tools.ca-dao-tuc-ngu.kho-tang.enter-topics")}
             tocLabel={t("Tools.ca-dao-tuc-ngu.kho-tang.toc")}
-            progressLabel={t("Tools.ca-dao-tuc-ngu.kho-tang.progress", {
-              parts: EXPORTED_PARTS,
-              total: TOTAL_PARTS,
-              letters: `${AVAILABLE_LETTERS[0]}–${
-                AVAILABLE_LETTERS[AVAILABLE_LETTERS.length - 1]
-              }`,
-            })}
           />
         </div>
       </div>
