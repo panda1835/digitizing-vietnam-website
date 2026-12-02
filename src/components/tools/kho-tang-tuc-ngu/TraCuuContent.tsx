@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowLeft, Loader2, Search, SlidersHorizontal, X } from "lucide-react";
-import { Merriweather } from "next/font/google";
+import { merriweather } from "@/fonts/merriweather";
 import { Link } from "@/i18n/routing";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { ScanLightbox } from "@/components/common/ScanLightbox";
@@ -15,10 +15,6 @@ import { useProverbFilters } from "./useProverbFilters";
 import { useProverbBrowser } from "./useProverbBrowser";
 import { useEntryNavigation } from "./useEntryNavigation";
 import { INTRO_PATH, ProverbEntry, entryImageUrl } from "./data";
-const merriweather = Merriweather({
-  weight: ["300", "400", "700"],
-  subsets: ["vietnamese"],
-});
 const focusClass =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-branding-brown";
 const PAGE_SIZE = 10;
