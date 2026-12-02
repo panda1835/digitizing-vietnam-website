@@ -1,0 +1,51 @@
+# Bibliography
+
+## III. Manuscript Materials
+
+- *Folktales and Introductory Notes* (Mạnh Sào Quan).
+- *Nghệ-an Provincial Reports*, Nôm manuscripts in the Social Sciences Library, Hanoi, shelf marks VNv. 19–VNv. 55 and VNv. 1826–VNv. 1830.
+- Principally the following reports:
+- Report of An-trạch hamlet, Giang-triều commune
+- Report of Bùi-ngọa hamlet
+- Report of Cát-ngạn hamlet
+- Report of Chính-đích hamlet, Mỹ-lợi commune
+- Report of Điển-lễ hamlet
+- Report of Đức-mỹ commune
+- Report of Hoàng-nghĩa commune
+- Report of Hoàng-tràng commune
+- Report of Hướng-dương hamlet
+- Report of Hữu-lập, Vĩnh-lại, and Nhiêu-hợp settlements
+- Report of Ngọc-sơn hamlet, Xuân-lâm commune
+- Report of Quang-lãng hamlet
+- Report of Quỳ-dương canton
+- Report of Quỳnh-lâm canton
+- Report of Thanh-đoài hamlet
+- Report of Thanh-tân commune
+- Report of Thanh-xuyên canton
+- Report of Vĩnh-an hamlet
+- Report of Võ-liệt commune
+- Report of Xuân-thịnh commune
+- A manuscript of folk narratives: plants, birds and beasts, and supernatural beings
+- *The Story of Nùng Trí Cao* (Hoàng Quyết)
+- *Reference Materials on Vietnamese Literature* (various narrators)
+- [Narrative materials] (various narrators)
+- *Records of Deities* 神 跡 (customs survey of the Indochina Folklore Society), classical Chinese manuscripts in the Social Sciences Library, Hanoi. Shelf marks Q.418, nos. 1–37, and AE
+- Record of the deities of Bạch-ngọc commune
+- Record of the deities of Đa-mỗi commune
+- Record of the deities of Đại-quan commune
+- Record of the deities of Đại-trạch commune
+- Record of the deities of Lại-thâm commune
+- Record of the deities of Lý-trai commune
+- Record of the deities of Mễ-trì commune
+- Record of the deities of Phương-viên commune
+- Record of the deities of Thế-lộc commune
+- Record of the deities of Xuân-cảo commune
+- *Record of the Deities of Tiên-hương*
+- [Traditional Tales of Hà-tĩnh] (Thanh Minh)
+- *Tales of Life's Vicissitudes* (Mạnh Sào Quan)
+- *Tày Folktales* (Thân Văn Lư)
+- *Thai Folktales* (abridged translation by Dương Xuân Cương)
+- [Tày and Nùng Traditional Tales and Legends] (Hoàng Quyết)
+- *Folk Narratives of Long Ago* (Nguyễn Phi Tạo)
+- [Folk Literature of Nghệ-Tĩnh] (Ninh Viết Giao)
+- *Folk Literature Collected in Ích-hậu* (Nguyễn Đổng Chi and Đoàn Thị Tịnh)

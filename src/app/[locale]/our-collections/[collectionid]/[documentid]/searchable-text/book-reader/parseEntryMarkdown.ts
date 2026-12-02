@@ -22,7 +22,7 @@ export interface ParsedEntry {
 }
 
 /** "---" rule followed by the "Chú thích" heading, tolerant of blank lines. */
-const FOOTNOTE_SECTION_DELIMITER = /\n-{3,}[ \t]*\n\s*#{2,3}[ \t]*Chú thích[ \t]*\n/;
+const FOOTNOTE_SECTION_DELIMITER = /\n-{3,}[ \t]*\n\s*#{2,3}[ \t]*(?:Chú thích|Notes|Footnotes)[ \t]*\n/i;
 const FOOTNOTE_DEFINITION = /^\[\^\d+\]:[ \t]?(.*)$/;
 const FOOTNOTE_MARKER = /\[\^\d+\]/g;
 /** Definition continuation lines (verse) are indented four spaces. */
