@@ -377,6 +377,10 @@ const CollectionItemViewer = async ({
             book={{
               id: "kho-tang-truyen-co-tich-viet-nam",
               dataFolder: "kho-tang-truyen-co-tich-viet-nam",
+              translationFolder:
+                locale === "en"
+                  ? "kho-tang-truyen-co-tich-viet-nam-en"
+                  : undefined,
               tocShape: "parts",
               prefaceMuc: "loi-noi-dau",
               search: "story-name-index",

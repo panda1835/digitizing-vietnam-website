@@ -10,12 +10,7 @@ import {
 } from "@/components/ui/card";
 import LearnMoreButton from "../LearnMoreButton";
 
-import { Merriweather } from "next/font/google";
-
-const merriweather = Merriweather({
-  weight: ["300", "400", "700"],
-  subsets: ["vietnamese"],
-});
+import { merriweather } from "@/fonts/merriweather";
 
 interface InfoCardProps {
   name: string;
