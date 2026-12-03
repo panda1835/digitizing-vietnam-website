@@ -8,6 +8,7 @@ import CollectionView from "./CollectionView";
 import { Metadata } from "next";
 import {
   getPhatHocEntryByItemId,
+  getPhatHocFallback,
   PHAT_HOC_COLLECTION_SLUG,
 } from "./phat-hoc-collection/_data";
 
@@ -101,14 +102,15 @@ const OurCollections = async ({ params: { locale } }) => {
     console.error("Error fetching collections:", error);
   }
   if (!collections.some(({ slug }) => slug === PHAT_HOC_COLLECTION_SLUG)) {
+    const { title, abstract } = getPhatHocFallback(locale);
     const cover = getPhatHocEntryByItemId("d8-14sr-3x29");
     const hanNom = collections.find(
       ({ slug }) => slug === "han-nom-collection"
     );
     collections.push({
       slug: PHAT_HOC_COLLECTION_SLUG,
-      title: t("PhatHocCollection.title"),
-      abstract: t("PhatHocCollection.description"),
+      title,
+      abstract,
       thumbnail: {
         alternativeText: cover?.title ?? "",
         caption: "",
@@ -133,7 +135,10 @@ const OurCollections = async ({ params: { locale } }) => {
         ? hanNom.collection_categories
         : [
             {
-              name: t("PhatHocCollection.directory-category"),
+              name:
+                locale === "vi"
+                  ? "Tư liệu tiền hiện đại"
+                  : "Pre-modern Archive",
               display_order: "1",
             },
           ],

@@ -1,4 +1,3 @@
-import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import MiradorViewer from "@/components/mirador/MiradorViewer";
 import CollectionPermalink from "@/components/CollectionPermalink";
@@ -35,7 +34,6 @@ interface ItemViewerProps {
   collectionTitle: string;
   collectionPath: string;
   canvasId?: string;
-  children?: ReactNode;
 }
 
 export default async function HanNomItemViewer({
@@ -44,7 +42,6 @@ export default async function HanNomItemViewer({
   collectionTitle,
   collectionPath,
   canvasId = "",
-  children,
 }: ItemViewerProps) {
   const t = await getTranslations();
 
@@ -63,7 +60,7 @@ export default async function HanNomItemViewer({
     console.error("Error fetching manifest:", error);
   }
 
-  if (!entry || (!manifestData && !children)) {
+  if (!entry || !manifestData) {
     return (
       <div className="flex flex-col w-full items-center p-10">
         <p>{t("HanNomCollection.item-not-found")}</p>
@@ -71,8 +68,8 @@ export default async function HanNomItemViewer({
     );
   }
 
-  const title = manifestData?.label?.en?.[0] || entry.title;
-  const metadata = (manifestData?.metadata || []).map((item) => ({
+  const title = manifestData.label?.en?.[0] || entry.title;
+  const metadata = (manifestData.metadata || []).map((item) => ({
     label: item.label.en?.[0] || "",
     value: item.value.en?.[0] || "",
   }));
@@ -123,7 +120,6 @@ export default async function HanNomItemViewer({
 
         {/* Metadata */}
         <HanNomMetadata metadata={metadata} cuCatalogUrl={cuCatalogUrl} />
-        {children}
       </div>
     </div>
   );

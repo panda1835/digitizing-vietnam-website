@@ -98,13 +98,6 @@
     "item-not-found": "Không tìm thấy tài liệu.",
     "untitled": "Không có tiêu đề"
   },
-  "PhatHocCollection": {
-    "title": "Phật học",
-    "description": "Khám phá các văn bản Hán-Nôm của chùa Thắng Nghiêm và chùa Phổ Nhân, do Hội Bảo tồn Di sản chữ Nôm số hóa và được Thư viện Đại học Columbia cung cấp.",
-    "source-volumes": "Các quyển trong thư mục của Hội Bảo tồn Di sản chữ Nôm",
-    "columbia-record": "Biểu ghi thư mục của Thư viện Đại học Columbia",
-    "directory-category": "Tư liệu tiền hiện đại"
-  },
   "Outreach": {
     "title": "Thư viện giáo dục",
     "subtitle": "Những sáng kiến kết nối của chúng tôi nhằm bắt một nhịp cầu giữa nghiên cứu học thuật với công chúng thông qua nhiều loại hình tư liệu khác nhau, bao gồm podcast, bài giảng video, các tư liệu nguồn được tuyển chọn và các cuộc phỏng vấn nổi bật với nhiều học giả nghiên cứu về Việt Nam.",
@@ -934,7 +927,6 @@
     "clear-filters": "Xóa bộ lọc",
     "no-items-match": "Không có kết quả phù hợp với bộ lọc hiện tại.",
     "category": {
-      "pagodas": "Chùa",
       "names": "Tên",
       "part_of": "Thuộc về",
       "collections": "Bộ sưu tập",

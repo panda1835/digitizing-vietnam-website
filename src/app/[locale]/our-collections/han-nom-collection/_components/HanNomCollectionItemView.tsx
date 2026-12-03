@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
@@ -61,6 +61,7 @@ const HanNomCollectionItemView = ({
   showPagodaFilter = false,
 }: HanNomCollectionItemViewProps) => {
   const t = useTranslations();
+  const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -269,6 +270,12 @@ const HanNomCollectionItemView = ({
             <div className="mt-4">
               {filters.map((filter) => {
                 const options = optionCountsByKey[filter.key];
+                const label =
+                  filter.key === "pagodas"
+                    ? locale === "vi"
+                      ? "Chùa"
+                      : "Pagoda"
+                    : t(`Filter.category.${filter.key}`);
                 const isNameFilter = filter.key === "names";
                 const visibleOptions =
                   isNameFilter || showAllOptions[filter.key]
@@ -278,7 +285,7 @@ const HanNomCollectionItemView = ({
                 return (
                   <div key={filter.key} className="mt-6">
                     <div className="font-['Helvetica Neue'] text-lg text-branding-black">
-                      {t(`Filter.category.${filter.key}`)}
+                      {label}
                     </div>
                     <div className="mt-3 space-y-2 max-h-72 overflow-auto pr-1">
                       {visibleOptions.map((option) => (
