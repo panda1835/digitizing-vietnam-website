@@ -6,6 +6,10 @@ import { Collection } from "@/types/collection";
 import { PageHeader } from "@/components/common/PageHeader";
 import CollectionView from "./CollectionView";
 import { Metadata } from "next";
+import {
+  getPhatHocEntryByItemId,
+  PHAT_HOC_COLLECTION_SLUG,
+} from "./phat-hoc-collection/_data";
 
 import { getCollectionCanonical, getCollectionLanguages } from "@/utils/seo";
 
@@ -96,7 +100,45 @@ const OurCollections = async ({ params: { locale } }) => {
   } catch (error) {
     console.error("Error fetching collections:", error);
   }
-  // console.log("collections", collections);
+  if (!collections.some(({ slug }) => slug === PHAT_HOC_COLLECTION_SLUG)) {
+    const cover = getPhatHocEntryByItemId("d8-14sr-3x29");
+    const hanNom = collections.find(
+      ({ slug }) => slug === "han-nom-collection"
+    );
+    collections.push({
+      slug: PHAT_HOC_COLLECTION_SLUG,
+      title: t("PhatHocCollection.title"),
+      abstract: t("PhatHocCollection.description"),
+      thumbnail: {
+        alternativeText: cover?.title ?? "",
+        caption: "",
+        formats: {
+          thumbnail: {
+            url: cover?.thumbnailUrl || "/images/han-nom-collection-card.jpg",
+            width: 256,
+            height: 256,
+          },
+        },
+      },
+      subjects: [],
+      languages: [],
+      formats: [],
+      resourceTypes: [],
+      datePublished: "",
+      dateCreated: "",
+      collectionLocation: "Columbia University Libraries",
+      accessCondition: "",
+      collectionItems: [],
+      collection_categories: hanNom?.collection_categories.length
+        ? hanNom.collection_categories
+        : [
+            {
+              name: t("PhatHocCollection.directory-category"),
+              display_order: "1",
+            },
+          ],
+    });
+  }
   return (
     <div className="flex flex-col max-width items-center">
       <PageHeader

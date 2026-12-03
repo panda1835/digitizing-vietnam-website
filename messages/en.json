@@ -98,6 +98,13 @@
     "item-not-found": "Item not found.",
     "untitled": "Untitled"
   },
+  "PhatHocCollection": {
+    "title": "Phật học",
+    "description": "Explore Hán-Nôm texts from Chùa Thắng Nghiêm and Chùa Phổ Nhân, digitized by the Vietnamese Nôm Preservation Foundation and available through Columbia University Libraries.",
+    "source-volumes": "Nôm Foundation catalog volumes",
+    "columbia-record": "Columbia University Libraries catalog record",
+    "directory-category": "Pre-modern Archive"
+  },
   "Outreach": {
     "title": "Pedagogical Library",
     "subtitle": "Our outreach initiatives aim to bridge academic research with broader communities through diverse resources, including podcasts, video lessons, curated primary materials, and featured interviews with a diversity of scholars on Vietnam.",
@@ -926,6 +933,7 @@
     "clear-filters": "Clear filters",
     "no-items-match": "No items match your current filters.",
     "category": {
+      "pagodas": "Pagoda",
       "names": "Name",
       "part_of": "Part of",
       "collections": "Collections",

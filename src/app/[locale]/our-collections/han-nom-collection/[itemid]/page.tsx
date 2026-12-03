@@ -2,34 +2,10 @@ import { getCollectionCanonical, getCollectionLanguages } from "@/utils/seo";
 import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 
-import MiradorViewer from "@/components/mirador/MiradorViewer";
-import CollectionPermalink from "@/components/CollectionPermalink";
-import BreadcrumbAndSearchBar from "@/components/layout/BreadcrumbAndSearchBar";
-import { Separator } from "@/components/ui/separator";
-import { Merriweather } from "next/font/google";
-import HanNomMetadata from "../_components/HanNomMetadata";
+import HanNomItemViewer, {
+  type IIIFManifest,
+} from "../_components/HanNomItemViewer";
 import { getHanNomManifestEntryByItemId } from "../_data";
-
-const merriweather = Merriweather({ weight: "300", subsets: ["vietnamese"] });
-
-interface IIIFManifest {
-  "@context": string | string[];
-  id: string;
-  type: string;
-  label: {
-    en?: string[];
-    [key: string]: string[] | undefined;
-  };
-  thumbnail?: Array<{
-    id: string;
-    type: string;
-    format: string;
-  }>;
-  metadata?: Array<{
-    label: { en?: string[] };
-    value: { en?: string[] };
-  }>;
-}
 
 export async function generateMetadata({
   params,
@@ -81,104 +57,21 @@ export async function generateMetadata({
   };
 }
 
-const HanNomItemViewer = async ({
-  params,
+export default async function HanNomItemPage({
+  params: { locale, itemid },
   searchParams,
 }: {
   params: { locale: string; itemid: string };
-  searchParams?: {
-    canvasId?: string;
-  };
-}) => {
-  const { locale, itemid } = params;
-  const originalCanvasId = searchParams?.canvasId || "";
+  searchParams?: { canvasId?: string };
+}) {
   const t = await getTranslations();
-
-  let manifestData: IIIFManifest | null = null;
-  let manifestUrl = "";
-  let cuCatalogUrl = "";
-
-  try {
-    const manifestEntry = getHanNomManifestEntryByItemId(itemid);
-    manifestUrl = manifestEntry?.manifestUrl || "";
-    cuCatalogUrl = manifestEntry?.pid
-      ? `https://dlc.library.columbia.edu/catalog/${manifestEntry.pid}`
-      : "";
-
-    if (manifestUrl) {
-      const manifestResponse = await fetch(manifestUrl);
-      manifestData = await manifestResponse.json();
-    }
-  } catch (error) {
-    console.error("Error fetching manifest:", error);
-  }
-
-  if (!manifestData) {
-    return (
-      <div className="flex flex-col w-full items-center p-10">
-        <p>{t("HanNomCollection.item-not-found")}</p>
-      </div>
-    );
-  }
-
-  const title = manifestData.label?.en?.[0] || t("HanNomCollection.untitled");
-  const metadata = (manifestData.metadata || []).map((item) => ({
-    label: item.label.en?.[0] || "",
-    value: item.value.en?.[0] || "",
-  }));
-
   return (
-    <div className="flex flex-col w-full items-center">
-      <div className="flex-col mb-20 w-full">
-        {/* Breadcrumbs */}
-        <BreadcrumbAndSearchBar
-          locale={locale}
-          breadcrumbItems={[
-            {
-              label: t("NavigationBar.our-collections"),
-              href: "/our-collections",
-            },
-            {
-              label: t("HanNomCollection.collection-title"),
-              href: "/our-collections/han-nom-collection",
-            },
-            { label: title },
-          ]}
-        />
-
-        {/* Headline */}
-        <h1
-          className={`${merriweather.className} text-branding-black text-4xl max-w-5xl`}
-        >
-          {title}
-        </h1>
-
-        {/* Share links */}
-        <CollectionPermalink />
-
-        <div className="mt-8">
-          <Separator />
-        </div>
-
-        {/* Mirador Viewer */}
-        <div className="flex flex-row mt-10">
-          <div className="w-full relative">
-            <MiradorViewer
-              manifestUrl={manifestUrl}
-              canvasId={originalCanvasId}
-            />
-          </div>
-        </div>
-
-        <div className="mt-8">
-          <Separator />
-        </div>
-
-        {/* Metadata */}
-        <HanNomMetadata metadata={metadata} cuCatalogUrl={cuCatalogUrl} />
-      </div>
-    </div>
+    <HanNomItemViewer
+      locale={locale}
+      entry={getHanNomManifestEntryByItemId(itemid)}
+      collectionTitle={t("HanNomCollection.collection-title")}
+      collectionPath="/our-collections/han-nom-collection"
+      canvasId={searchParams?.canvasId}
+    />
   );
-};
-
-export default HanNomItemViewer;
+}

@@ -221,7 +221,6 @@ const OurCollections = async ({
           items={getHanNomManifestEntries()}
           initialPage={safeRequestedPage}
           pageSize={20}
-          learnMoreLabel={t("Button.learn-more")}
         />
       ) : collectionId === EDICTS_COLLECTION_SLUG ? (
         <EdictCollectionItemView

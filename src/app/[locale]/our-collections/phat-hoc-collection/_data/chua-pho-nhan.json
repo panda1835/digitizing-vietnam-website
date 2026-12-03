@@ -1,0 +1,603 @@
+{
+  "pagoda": "Chùa Phổ Nhân",
+  "nomFoundationCollectionUrl": "https://lib.nomfoundation.org/collection/3/",
+  "columbiaCollectionUrl": "https://dlc.library.columbia.edu/npf_vietnamese",
+  "documents": [
+    {
+      "vnpfId": "pnvnpf-001",
+      "title": "Thi kinh diễn nghĩa",
+      "columbiaPid": "cul:31zcrjdhst",
+      "doi": "10.7916/d8-14sr-3x29",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-14sr-3x29/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-001-01",
+          "shelfmark": "普仁禪寺.001",
+          "title": "Thi kinh diễn nghĩa q.2",
+          "hanNomTitle": "詩經演義",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1418/"
+        },
+        {
+          "vnpfId": "pnvnpf-001-02",
+          "shelfmark": "普仁禪寺.002",
+          "title": "Thi kinh diễn nghĩa q.3",
+          "hanNomTitle": "詩經演義",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1419/"
+        },
+        {
+          "vnpfId": "pnvnpf-001-03",
+          "shelfmark": "普仁禪寺.003",
+          "title": "Thi kinh diễn nghĩa q.4",
+          "hanNomTitle": "詩經演義",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1420/"
+        },
+        {
+          "vnpfId": "pnvnpf-001-04",
+          "shelfmark": "普仁禪寺.004",
+          "title": "Thi kinh diễn nghĩa q.5",
+          "hanNomTitle": "詩經演義",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1421/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-002",
+      "title": "Thỉnh Phật giản khoa",
+      "columbiaPid": "cul:rfj6q575x1",
+      "doi": "10.7916/d8-an3x-a007",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-an3x-a007/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-002",
+          "shelfmark": "普仁禪寺.005",
+          "title": "Thỉnh Phật giản khoa",
+          "hanNomTitle": "請佛簡科",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1422/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-003",
+      "title": "Bồ Tát giới kinh/Phật thuyết Phạn võng kinh",
+      "columbiaPid": "cul:bvq83bk5r9",
+      "doi": "10.7916/d8-9ka6-0736",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-9ka6-0736/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-003",
+          "shelfmark": "普仁禪寺.006",
+          "title": "Bồ Tát giới kinh/Phật thuyết Phạn võng kinh",
+          "hanNomTitle": "菩蕯戒經/佛説梵網經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1423/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-004",
+      "title": "Ngọc hạp toản yếu thông dụng",
+      "columbiaPid": "cul:h18931zfx5",
+      "doi": "10.7916/d8-4rvr-n870",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-4rvr-n870/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-004",
+          "shelfmark": "普仁禪寺.007",
+          "title": "Ngọc hạp toản yếu thông dụng",
+          "hanNomTitle": "玉匣纂要通用",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1424/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-005",
+      "title": "Đại Nam quốc sử diễn ca",
+      "columbiaPid": "cul:mgqnk98vm6",
+      "doi": "10.7916/d8-xcv8-td11",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-xcv8-td11/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-005",
+          "shelfmark": "普仁禪寺.008",
+          "title": "Đại Nam quốc sử diễn ca",
+          "hanNomTitle": "大南國史演歌",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1425/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-006",
+      "title": "[Nam dược thần hiệu thập khoa ứng trị]",
+      "columbiaPid": "cul:bk3j9kd75f",
+      "doi": "10.7916/d8-kyxk-sf80",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-kyxk-sf80/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-006",
+          "shelfmark": "普仁禪寺.009",
+          "title": "[Nam dược thần hiệu thập khoa ứng trị]",
+          "hanNomTitle": "[南藥神效十科應治]",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1426/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-007",
+      "title": "Cảnh sách thiền đường",
+      "columbiaPid": "cul:tdz08kptz8",
+      "doi": "10.7916/d8-8vx3-f949",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-8vx3-f949/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-007",
+          "shelfmark": "普仁禪寺.010",
+          "title": "Cảnh sách thiền đường",
+          "hanNomTitle": "警策禪堂",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1427/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-008",
+      "title": "Tam giáo [Chính độ tập yếu]",
+      "columbiaPid": "cul:hmgqnk9bwx",
+      "doi": "10.7916/d8-dm8r-r943",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-dm8r-r943/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-008",
+          "shelfmark": "普仁禪寺.011",
+          "title": "Tam giáo [Chính độ tập yếu]",
+          "hanNomTitle": "三教[政度輯要]",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1428/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-009",
+      "title": "Sa di ni uy nghi yếu lược. Quyển hạ",
+      "columbiaPid": "cul:fn2z34tpv6",
+      "doi": "10.7916/d8-9t3c-xp96",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-9t3c-xp96/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-009",
+          "shelfmark": "普仁禪寺.012",
+          "title": "Sa di ni uy nghi yếu lược (quyển hạ)",
+          "hanNomTitle": "沙彌尼威儀要畧 (卷下)",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1429/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-010",
+      "title": "Tứ Hạo từ quy Thương sơn trần tình biểu",
+      "columbiaPid": "cul:63xsj3v0g3",
+      "doi": "10.7916/d8-1ddt-rm10",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-1ddt-rm10/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-010",
+          "shelfmark": "普仁禪寺.013",
+          "title": "Tứ Hạo từ quy Thương sơn trần tình biểu",
+          "hanNomTitle": "四皓辞歸商山陳情表",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1430/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-011",
+      "title": "Kỉ niệm công đức bi",
+      "columbiaPid": "cul:8sf7m0cj48",
+      "doi": "10.7916/d8-mmmg-rh65",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-mmmg-rh65/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-011",
+          "shelfmark": "普仁禪寺.014",
+          "title": "Kỉ niệm công đức bi",
+          "hanNomTitle": "紀念功德碑",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1431/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-012",
+      "title": "Bảo đỉnh hành trì bí chỉ toàn chương",
+      "columbiaPid": "cul:p8cz8w9jqn",
+      "doi": "10.7916/d8-9679-a817",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-9679-a817/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-012",
+          "shelfmark": "普仁禪寺.015",
+          "title": "Bảo đỉnh hành trì bí chỉ toàn chương",
+          "hanNomTitle": "寶鼎行持秘㫖全章",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1432/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-013",
+      "title": "Độc thư cách ngôn",
+      "columbiaPid": "cul:rjdfn2z5d5",
+      "doi": "10.7916/d8-b7n9-3k48",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-b7n9-3k48/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-013",
+          "shelfmark": "普仁禪寺.016",
+          "title": "Độc thư cách ngôn",
+          "hanNomTitle": "讀書格言",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1433/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-014",
+      "title": "Diên quang tam muội",
+      "columbiaPid": "cul:0cfxpnw02x",
+      "doi": "10.7916/d8-4t6a-yk77",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-4t6a-yk77/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-014",
+          "shelfmark": "普仁禪寺.017",
+          "title": "Diên quang tam muội",
+          "hanNomTitle": "延光三昧",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1434/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-015",
+      "title": "Bảo am tăng kí",
+      "columbiaPid": "cul:tb2rbnzvdx",
+      "doi": "10.7916/d8-42hq-fe64",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-42hq-fe64/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-015",
+          "shelfmark": "普仁禪寺.018",
+          "title": "Bảo am tăng kí",
+          "hanNomTitle": "寶庵僧記",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1435/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-016",
+      "title": "Tâm pháp thiết yếu chân kinh",
+      "columbiaPid": "cul:612jm64104",
+      "doi": "10.7916/d8-x0z6-gp51",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-x0z6-gp51/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-016",
+          "shelfmark": "普仁禪寺.019",
+          "title": "Tâm pháp thiết yếu chân kinh",
+          "hanNomTitle": "心法切要真經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1436/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-017",
+      "title": "Trang tử tuyết",
+      "columbiaPid": "cul:pnvx0k6grf",
+      "doi": "10.7916/d8-a743-2249",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-a743-2249/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-017-01",
+          "shelfmark": "普仁禪寺.020",
+          "title": "Trang tử tuyết",
+          "hanNomTitle": "莊子雪",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1437/"
+        },
+        {
+          "vnpfId": "pnvnpf-017-02",
+          "shelfmark": "普仁禪寺.021",
+          "title": "Trang tử tuyết",
+          "hanNomTitle": "莊子雪",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1438/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-018",
+      "title": "Tứ thư đại toàn tiết yếu - Đại học",
+      "columbiaPid": "cul:wpzgmsbfp9",
+      "doi": "10.7916/d8-k034-nw51",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-k034-nw51/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-018-01",
+          "shelfmark": "普仁禪寺.022",
+          "title": "Tứ thư đại toàn tiết yếu - Đại học",
+          "hanNomTitle": "四書大全節要 -大學",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1439/"
+        },
+        {
+          "vnpfId": "pnvnpf-018-02",
+          "shelfmark": "普仁禪寺.023",
+          "title": "Tứ thư đại toàn tiết yếu - Trung dung",
+          "hanNomTitle": "四書大全節要 -中庸",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1440/"
+        },
+        {
+          "vnpfId": "pnvnpf-018-03",
+          "shelfmark": "普仁禪寺.024",
+          "title": "Tứ thư đại toàn tiết yếu - Luận ngữ",
+          "hanNomTitle": "四書大全節要 - 論語",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1441/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-019",
+      "title": "Vạn pháp chỉ nam",
+      "columbiaPid": "cul:6q573n5wf0",
+      "doi": "10.7916/d8-45t6-a668",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-45t6-a668/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-019",
+          "shelfmark": "普仁禪寺.026",
+          "title": "Vạn pháp chỉ nam",
+          "hanNomTitle": "萬法指南",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1442/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-020",
+      "title": "Tạp chứng môn khoa",
+      "columbiaPid": "cul:1vhhmgqqqx",
+      "doi": "10.7916/d8-5bx9-9047",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-5bx9-9047/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-020",
+          "shelfmark": "普仁禪寺.027",
+          "title": "Tạp chứng môn khoa",
+          "hanNomTitle": "雜症門科",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1443/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-021",
+      "title": "Thái căn đàm toàn tập",
+      "columbiaPid": "cul:d7wm37pxtm",
+      "doi": "10.7916/d8-62n6-1z71",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-62n6-1z71/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-021",
+          "shelfmark": "普仁禪寺.028",
+          "title": "Thái căn đàm toàn tập",
+          "hanNomTitle": "菜根譚全集",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1444/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-022",
+      "title": "Phật môn giản lược công văn thiện bản quyển chi tam",
+      "columbiaPid": "cul:05qfttf16j",
+      "doi": "10.7916/d8-jhgj-v688",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-jhgj-v688/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-022",
+          "shelfmark": "普仁禪寺.029",
+          "title": "Phật môn giản lược công văn thiện bản quyển chi tam",
+          "hanNomTitle": "佛門簡畧攻文善本卷之三",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1445/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-023",
+      "title": "Dược sư kinh",
+      "columbiaPid": "cul:kh189321ng",
+      "doi": "10.7916/d8-xq1f-9789",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-xq1f-9789/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-023",
+          "shelfmark": "普仁禪寺.030",
+          "title": "Dược sư kinh",
+          "hanNomTitle": "藥師經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1446/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-024",
+      "title": "[Tam tạng kinh thi]",
+      "columbiaPid": "cul:pc866t1j4s",
+      "doi": "10.7916/d8-4ffe-v749",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-4ffe-v749/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-024",
+          "shelfmark": "普仁禪寺.031",
+          "title": "[Tam tạng kinh thi]",
+          "hanNomTitle": "[三藏經詩]",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1447/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-025",
+      "title": "Tân san Nam dược thần hiệu thập khoa ứng trị",
+      "columbiaPid": "cul:905qftth14",
+      "doi": "10.7916/d8-5c3g-ty37",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-5c3g-ty37/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-025-01",
+          "shelfmark": "普仁禪寺.032",
+          "title": "Tân san Nam dược thần hiệu thập khoa ứng trị (q.5)",
+          "hanNomTitle": "新刊南藥神效十科應治-卷之五",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1448/"
+        },
+        {
+          "vnpfId": "pnvnpf-025-02",
+          "shelfmark": "普仁禪寺.033",
+          "title": "Tân san Nam dược thần hiệu thập khoa ứng trị (q.6)",
+          "hanNomTitle": "新刊南藥神效十科應治-卷之六",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1449/"
+        },
+        {
+          "vnpfId": "pnvnpf-025-03",
+          "shelfmark": "普仁禪寺.034",
+          "title": "Tân san Nam dược thần hiệu thập khoa ứng trị (q.8)",
+          "hanNomTitle": "新刊南藥神效十科應治-卷之八",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1450/"
+        },
+        {
+          "vnpfId": "pnvnpf-025-04",
+          "shelfmark": "普仁禪寺.035",
+          "title": "Tân san Nam dược thần hiệu thập khoa ứng trị (q.9)",
+          "hanNomTitle": "新刊南藥神效十科應治-卷之九",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1451/"
+        },
+        {
+          "vnpfId": "pnvnpf-025-05",
+          "shelfmark": "普仁禪寺.036",
+          "title": "Tân san Nam dược thần hiệu thập khoa ứng trị (q.10)",
+          "hanNomTitle": "新刊南藥神效十科應治-卷之十",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1452/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-026",
+      "title": "Tào động chính tông lịch đại tổ sư khoa",
+      "columbiaPid": "cul:x0k6djhd1g",
+      "doi": "10.7916/d8-3gc9-yz22",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-3gc9-yz22/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-026",
+          "shelfmark": "普仁禪寺.037",
+          "title": "Tào động chính tông lịch đại tổ sư khoa",
+          "hanNomTitle": "漕洞正宗歷代祖師科",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1453/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-027",
+      "title": "Tổ sư ngữ lục",
+      "columbiaPid": "cul:12jm63xvpb",
+      "doi": "10.7916/d8-n5qa-nm08",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-n5qa-nm08/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-027",
+          "shelfmark": "普仁禪寺.038",
+          "title": "Tổ sư ngữ lục",
+          "hanNomTitle": "祖師語錄",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1454/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-028",
+      "title": "[Thi văn tạp sao]",
+      "columbiaPid": "cul:5x69p8d1j4",
+      "doi": "10.7916/d8-ywrx-mj24",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-ywrx-mj24/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-028",
+          "shelfmark": "普仁禪寺.039",
+          "title": "[Thi văn tạp sao]",
+          "hanNomTitle": "[詩文雜鈔]",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1455/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-029",
+      "title": "Tăng bổ yết ma huyền ti sao",
+      "columbiaPid": "cul:s4mw6m92d1",
+      "doi": "10.7916/d8-x6ae-t596",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-x6ae-t596/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-029",
+          "shelfmark": "普仁禪寺.040",
+          "title": "Tăng bổ yết ma huyền ti sao",
+          "hanNomTitle": "增補羯磨懸絲鈔",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1456/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-030",
+      "title": "Thuỷ lục chư khoa tập tứ",
+      "columbiaPid": "cul:3n5tb2rdt3",
+      "doi": "10.7916/d8-5wb9-xg02",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-5wb9-xg02/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-030",
+          "shelfmark": "普仁禪寺.041",
+          "title": "Thuỷ lục chư khoa tập tứ",
+          "hanNomTitle": "水陸諸科集四",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1457/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-031",
+      "title": "Thuỷ lục chư khoa",
+      "columbiaPid": "cul:79cnp5hsh2",
+      "doi": "10.7916/d8-xk5y-0x06",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-xk5y-0x06/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-031-01",
+          "shelfmark": "普仁禪寺.042",
+          "title": "Thuỷ lục chư khoa",
+          "hanNomTitle": "水陸諸科",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1458/"
+        },
+        {
+          "vnpfId": "pnvnpf-031-02",
+          "shelfmark": "普仁禪寺.043",
+          "title": "Thuỷ lục chư khoa",
+          "hanNomTitle": "水陸諸科",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1459/"
+        },
+        {
+          "vnpfId": "pnvnpf-031-03",
+          "shelfmark": "普仁禪寺.044",
+          "title": "Thuỷ lục chư khoa",
+          "hanNomTitle": "水陸諸科",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1460/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "pnvnpf-032",
+      "title": "Quan âm phổ môn phẩm kinh",
+      "columbiaPid": "cul:xsj3tx983z",
+      "doi": "10.7916/d8-th14-as65",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-th14-as65/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "pnvnpf-032",
+          "shelfmark": "普仁禪寺.045",
+          "title": "Quan âm phổ môn phẩm kinh",
+          "hanNomTitle": "觀音普門品經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1461/"
+        }
+      ]
+    }
+  ]
+}

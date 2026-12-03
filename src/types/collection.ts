@@ -7,11 +7,14 @@ export interface Collection {
   thumbnail: {
     alternativeText: string;
     caption: string;
-    formats: ImageFormat;
+    formats: Partial<
+      Record<string, Pick<ImageFormat, "url" | "width" | "height">>
+    >;
   };
   abstract: string;
   languages: string[];
   formats: string[];
+  resourceTypes: string[];
   collectionLocation: string;
   accessCondition: string;
   collectionItems: CollectionItem[];
