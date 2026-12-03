@@ -934,6 +934,7 @@
     "clear-filters": "Xóa bộ lọc",
     "no-items-match": "Không có kết quả phù hợp với bộ lọc hiện tại.",
     "category": {
+      "topics": "Chủ đề",
       "pagodas": "Chùa",
       "names": "Tên",
       "part_of": "Thuộc về",

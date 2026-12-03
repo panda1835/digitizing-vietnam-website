@@ -15,28 +15,40 @@
           "shelfmark": "普仁禪寺.001",
           "title": "Thi kinh diễn nghĩa q.2",
           "hanNomTitle": "詩經演義",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1418/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1418/",
+          "topics": [
+            "Classics (kinh 經)"
+          ]
         },
         {
           "vnpfId": "pnvnpf-001-02",
           "shelfmark": "普仁禪寺.002",
           "title": "Thi kinh diễn nghĩa q.3",
           "hanNomTitle": "詩經演義",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1419/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1419/",
+          "topics": [
+            "Classics (kinh 經)"
+          ]
         },
         {
           "vnpfId": "pnvnpf-001-03",
           "shelfmark": "普仁禪寺.003",
           "title": "Thi kinh diễn nghĩa q.4",
           "hanNomTitle": "詩經演義",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1420/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1420/",
+          "topics": [
+            "Classics (kinh 經)"
+          ]
         },
         {
           "vnpfId": "pnvnpf-001-04",
           "shelfmark": "普仁禪寺.004",
           "title": "Thi kinh diễn nghĩa q.5",
           "hanNomTitle": "詩經演義",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1421/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1421/",
+          "topics": [
+            "Classics (kinh 經)"
+          ]
         }
       ]
     },
@@ -52,7 +64,10 @@
           "shelfmark": "普仁禪寺.005",
           "title": "Thỉnh Phật giản khoa",
           "hanNomTitle": "請佛簡科",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1422/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1422/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -68,7 +83,10 @@
           "shelfmark": "普仁禪寺.006",
           "title": "Bồ Tát giới kinh/Phật thuyết Phạn võng kinh",
           "hanNomTitle": "菩蕯戒經/佛説梵網經",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1423/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1423/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -84,7 +102,10 @@
           "shelfmark": "普仁禪寺.007",
           "title": "Ngọc hạp toản yếu thông dụng",
           "hanNomTitle": "玉匣纂要通用",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1424/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1424/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -100,7 +121,10 @@
           "shelfmark": "普仁禪寺.008",
           "title": "Đại Nam quốc sử diễn ca",
           "hanNomTitle": "大南國史演歌",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1425/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1425/",
+          "topics": [
+            "History (sử 史)"
+          ]
         }
       ]
     },
@@ -116,7 +140,10 @@
           "shelfmark": "普仁禪寺.009",
           "title": "[Nam dược thần hiệu thập khoa ứng trị]",
           "hanNomTitle": "[南藥神效十科應治]",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1426/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1426/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -132,7 +159,10 @@
           "shelfmark": "普仁禪寺.010",
           "title": "Cảnh sách thiền đường",
           "hanNomTitle": "警策禪堂",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1427/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1427/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -148,7 +178,10 @@
           "shelfmark": "普仁禪寺.011",
           "title": "Tam giáo [Chính độ tập yếu]",
           "hanNomTitle": "三教[政度輯要]",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1428/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1428/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -164,7 +197,10 @@
           "shelfmark": "普仁禪寺.012",
           "title": "Sa di ni uy nghi yếu lược (quyển hạ)",
           "hanNomTitle": "沙彌尼威儀要畧 (卷下)",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1429/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1429/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -180,7 +216,10 @@
           "shelfmark": "普仁禪寺.013",
           "title": "Tứ Hạo từ quy Thương sơn trần tình biểu",
           "hanNomTitle": "四皓辞歸商山陳情表",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1430/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1430/",
+          "topics": [
+            "Literary collections (tập 集)"
+          ]
         }
       ]
     },
@@ -196,7 +235,10 @@
           "shelfmark": "普仁禪寺.014",
           "title": "Kỉ niệm công đức bi",
           "hanNomTitle": "紀念功德碑",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1431/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1431/",
+          "topics": [
+            "Literary collections (tập 集)"
+          ]
         }
       ]
     },
@@ -212,7 +254,10 @@
           "shelfmark": "普仁禪寺.015",
           "title": "Bảo đỉnh hành trì bí chỉ toàn chương",
           "hanNomTitle": "寶鼎行持秘㫖全章",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1432/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1432/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -228,7 +273,10 @@
           "shelfmark": "普仁禪寺.016",
           "title": "Độc thư cách ngôn",
           "hanNomTitle": "讀書格言",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1433/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1433/",
+          "topics": [
+            "Literary collections (tập 集)"
+          ]
         }
       ]
     },
@@ -244,7 +292,10 @@
           "shelfmark": "普仁禪寺.017",
           "title": "Diên quang tam muội",
           "hanNomTitle": "延光三昧",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1434/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1434/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -260,7 +311,10 @@
           "shelfmark": "普仁禪寺.018",
           "title": "Bảo am tăng kí",
           "hanNomTitle": "寶庵僧記",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1435/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1435/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -276,7 +330,10 @@
           "shelfmark": "普仁禪寺.019",
           "title": "Tâm pháp thiết yếu chân kinh",
           "hanNomTitle": "心法切要真經",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1436/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1436/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -292,14 +349,20 @@
           "shelfmark": "普仁禪寺.020",
           "title": "Trang tử tuyết",
           "hanNomTitle": "莊子雪",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1437/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1437/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         },
         {
           "vnpfId": "pnvnpf-017-02",
           "shelfmark": "普仁禪寺.021",
           "title": "Trang tử tuyết",
           "hanNomTitle": "莊子雪",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1438/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1438/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -315,21 +378,30 @@
           "shelfmark": "普仁禪寺.022",
           "title": "Tứ thư đại toàn tiết yếu - Đại học",
           "hanNomTitle": "四書大全節要 -大學",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1439/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1439/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         },
         {
           "vnpfId": "pnvnpf-018-02",
           "shelfmark": "普仁禪寺.023",
           "title": "Tứ thư đại toàn tiết yếu - Trung dung",
           "hanNomTitle": "四書大全節要 -中庸",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1440/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1440/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         },
         {
           "vnpfId": "pnvnpf-018-03",
           "shelfmark": "普仁禪寺.024",
           "title": "Tứ thư đại toàn tiết yếu - Luận ngữ",
           "hanNomTitle": "四書大全節要 - 論語",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1441/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1441/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -345,7 +417,10 @@
           "shelfmark": "普仁禪寺.026",
           "title": "Vạn pháp chỉ nam",
           "hanNomTitle": "萬法指南",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1442/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1442/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -361,7 +436,10 @@
           "shelfmark": "普仁禪寺.027",
           "title": "Tạp chứng môn khoa",
           "hanNomTitle": "雜症門科",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1443/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1443/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -377,7 +455,10 @@
           "shelfmark": "普仁禪寺.028",
           "title": "Thái căn đàm toàn tập",
           "hanNomTitle": "菜根譚全集",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1444/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1444/",
+          "topics": [
+            "Literary collections (tập 集)"
+          ]
         }
       ]
     },
@@ -393,7 +474,10 @@
           "shelfmark": "普仁禪寺.029",
           "title": "Phật môn giản lược công văn thiện bản quyển chi tam",
           "hanNomTitle": "佛門簡畧攻文善本卷之三",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1445/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1445/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -409,7 +493,10 @@
           "shelfmark": "普仁禪寺.030",
           "title": "Dược sư kinh",
           "hanNomTitle": "藥師經",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1446/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1446/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -425,7 +512,10 @@
           "shelfmark": "普仁禪寺.031",
           "title": "[Tam tạng kinh thi]",
           "hanNomTitle": "[三藏經詩]",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1447/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1447/",
+          "topics": [
+            "Literary collections (tập 集)"
+          ]
         }
       ]
     },
@@ -441,35 +531,50 @@
           "shelfmark": "普仁禪寺.032",
           "title": "Tân san Nam dược thần hiệu thập khoa ứng trị (q.5)",
           "hanNomTitle": "新刊南藥神效十科應治-卷之五",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1448/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1448/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         },
         {
           "vnpfId": "pnvnpf-025-02",
           "shelfmark": "普仁禪寺.033",
           "title": "Tân san Nam dược thần hiệu thập khoa ứng trị (q.6)",
           "hanNomTitle": "新刊南藥神效十科應治-卷之六",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1449/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1449/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         },
         {
           "vnpfId": "pnvnpf-025-03",
           "shelfmark": "普仁禪寺.034",
           "title": "Tân san Nam dược thần hiệu thập khoa ứng trị (q.8)",
           "hanNomTitle": "新刊南藥神效十科應治-卷之八",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1450/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1450/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         },
         {
           "vnpfId": "pnvnpf-025-04",
           "shelfmark": "普仁禪寺.035",
           "title": "Tân san Nam dược thần hiệu thập khoa ứng trị (q.9)",
           "hanNomTitle": "新刊南藥神效十科應治-卷之九",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1451/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1451/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         },
         {
           "vnpfId": "pnvnpf-025-05",
           "shelfmark": "普仁禪寺.036",
           "title": "Tân san Nam dược thần hiệu thập khoa ứng trị (q.10)",
           "hanNomTitle": "新刊南藥神效十科應治-卷之十",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1452/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1452/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -485,7 +590,10 @@
           "shelfmark": "普仁禪寺.037",
           "title": "Tào động chính tông lịch đại tổ sư khoa",
           "hanNomTitle": "漕洞正宗歷代祖師科",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1453/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1453/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -501,7 +609,10 @@
           "shelfmark": "普仁禪寺.038",
           "title": "Tổ sư ngữ lục",
           "hanNomTitle": "祖師語錄",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1454/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1454/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -517,7 +628,10 @@
           "shelfmark": "普仁禪寺.039",
           "title": "[Thi văn tạp sao]",
           "hanNomTitle": "[詩文雜鈔]",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1455/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1455/",
+          "topics": [
+            "Literary collections (tập 集)"
+          ]
         }
       ]
     },
@@ -533,7 +647,10 @@
           "shelfmark": "普仁禪寺.040",
           "title": "Tăng bổ yết ma huyền ti sao",
           "hanNomTitle": "增補羯磨懸絲鈔",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1456/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1456/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -549,7 +666,10 @@
           "shelfmark": "普仁禪寺.041",
           "title": "Thuỷ lục chư khoa tập tứ",
           "hanNomTitle": "水陸諸科集四",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1457/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1457/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -565,21 +685,30 @@
           "shelfmark": "普仁禪寺.042",
           "title": "Thuỷ lục chư khoa",
           "hanNomTitle": "水陸諸科",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1458/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1458/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         },
         {
           "vnpfId": "pnvnpf-031-02",
           "shelfmark": "普仁禪寺.043",
           "title": "Thuỷ lục chư khoa",
           "hanNomTitle": "水陸諸科",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1459/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1459/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         },
         {
           "vnpfId": "pnvnpf-031-03",
           "shelfmark": "普仁禪寺.044",
           "title": "Thuỷ lục chư khoa",
           "hanNomTitle": "水陸諸科",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1460/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1460/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     },
@@ -595,7 +724,10 @@
           "shelfmark": "普仁禪寺.045",
           "title": "Quan âm phổ môn phẩm kinh",
           "hanNomTitle": "觀音普門品經",
-          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1461/"
+          "catalogUrl": "https://lib.nomfoundation.org/collection/3/volume/1461/",
+          "topics": [
+            "Philosophy (tử 子)"
+          ]
         }
       ]
     }
