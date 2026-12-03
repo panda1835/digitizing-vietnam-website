@@ -12,16 +12,15 @@ import { Button } from "@/components/ui/button";
 import { normalizeSearchText } from "@/lib/utils";
 
 interface HanNomCollectionItemViewProps {
-  items: Array<HanNomManifestEntry & { pagodas?: string[]; topics?: string[] }>;
+  items: Array<HanNomManifestEntry & { pagodas?: string[] }>;
   pageSize?: number;
   initialPage?: number;
   collectionSlug?: string;
-  showCatalogFilters?: boolean;
+  showPagodaFilter?: boolean;
 }
 
 const FILTER_KEYS = [
   { key: "pagodas", param: "pagoda" },
-  { key: "topics", param: "topic" },
   { key: "names", param: "name" },
   { key: "formats", param: "format" },
   { key: "languages", param: "lang" },
@@ -31,12 +30,9 @@ type FilterKey = typeof FILTER_KEYS[number]["key"];
 type FilterOptions = Record<FilterKey, { name: string; count: number }[]>;
 type BrowseItem = HanNomCollectionItemViewProps["items"][number];
 
-const STANDARD_FILTERS = FILTER_KEYS.filter(
-  ({ key }) => key !== "pagodas" && key !== "topics"
-);
+const STANDARD_FILTERS = FILTER_KEYS.filter(({ key }) => key !== "pagodas");
 const EMPTY_FILTERS: Record<FilterKey, string[]> = {
   pagodas: [],
-  topics: [],
   names: [],
   formats: [],
   languages: [],
@@ -62,14 +58,14 @@ const HanNomCollectionItemView = ({
   pageSize = PAGE_SIZE_DEFAULT,
   initialPage = 1,
   collectionSlug = "han-nom-collection",
-  showCatalogFilters = false,
+  showPagodaFilter = false,
 }: HanNomCollectionItemViewProps) => {
   const t = useTranslations();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  const filters: ReadonlyArray<typeof FILTER_KEYS[number]> = showCatalogFilters
+  const filters: ReadonlyArray<typeof FILTER_KEYS[number]> = showPagodaFilter
     ? FILTER_KEYS
     : STANDARD_FILTERS;
 
@@ -94,7 +90,6 @@ const HanNomCollectionItemView = ({
     Record<FilterKey, boolean>
   >({
     pagodas: false,
-    topics: false,
     names: false,
     formats: false,
     languages: false,
@@ -175,7 +170,6 @@ const HanNomCollectionItemView = ({
       },
       {
         pagodas: [],
-        topics: [],
         names: [],
         formats: [],
         languages: [],
@@ -221,7 +215,6 @@ const HanNomCollectionItemView = ({
     setToYear("");
     setShowAllOptions({
       pagodas: false,
-      topics: false,
       names: false,
       formats: false,
       languages: false,

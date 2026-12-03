@@ -31,9 +31,6 @@ const entries = [thangNghiem, phoNhan]
         title,
         otherTitles: Array.from(otherTitles),
         pagodas: [pagoda],
-        topics: Array.from(
-          new Set(nomFoundationVolumes.flatMap((volume) => volume.topics))
-        ),
         nomFoundationVolumes,
       };
     })

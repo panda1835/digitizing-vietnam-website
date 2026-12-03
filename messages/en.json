@@ -933,7 +933,6 @@
     "clear-filters": "Clear filters",
     "no-items-match": "No items match your current filters.",
     "category": {
-      "topics": "Topics",
       "pagodas": "Pagoda",
       "names": "Name",
       "part_of": "Part of",

@@ -64,7 +64,7 @@ export default async function PhatHocCollection({
       <HanNomCollectionItemView
         items={items}
         collectionSlug={PHAT_HOC_COLLECTION_SLUG}
-        showCatalogFilters
+        showPagodaFilter
       />
     </div>
   );
