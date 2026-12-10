@@ -1,0 +1,45 @@
+{
+  "book_title": "A Treasury of Vietnamese Folktales",
+  "extracted_range": "1392 - 1433",
+  "total_essays": 4,
+  "sections": [
+    {
+      "section_id": "V",
+      "section_title": "V. Exploring the Origins of Vietnamese Folktales",
+      "essays": [
+        {
+          "essay_number": 1,
+          "title": "Schools of Folktale Scholarship, Past and Present, and the “Common” and the “Particular” in the Folktale",
+          "start_page": 1392,
+          "end_page": 1397,
+          "markdown_file": "essay_01.md",
+          "footnote_count": 10
+        },
+        {
+          "essay_number": 2,
+          "title": "The Foreign Origins of Vietnamese Folktales",
+          "start_page": 1397,
+          "end_page": 1413,
+          "markdown_file": "essay_02.md",
+          "footnote_count": 30
+        },
+        {
+          "essay_number": 3,
+          "title": "Absorbing the Finest Tales of Our Fellow Peoples",
+          "start_page": 1413,
+          "end_page": 1423,
+          "markdown_file": "essay_03.md",
+          "footnote_count": 14
+        },
+        {
+          "essay_number": 4,
+          "title": "The Indigenous Origins of Vietnamese Folktales",
+          "start_page": 1424,
+          "end_page": 1433,
+          "markdown_file": "essay_04.md",
+          "footnote_count": 3
+        }
+      ]
+    }
+  ]
+}

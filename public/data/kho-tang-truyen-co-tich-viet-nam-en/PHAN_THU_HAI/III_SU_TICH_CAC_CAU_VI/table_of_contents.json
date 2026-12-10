@@ -1,0 +1,247 @@
+{
+  "book_title": "A Treasury of Vietnamese Folktales",
+  "extracted_range": "255 - 414",
+  "total_stories": 26,
+  "sections": [
+    {
+      "section_id": "III",
+      "section_title": "III. The Origins of Sayings",
+      "stories": [
+        {
+          "story_number": 36,
+          "title": "Thạch Sùng Still Lacked a Chipped Cooking Pot, or the Origin of the Gecko",
+          "start_page": 255,
+          "end_page": 260,
+          "markdown_file": "story_036.md",
+          "has_khao_di": true,
+          "footnote_count": 7
+        },
+        {
+          "story_number": 37,
+          "title": "Fat Cattle, Thin Cattle",
+          "start_page": 261,
+          "end_page": 263,
+          "markdown_file": "story_037.md",
+          "has_khao_di": true,
+          "footnote_count": 1
+        },
+        {
+          "story_number": 38,
+          "title": "“Nữ Hành” and the Basket of Silver",
+          "start_page": 264,
+          "end_page": 265,
+          "markdown_file": "story_038.md",
+          "has_khao_di": false,
+          "footnote_count": 1
+        },
+        {
+          "story_number": 39,
+          "title": "Shaking Like Cao Biền Awakened Too Soon",
+          "start_page": 266,
+          "end_page": 273,
+          "markdown_file": "story_039.md",
+          "has_khao_di": true,
+          "footnote_count": 12
+        },
+        {
+          "story_number": 40,
+          "title": "The Belly Acts, the Stomach Bears It, or the Sniffing Diviner",
+          "start_page": 274,
+          "end_page": 283,
+          "markdown_file": "story_040.md",
+          "has_khao_di": true,
+          "footnote_count": 10
+        },
+        {
+          "story_number": 41,
+          "title": "The Vạn Lịch Coin",
+          "start_page": 296,
+          "end_page": 308,
+          "markdown_file": "story_041.md",
+          "has_khao_di": true,
+          "footnote_count": 20
+        },
+        {
+          "story_number": 42,
+          "title": "What Comes from Heaven Returns to Earth",
+          "start_page": 309,
+          "end_page": 311,
+          "markdown_file": "story_042.md",
+          "has_khao_di": true,
+          "footnote_count": 2
+        },
+        {
+          "story_number": 43,
+          "title": "A Debt of Love Unpaid; Love's Crystal Undissolved Even in the Grave",
+          "start_page": 312,
+          "end_page": 315,
+          "markdown_file": "story_043.md",
+          "has_khao_di": true,
+          "footnote_count": 3
+        },
+        {
+          "story_number": 44,
+          "title": "In Debt Like Lord Chổm",
+          "start_page": 316,
+          "end_page": 320,
+          "markdown_file": "story_044.md",
+          "has_khao_di": true,
+          "footnote_count": 5
+        },
+        {
+          "story_number": 45,
+          "title": "Trương Ba's Soul in the Butcher's Body",
+          "start_page": 321,
+          "end_page": 323,
+          "markdown_file": "story_045.md",
+          "has_khao_di": true,
+          "footnote_count": 3
+        },
+        {
+          "story_number": 46,
+          "title": "The Child Is Born Before the Father; the Grandchild Keeps House Before the Grandfather Is Born",
+          "start_page": 324,
+          "end_page": 327,
+          "markdown_file": "story_046.md",
+          "has_khao_di": true,
+          "footnote_count": 4
+        },
+        {
+          "story_number": 47,
+          "title": "A Clever Wife with a Foolish Husband Is Like a Jasmine Flower Planted in Buffalo Dung",
+          "start_page": 328,
+          "end_page": 332,
+          "markdown_file": "story_047.md",
+          "has_khao_di": true,
+          "footnote_count": 7
+        },
+        {
+          "story_number": 48,
+          "title": "Save an Animal and It Repays Your Kindness; Save a Human and He Repays You with Harm",
+          "start_page": 333,
+          "end_page": 345,
+          "markdown_file": "story_048.md",
+          "has_khao_di": true,
+          "footnote_count": 15
+        },
+        {
+          "story_number": 49,
+          "title": "The Son Struck by Heaven, or Burying His Mother for the Sake of a Cock",
+          "start_page": 346,
+          "end_page": 347,
+          "markdown_file": "story_049.md",
+          "has_khao_di": false,
+          "footnote_count": 1
+        },
+        {
+          "story_number": 50,
+          "title": "Killing a Dog to Advise a Husband",
+          "start_page": 348,
+          "end_page": 351,
+          "markdown_file": "story_050.md",
+          "has_khao_di": true,
+          "footnote_count": 4
+        },
+        {
+          "story_number": 51,
+          "title": "Parents Raise Children with Boundless Care; Children Support Parents by Counting Months and Days",
+          "start_page": 352,
+          "end_page": 355,
+          "markdown_file": "story_051.md",
+          "has_khao_di": true,
+          "footnote_count": 2
+        },
+        {
+          "story_number": 52,
+          "title": "Not Yet a Doctor, Already Threatening the Whole Canton",
+          "start_page": 356,
+          "end_page": 359,
+          "markdown_file": "story_052.md",
+          "has_khao_di": true,
+          "footnote_count": 4
+        },
+        {
+          "story_number": 53,
+          "title": "You Fell for a Drowned Man, I for a Pair of Stoneware Crocodiles",
+          "start_page": 360,
+          "end_page": 363,
+          "markdown_file": "story_053.md",
+          "has_khao_di": true,
+          "footnote_count": 1
+        },
+        {
+          "story_number": 54,
+          "title": "You Little Ant, Suing over a Sweet Potato",
+          "start_page": 364,
+          "end_page": 366,
+          "markdown_file": "story_054.md",
+          "has_khao_di": true,
+          "footnote_count": 2
+        },
+        {
+          "story_number": 55,
+          "title": "When Fortune Fails, Chinese Yam Can Kill; When Fortune Smiles, Plain Water Can Ease a Birth",
+          "start_page": 367,
+          "end_page": 369,
+          "markdown_file": "story_055.md",
+          "has_khao_di": true,
+          "footnote_count": 4
+        },
+        {
+          "story_number": 56,
+          "title": "The Faithful Wife with Two Husbands",
+          "start_page": 370,
+          "end_page": 372,
+          "markdown_file": "story_056.md",
+          "has_khao_di": true,
+          "footnote_count": 1
+        },
+        {
+          "story_number": 57,
+          "title": "Suing a Banyan Branch",
+          "start_page": 373,
+          "end_page": 379,
+          "markdown_file": "story_057.md",
+          "has_khao_di": true,
+          "footnote_count": 8
+        },
+        {
+          "story_number": 58,
+          "title": "A Big Head but Foolish, Small Balls but Clever",
+          "start_page": 380,
+          "end_page": 388,
+          "markdown_file": "story_058.md",
+          "has_khao_di": true,
+          "footnote_count": 12
+        },
+        {
+          "story_number": 59,
+          "title": "People Die for Greed of Wealth; Birds Perish for Greed of Food",
+          "start_page": 389,
+          "end_page": 392,
+          "markdown_file": "story_059.md",
+          "has_khao_di": true,
+          "footnote_count": 5
+        },
+        {
+          "story_number": 60,
+          "title": "Lying Like Cuội",
+          "start_page": 393,
+          "end_page": 411,
+          "markdown_file": "story_060.md",
+          "has_khao_di": true,
+          "footnote_count": 12
+        },
+        {
+          "story_number": 61,
+          "title": "Heaven Takes Back What Heaven Gave; What Can Your Staring Frog's Eyes Do to Heaven?",
+          "start_page": 412,
+          "end_page": 414,
+          "markdown_file": "story_061.md",
+          "has_khao_di": true,
+          "footnote_count": 2
+        }
+      ]
+    }
+  ]
+}

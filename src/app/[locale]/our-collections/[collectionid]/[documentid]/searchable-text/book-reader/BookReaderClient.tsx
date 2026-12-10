@@ -334,6 +334,11 @@ export default function BookReaderClient({
           isPending && "opacity-50"
         )}
       >
+        {entry.aiTranslated && (
+          <p role="status" className="mb-6 text-sm italic text-gray-700">
+            {t("aiTranslationDisclosure")}
+          </p>
+        )}
         <EntryMarkdown
           key={`${entry.muc}|${highlightName ?? ""}|${
             targetFootnoteIndex ?? ""

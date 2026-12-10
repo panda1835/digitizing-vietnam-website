@@ -1,0 +1,45 @@
+{
+  "book_title": "A Treasury of Vietnamese Folktales",
+  "extracted_range": "73 - 84",
+  "total_essays": 4,
+  "sections": [
+    {
+      "section_id": "III",
+      "section_title": "III. Vietnamese Folktales through the Ages",
+      "essays": [
+        {
+          "essay_number": 1,
+          "title": "Myths and Legends: The Oldest Kinds of Vietnamese Tales",
+          "start_page": 73,
+          "end_page": 75,
+          "markdown_file": "essay_01.md",
+          "footnote_count": 0
+        },
+        {
+          "essay_number": 2,
+          "title": "Folktales in the Period of Independent Feudal Rule",
+          "start_page": 75,
+          "end_page": 77,
+          "markdown_file": "essay_02.md",
+          "footnote_count": 1
+        },
+        {
+          "essay_number": 3,
+          "title": "Việt điện u linh tập, Lĩnh-Nam chích quái, and Later Collections of Traditional Tales",
+          "start_page": 77,
+          "end_page": 80,
+          "markdown_file": "essay_03.md",
+          "footnote_count": 6
+        },
+        {
+          "essay_number": 4,
+          "title": "The Period of Decline of the Vietnamese Folktale",
+          "start_page": 80,
+          "end_page": 84,
+          "markdown_file": "essay_04.md",
+          "footnote_count": 7
+        }
+      ]
+    }
+  ]
+}
