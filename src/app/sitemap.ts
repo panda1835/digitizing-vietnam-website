@@ -12,7 +12,6 @@ const staticPages = [
   "",
   "/about-us",
   "/our-collections",
-  "/our-collections/phat-hoc-collection",
   "/pedagogy",
   "/outreach",
   "/highlights",

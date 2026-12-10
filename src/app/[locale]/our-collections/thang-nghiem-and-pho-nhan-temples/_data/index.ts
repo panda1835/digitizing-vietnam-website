@@ -2,18 +2,8 @@ import { getHanNomManifestEntries } from "../../han-nom-collection/_data";
 import thangNghiem from "./chua-thang-nghiem.json";
 import phoNhan from "./chua-pho-nhan.json";
 
-export const PHAT_HOC_COLLECTION_SLUG = "phat-hoc-collection";
+export const PHAT_HOC_COLLECTION_SLUG = "thang-nghiem-and-pho-nhan-temples";
 export const PHAT_HOC_COLLECTION_PATH = `/our-collections/${PHAT_HOC_COLLECTION_SLUG}`;
-
-export function getPhatHocFallback(locale: string) {
-  return {
-    title: "Phật học",
-    abstract:
-      locale === "vi"
-        ? "Khám phá các văn bản Hán-Nôm của chùa Thắng Nghiêm và chùa Phổ Nhân, do Hội Bảo tồn Di sản chữ Nôm số hóa và được Thư viện Đại học Columbia cung cấp."
-        : "Explore Hán-Nôm texts from Chùa Thắng Nghiêm and Chùa Phổ Nhân, digitized by the Vietnamese Nôm Preservation Foundation and available through Columbia University Libraries.",
-  };
-}
 
 const columbiaByDoi = new Map(
   getHanNomManifestEntries().map((entry) => [entry.doi, entry])

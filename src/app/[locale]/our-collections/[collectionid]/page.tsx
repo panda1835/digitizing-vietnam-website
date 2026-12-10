@@ -1,6 +1,7 @@
 import { getLocalizedCollectionLanguages } from "@/lib/collection-seo";
-import { getCollectionCanonical, getCollectionLanguages } from "@/utils/seo";
+import { getCollectionCanonical } from "@/utils/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
 import qs from "qs";
 
 import { fetcher } from "@/lib/api";
@@ -13,9 +14,8 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { getHanNomManifestEntries } from "../han-nom-collection/_data";
 import {
   getPhatHocEntries,
-  getPhatHocFallback,
   PHAT_HOC_COLLECTION_SLUG,
-} from "../phat-hoc-collection/_data";
+} from "../thang-nghiem-and-pho-nhan-temples/_data";
 import {
   getEdictEntries,
   EDICTS_COLLECTION_SLUG,
@@ -53,10 +53,6 @@ export async function generateMetadata({
     ),
   };
   const t = await getTranslations();
-  const phatHocFallback =
-    params.collectionid === PHAT_HOC_COLLECTION_SLUG
-      ? getPhatHocFallback(params.locale)
-      : undefined;
 
   try {
     const queryParams = {
@@ -76,11 +72,7 @@ export async function generateMetadata({
 
     if (data.data && data.data.length > 0) {
       const collection = data.data[0];
-      const title = phatHocFallback
-        ? collection.title?.trim() || phatHocFallback.title
-        : collection.title;
-      const description =
-        stripHtmlTags(collection.abstract) || phatHocFallback?.abstract;
+      const description = stripHtmlTags(collection.abstract);
       const ogImage = getStrapiImageUrl(
         Array.isArray(collection.thumbnail)
           ? collection.thumbnail[0]?.url
@@ -95,7 +87,7 @@ export async function generateMetadata({
             searchParams?.page
           ),
         },
-        title: `${title} | Digitizing Việt Nam`,
+        title: `${collection.title} | Digitizing Việt Nam`,
         description,
         openGraph: {
           ...(ogImage ? { images: [{ url: ogImage }] } : {}),
@@ -106,22 +98,7 @@ export async function generateMetadata({
     console.error("Error fetching collection metadata:", error);
   }
 
-  if (phatHocFallback) {
-    return {
-      alternates: {
-        ...alternates,
-        languages: getCollectionLanguages(
-          ["en", "vi"].map((locale) => ({
-            locale,
-            collectionSlug: PHAT_HOC_COLLECTION_SLUG,
-          })),
-          searchParams?.page
-        ),
-      },
-      title: `${phatHocFallback.title} | Digitizing Việt Nam`,
-      description: phatHocFallback.abstract,
-    };
-  }
+  if (params.collectionid === PHAT_HOC_COLLECTION_SLUG) notFound();
 
   return {
     alternates,
@@ -172,7 +149,6 @@ const OurCollections = async ({
   const collectionId = collectionid;
   const isStaticCollection = STATIC_COLLECTION_SLUGS.has(collectionId);
   const isPhatHoc = collectionId === PHAT_HOC_COLLECTION_SLUG;
-  const phatHocFallback = isPhatHoc ? getPhatHocFallback(locale) : undefined;
   const requestedPage = Number.parseInt(searchParams?.page || "1", 10);
   const safeRequestedPage = Number.isNaN(requestedPage) ? 1 : requestedPage;
 
@@ -182,9 +158,9 @@ const OurCollections = async ({
     [];
   let featuredBlogs = [];
   let collectionMetadata: { slug: string; title: string; abstract: string } = {
-    slug: isPhatHoc ? collectionId : "",
-    title: phatHocFallback?.title ?? "",
-    abstract: phatHocFallback?.abstract ?? "",
+    slug: "",
+    title: "",
+    abstract: "",
   };
 
   try {
@@ -223,12 +199,8 @@ const OurCollections = async ({
       featuredBlogs = collectionData.featured_blogs ?? [];
       collectionMetadata = {
         slug: collectionData.slug,
-        title: phatHocFallback
-          ? collectionData.title?.trim() || phatHocFallback.title
-          : collectionData.title,
-        abstract: phatHocFallback
-          ? collectionData.abstract?.trim() || phatHocFallback.abstract
-          : collectionData.abstract,
+        title: collectionData.title,
+        abstract: collectionData.abstract,
       };
       if (!isStaticCollection) {
         collectionItems.sort((a, b) => a.display_order - b.display_order);
@@ -237,6 +209,8 @@ const OurCollections = async ({
   } catch (error) {
     console.error("Error fetching collection:", error);
   }
+
+  if (isPhatHoc && !collectionMetadata.slug) notFound();
 
   return (
     <div className="flex flex-col w-full items-center">
