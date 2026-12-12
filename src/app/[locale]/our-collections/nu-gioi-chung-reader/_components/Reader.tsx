@@ -11,7 +11,7 @@ import {
 } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
-import { List, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, List, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { merriweather } from "@/fonts/merriweather";
@@ -79,6 +79,9 @@ export default function Reader() {
   const issue = contents?.find(({ so }) => so === target.so);
   const data = loaded && loaded.so === issue?.so ? loaded.data : null;
   const so = issue?.so ?? FIRST_ISSUE;
+  const at = contents && issue ? contents.indexOf(issue) : -1;
+  const previous = at > 0 ? contents![at - 1] : null;
+  const next = at >= 0 ? contents![at + 1] ?? null : null;
 
   // ---- The site's frame: the nav bar's height, and the width inside a scrollbar ----
 
@@ -334,10 +337,34 @@ export default function Reader() {
             )}
             {labels.contents}
           </button>
-          <h1 className={`${merriweather.className} ${styles.title}`}>
-            <span className="max-md:sr-only">Nữ Giới Chung · </span>
+          <p className={`${merriweather.className} ${styles.title}`}>
             {issue && labels.issueDate(issue.so, issue.date)}
-          </h1>
+          </p>
+          <div className={styles.issueNav}>
+            <button
+              type="button"
+              aria-label={labels.previousIssue}
+              title={labels.previousIssue}
+              disabled={!previous}
+              onClick={() =>
+                previous &&
+                go({ so: previous.so, id: null, move: "both" }, "push")
+              }
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden />
+            </button>
+            <button
+              type="button"
+              aria-label={labels.nextIssue}
+              title={labels.nextIssue}
+              disabled={!next}
+              onClick={() =>
+                next && go({ so: next.so, id: null, move: "both" }, "push")
+              }
+            >
+              <ChevronRight className="h-5 w-5" aria-hidden />
+            </button>
+          </div>
         </div>
         {open && contents && (
           <Contents

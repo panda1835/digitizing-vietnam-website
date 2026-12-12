@@ -31,10 +31,17 @@ const Article = memo(function Article({
       data-active={active || undefined}
     >
       <div className={styles.meta}>
-        <span lang="vi">{[item.muc, ...item.authors].join(" · ")}</span>
+        <span lang="vi">
+          <span className={styles.muc}>{item.muc}</span>
+          {item.authors.length > 0 && ` · ${item.authors.join(" · ")}`}
+        </span>
         <span className={styles.actions}>
           {item.regions.length > 0 && (
-            <button type="button" onClick={() => onViewScan(item.id)}>
+            <button
+              type="button"
+              className={styles.viewScan}
+              onClick={() => onViewScan(item.id)}
+            >
               <FileText className="h-4 w-4" aria-hidden /> {labels.viewScan}
             </button>
           )}

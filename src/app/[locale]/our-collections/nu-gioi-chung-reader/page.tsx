@@ -1,15 +1,19 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import {
   getCollectionCanonical,
   getCollectionLanguages,
   SITE_URL,
 } from "@/utils/seo";
+import { PageHeader } from "@/components/common/PageHeader";
 import Reader from "./_components/Reader";
-
-const SLUG = "nu-gioi-chung-exprimental";
+import {
+  NU_GIOI_CHUNG_COLLECTION_SLUG,
+  READER_SLUG as SLUG,
+} from "./_data/collection";
+import { labelsFor } from "./_data/labels";
 
 type Props = { params: { locale: string } };
 
@@ -42,11 +46,31 @@ export function generateMetadata({ params: { locale } }: Props): Metadata {
   };
 }
 
-export default function Page({ params: { locale } }: Props) {
+export default async function Page({ params: { locale } }: Props) {
   setRequestLocale(locale);
+  const t = await getTranslations();
+  const labels = labelsFor(locale);
   return (
-    <Suspense>
-      <Reader />
-    </Suspense>
+    <>
+      <PageHeader
+        title={labels.collection}
+        subtitle={null}
+        breadcrumbItems={[
+          {
+            label: t("NavigationBar.our-collections"),
+            href: "our-collections",
+          },
+          {
+            label: labels.collection,
+            href: `our-collections/${NU_GIOI_CHUNG_COLLECTION_SLUG}`,
+          },
+          { label: labels.readNewspaper },
+        ]}
+        locale={locale}
+      />
+      <Suspense>
+        <Reader />
+      </Suspense>
+    </>
   );
 }
