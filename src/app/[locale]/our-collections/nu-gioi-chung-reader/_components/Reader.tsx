@@ -25,10 +25,10 @@ import {
 import { labelsFor } from "../_data/labels";
 import styles from "../reader.module.css";
 import Contents from "./Contents";
-import PdfPane, { type PdfJump } from "./PdfPane";
+import ScanPane, { type ScanJump } from "./ScanPane";
 import TextPane, { articleId } from "./TextPane";
 
-type Pane = "text" | "pdf";
+type Pane = "text" | "scan";
 
 /** A place the reader asked for; a new object each time, so that the same place can be asked for twice. */
 type Target = { so: number; id: number | null; move: "both" | Pane };
@@ -62,7 +62,7 @@ export default function Reader() {
   const [target, setTarget] = useState<Target>(() => targetFrom(params));
   const [activeId, setActiveId] = useState<number | null>(null);
   const [pane, setPane] = useState<Pane>("text");
-  const [jump, setJump] = useState<PdfJump | null>(null);
+  const [jump, setJump] = useState<ScanJump | null>(null);
   const [open, setOpen] = useState(false);
   const [split, setSplit] = useState(SPLIT.start);
 
@@ -185,7 +185,7 @@ export default function Reader() {
     }
     setActiveId(item?.id ?? null);
 
-    if (target.move !== "pdf") {
+    if (target.move !== "scan") {
       const article = item && document.getElementById(articleId(item.id));
       if (article) {
         article.scrollIntoView({ block: "start", behavior: "instant" });
@@ -204,7 +204,7 @@ export default function Reader() {
     }
     if (target.move !== "text") {
       const region = item?.regions[0] ?? null;
-      // An Item code couldn't place leaves the PDF alone, unless its Issue has just opened.
+      // An Item code couldn't place leaves the Scans alone, unless its Issue has just opened.
       const opened = lastSo.current !== target.so;
       if (region || !item || opened) setJump({ region });
     }
@@ -223,8 +223,8 @@ export default function Reader() {
   const viewScan = useCallback(
     (id: number) => {
       textPlace.current = window.scrollY;
-      setPane("pdf");
-      go({ so, id, move: "pdf" }, "replace");
+      setPane("scan");
+      go({ so, id, move: "scan" }, "replace");
     },
     [go, so]
   );
@@ -247,13 +247,13 @@ export default function Reader() {
 
   const switchTo = (next: Pane) => {
     if (next === pane) return;
-    if (next === "pdf") textPlace.current = window.scrollY;
+    if (next === "scan") textPlace.current = window.scrollY;
     setPane(next);
     if (next === "text") restoring.current = true;
   };
   useLayoutEffect(() => {
     if (!isPhone()) return;
-    if (pane === "pdf")
+    if (pane === "scan")
       root.current!.scrollIntoView({ block: "start", behavior: "instant" });
     else if (restoring.current)
       window.scrollTo({ top: textPlace.current, behavior: "instant" });
@@ -437,8 +437,9 @@ export default function Reader() {
         <div className={styles.scan}>
           {!data && <div className="md:hidden">{status}</div>}
           {issue && data && (
-            <PdfPane
-              issueKey={issue.key}
+            <ScanPane
+              so={issue.so}
+              locale={locale}
               pages={data.pages}
               items={data.items}
               activeId={activeId}
@@ -451,7 +452,7 @@ export default function Reader() {
       </div>
 
       <div className={styles.paneSwitch}>
-        {(["text", "pdf"] as const).map((each) => (
+        {(["text", "scan"] as const).map((each) => (
           <button
             key={each}
             type="button"
