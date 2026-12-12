@@ -26,6 +26,8 @@ import {
   BORGIA_COLLECTION_SLUG,
 } from "../the-borgia-tonchinensis-collection/_data";
 import BorgiaCollectionItemView from "../the-borgia-tonchinensis-collection/_components/BorgiaCollectionItemView";
+import { NU_GIOI_CHUNG_COLLECTION_SLUG } from "../nu-gioi-chung-reader/_data/collection";
+import ReaderCard from "../nu-gioi-chung-reader/_components/ReaderCard";
 
 import { Metadata } from "next";
 import { stripHtmlTags, getStrapiImageUrl } from "@/utils/seo";
@@ -255,6 +257,9 @@ const OurCollections = async ({
           collectionItems={collectionItems}
           collectionMetadata={collectionMetadata}
         />
+      )}
+      {collectionId === NU_GIOI_CHUNG_COLLECTION_SLUG && (
+        <ReaderCard locale={locale} />
       )}
       <Separator className=" w-full" />
       <FeatureArticle highlights={featuredBlogs} locale={locale} />

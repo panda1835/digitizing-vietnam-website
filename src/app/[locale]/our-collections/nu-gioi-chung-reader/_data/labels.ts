@@ -1,9 +1,13 @@
 const vi = {
+  collection: "Nữ Giới Chung",
+  readNewspaper: "Đọc báo",
   contents: "Mục lục",
   issues: "Các số báo",
   sections: "Các mục",
   titles: "Các bài",
   issue: (so: number) => `Số ${so}`,
+  previousIssue: "Số trước",
+  nextIssue: "Số sau",
   issueDate: (so: number, date: string) => {
     const [year, month, day] = date.split("-").map(Number);
     return `Số ${so} – ${day}/${month}/${year}`;
@@ -34,11 +38,15 @@ const vi = {
 export type Labels = typeof vi;
 
 const en: Labels = {
+  collection: "Women's Bell",
+  readNewspaper: "Read the newspaper",
   contents: "Contents",
   issues: "Issues",
   sections: "Sections",
   titles: "Items",
   issue: (so) => `No. ${so}`,
+  previousIssue: "Previous issue",
+  nextIssue: "Next issue",
   issueDate: (so, date) =>
     `No. ${so} – ${new Date(date).toLocaleDateString("en-GB", {
       day: "numeric",
