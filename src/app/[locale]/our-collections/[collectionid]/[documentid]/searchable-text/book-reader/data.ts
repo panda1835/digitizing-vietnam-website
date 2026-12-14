@@ -24,6 +24,8 @@ export interface BookConfig {
   id: string;
   /** Folder under public/data/. */
   dataFolder: string;
+  /** Complete translated edition under public/data/, when selected. */
+  translationFolder?: string;
   /**
    * "parts": Kho Tàng's Preface, Parts → Sections → Stories/Essays and the
    * Bibliography, one contents tab each. "flat": a Preface then numbered
@@ -43,7 +45,7 @@ export interface BookConfig {
 }
 
 const dataDir = (book: BookConfig) =>
-  join(process.cwd(), "public/data", book.dataFolder);
+  join(process.cwd(), "public/data", book.translationFolder ?? book.dataFolder);
 
 /** Division id of the Bibliography; a Part's is "phan-<n>". */
 export const BIBLIOGRAPHY_DIVISION_ID = "thu-muc";
@@ -65,6 +67,8 @@ export type EntryKind =
   | "bibliography-section";
 
 export interface Entry {
+  /** Whether to show the AI translation disclosure. */
+  aiTranslated?: boolean;
   kind: EntryKind;
   /**
    * The `?muc=` slug, e.g. "loi-noi-dau", "truyen-62", "phan-1-muc-ii-bai-3",
@@ -225,7 +229,7 @@ const sectionEntries = (dir: string, part: TocPart, section: TocSection) => {
 };
 
 const loadBook = (book: BookConfig): Book => {
-  const cached = cachedBooks.get(book.id);
+  const cached = cachedBooks.get(dataDir(book));
   if (cached) return cached;
 
   const dir = dataDir(book);
@@ -239,6 +243,10 @@ const loadBook = (book: BookConfig): Book => {
     if (bySlug.has(entry.muc)) {
       throw new Error(`[${book.id}] duplicate muc slug "${entry.muc}"`);
     }
+    if (book.translationFolder) {
+      entry.aiTranslated = true;
+      entry.footnoteCount = parseEntryFile(mdPath).footnotes.length;
+    }
     bySlug.set(entry.muc, { index: entries.length, mdPath });
     entries.push(entry);
   };
@@ -249,7 +257,7 @@ const loadBook = (book: BookConfig): Book => {
       : buildPartsDivisions(book, dir, toc as PartsToc, add);
 
   const loaded = { divisions, entries, bySlug };
-  cachedBooks.set(book.id, loaded);
+  cachedBooks.set(dataDir(book), loaded);
   warnFootnoteMismatches(book, loaded);
   return loaded;
 };
@@ -481,10 +489,13 @@ const cachedIndexRows = new Map<string, IndexNameRow[]>();
 
 /** Every (Index Name, target Story) pair whose Story is in the Book, in index order. */
 export const getIndexNameRows = (book: BookConfig): IndexNameRow[] => {
-  const cached = cachedIndexRows.get(book.id);
+  const cached = cachedIndexRows.get(dataDir(book));
   if (cached) return cached;
   const records: IndexNameRecord[] = JSON.parse(
-    readFileSync(join(dataDir(book), "story_name_index.json"), "utf-8")
+    readFileSync(
+      join(process.cwd(), "public/data", book.dataFolder, "story_name_index.json"),
+      "utf-8"
+    )
   );
   const rows = records.flatMap((record) =>
     record.targets.flatMap((target) => {
@@ -499,7 +510,8 @@ export const getIndexNameRows = (book: BookConfig): IndexNameRow[] => {
         {
           name: record.printed,
           qualifier: record.qualifier,
-          textName: target.textName,
+          // The printed index refers to Vietnamese prose.
+          textName: book.translationFolder ? undefined : target.textName,
           location: target.location,
           footnote: target.footnote,
           muc: story.muc,
@@ -509,7 +521,23 @@ export const getIndexNameRows = (book: BookConfig): IndexNameRow[] => {
       ];
     })
   );
-  cachedIndexRows.set(book.id, rows);
+  if (book.translationFolder) {
+    rows.push(
+      ...loadBook(book).entries
+        .filter((entry) => entry.kind === "story")
+        .map((entry) => ({
+          name: entry.title,
+          textName: entry.title,
+          location: "story" as const,
+          muc: entry.muc,
+          storyNumber: entry.number!,
+          storyTitle: entry.title,
+          qualifier: undefined,
+          footnote: undefined,
+        }))
+    );
+  }
+  cachedIndexRows.set(dataDir(book), rows);
   return rows;
 };
 

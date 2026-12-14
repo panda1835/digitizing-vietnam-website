@@ -1,6 +1,7 @@
 import { getLocalizedCollectionLanguages } from "@/lib/collection-seo";
 import { getCollectionCanonical } from "@/utils/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { notFound } from "next/navigation";
 import qs from "qs";
 
 import { fetcher } from "@/lib/api";
@@ -11,6 +12,10 @@ import CollectionItemView from "./CollectionItemView";
 import FeatureArticle from "./FeatureArticle";
 import { PageHeader } from "@/components/common/PageHeader";
 import { getHanNomManifestEntries } from "../han-nom-collection/_data";
+import {
+  getPhatHocEntries,
+  PHAT_HOC_COLLECTION_SLUG,
+} from "../thang-nghiem-and-pho-nhan-temples/_data";
 import {
   getEdictEntries,
   EDICTS_COLLECTION_SLUG,
@@ -27,6 +32,7 @@ import { stripHtmlTags, getStrapiImageUrl } from "@/utils/seo";
 
 const STATIC_COLLECTION_SLUGS = new Set([
   "han-nom-collection",
+  PHAT_HOC_COLLECTION_SLUG,
   EDICTS_COLLECTION_SLUG,
   BORGIA_COLLECTION_SLUG,
 ]);
@@ -92,6 +98,8 @@ export async function generateMetadata({
     console.error("Error fetching collection metadata:", error);
   }
 
+  if (params.collectionid === PHAT_HOC_COLLECTION_SLUG) notFound();
+
   return {
     alternates,
     title: `${t("NavigationBar.our-collections")} | Digitizing Việt Nam`,
@@ -140,6 +148,7 @@ const OurCollections = async ({
 
   const collectionId = collectionid;
   const isStaticCollection = STATIC_COLLECTION_SLUGS.has(collectionId);
+  const isPhatHoc = collectionId === PHAT_HOC_COLLECTION_SLUG;
   const requestedPage = Number.parseInt(searchParams?.page || "1", 10);
   const safeRequestedPage = Number.isNaN(requestedPage) ? 1 : requestedPage;
 
@@ -184,21 +193,24 @@ const OurCollections = async ({
     const dataCollectionItem = await fetcher(urlCollectionItem, {
       next: { revalidate: 3600 }, // Cache for 1 hour
     });
-    const collectionData = dataCollectionItem.data[0];
-    collectionItems = collectionData.collection_items ?? [];
-    featuredBlogs = collectionData.featured_blogs ?? [];
-    collectionMetadata = {
-      slug: collectionData.slug,
-      title: collectionData.title,
-      abstract: collectionData.abstract,
-    };
-    // Sort collection items by display order
-    if (!isStaticCollection) {
-      collectionItems.sort((a, b) => a.display_order - b.display_order);
+    const collectionData = dataCollectionItem.data?.[0];
+    if (collectionData) {
+      collectionItems = collectionData.collection_items ?? [];
+      featuredBlogs = collectionData.featured_blogs ?? [];
+      collectionMetadata = {
+        slug: collectionData.slug,
+        title: collectionData.title,
+        abstract: collectionData.abstract,
+      };
+      if (!isStaticCollection) {
+        collectionItems.sort((a, b) => a.display_order - b.display_order);
+      }
     }
   } catch (error) {
     console.error("Error fetching collection:", error);
   }
+
+  if (isPhatHoc && !collectionMetadata.slug) notFound();
 
   return (
     <div className="flex flex-col w-full items-center">
@@ -216,12 +228,13 @@ const OurCollections = async ({
       />
       {/* Collections whose items come from a local snapshot render their own
           view; everything else uses the Strapi-backed grid. */}
-      {collectionId === "han-nom-collection" ? (
+      {collectionId === "han-nom-collection" || isPhatHoc ? (
         <HanNomCollectionItemView
-          items={getHanNomManifestEntries()}
+          items={isPhatHoc ? getPhatHocEntries() : getHanNomManifestEntries()}
+          collectionSlug={collectionId}
+          showPagodaFilter={isPhatHoc}
           initialPage={safeRequestedPage}
           pageSize={20}
-          learnMoreLabel={t("Button.learn-more")}
         />
       ) : collectionId === EDICTS_COLLECTION_SLUG ? (
         <EdictCollectionItemView

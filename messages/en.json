@@ -1015,6 +1015,7 @@
     }
   },
   "BookReader": {
+    "aiTranslationDisclosure": "The English version of the text was translated automatically with the help of AI. If you notice any errors, please let us know at info@digitizingvietnam.com.",
     "contentsTitle": "Contents",
     "partTab": "Part {n}",
     "bibliographyTab": "Bibliography",

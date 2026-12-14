@@ -1,0 +1,238 @@
+{
+  "book_title": "A Treasury of Vietnamese Folktales",
+  "extracted_range": "86 - 203",
+  "total_stories": 25,
+  "sections": [
+    {
+      "section_id": "I",
+      "section_title": "I. The Origins of Things",
+      "stories": [
+        {
+          "story_number": 1,
+          "title": "The Origin of the Watermelon",
+          "start_page": 86,
+          "end_page": 89,
+          "markdown_file": "story_001.md",
+          "has_khao_di": false,
+          "footnote_count": 1
+        },
+        {
+          "story_number": 2,
+          "title": "The Origin of Betel, Areca, and Lime",
+          "start_page": 90,
+          "end_page": 94,
+          "markdown_file": "story_002.md",
+          "has_khao_di": true,
+          "footnote_count": 6
+        },
+        {
+          "story_number": 3,
+          "title": "The Origin of the Durian",
+          "start_page": 95,
+          "end_page": 97,
+          "markdown_file": "story_003.md",
+          "has_khao_di": false,
+          "footnote_count": 1
+        },
+        {
+          "story_number": 4,
+          "title": "The Origin of the Huyết Dụ Plant",
+          "start_page": 98,
+          "end_page": 99,
+          "markdown_file": "story_004.md",
+          "has_khao_di": true,
+          "footnote_count": 2
+        },
+        {
+          "story_number": 5,
+          "title": "The Origin of the Hít Cô Bird",
+          "start_page": 100,
+          "end_page": 102,
+          "markdown_file": "story_005.md",
+          "has_khao_di": true,
+          "footnote_count": 5
+        },
+        {
+          "story_number": 6,
+          "title": "The Origin of the Tu Hú Bird",
+          "start_page": 103,
+          "end_page": 106,
+          "markdown_file": "story_006.md",
+          "has_khao_di": true,
+          "footnote_count": 3
+        },
+        {
+          "story_number": 7,
+          "title": "The Origin of the Quốc Bird",
+          "start_page": 107,
+          "end_page": 110,
+          "markdown_file": "story_007.md",
+          "has_khao_di": true,
+          "footnote_count": 6
+        },
+        {
+          "story_number": 8,
+          "title": "The Origin of the “Five Buffaloes, Six Posts” and “Seize Her, Tie Her to a Post” Birds",
+          "start_page": 111,
+          "end_page": 114,
+          "markdown_file": "story_008.md",
+          "has_khao_di": true,
+          "footnote_count": 5
+        },
+        {
+          "story_number": 9,
+          "title": "The Origin of the Đa Đa Bird",
+          "start_page": 115,
+          "end_page": 117,
+          "markdown_file": "story_009.md",
+          "has_khao_di": true,
+          "footnote_count": 5
+        },
+        {
+          "story_number": 10,
+          "title": "The Origin of the Frog",
+          "start_page": 118,
+          "end_page": 120,
+          "markdown_file": "story_010.md",
+          "has_khao_di": true,
+          "footnote_count": 2
+        },
+        {
+          "story_number": 11,
+          "title": "The Origin of the Mosquito",
+          "start_page": 121,
+          "end_page": 126,
+          "markdown_file": "story_011.md",
+          "has_khao_di": true,
+          "footnote_count": 5
+        },
+        {
+          "story_number": 12,
+          "title": "The Origin of the Monkey",
+          "start_page": 127,
+          "end_page": 143,
+          "markdown_file": "story_012.md",
+          "has_khao_di": true,
+          "footnote_count": 24
+        },
+        {
+          "story_number": 13,
+          "title": "The Origin of the He Fish",
+          "start_page": 144,
+          "end_page": 150,
+          "markdown_file": "story_013.md",
+          "has_khao_di": true,
+          "footnote_count": 7
+        },
+        {
+          "story_number": 14,
+          "title": "The Origin of the Horseshoe Crab",
+          "start_page": 151,
+          "end_page": 152,
+          "markdown_file": "story_014.md",
+          "has_khao_di": false,
+          "footnote_count": 1
+        },
+        {
+          "story_number": 15,
+          "title": "The Origin of the Dã Tràng Crab",
+          "start_page": 153,
+          "end_page": 165,
+          "markdown_file": "story_015.md",
+          "has_khao_di": true,
+          "footnote_count": 17
+        },
+        {
+          "story_number": 16,
+          "title": "The Origin of the Crow's and Peacock's Plumage",
+          "start_page": 166,
+          "end_page": 169,
+          "markdown_file": "story_016.md",
+          "has_khao_di": true,
+          "footnote_count": 6
+        },
+        {
+          "story_number": 17,
+          "title": "The Origin of the Calls of Vạc, Cộc, Dủ Dỉ, Đa Đa, and Mouse",
+          "start_page": 170,
+          "end_page": 171,
+          "markdown_file": "story_017.md",
+          "has_khao_di": false,
+          "footnote_count": 4
+        },
+        {
+          "story_number": 18,
+          "title": "The Origin of the Mark Beneath the Buffalo's Neck",
+          "start_page": 172,
+          "end_page": 174,
+          "markdown_file": "story_018.md",
+          "has_khao_di": true,
+          "footnote_count": 2
+        },
+        {
+          "story_number": 19,
+          "title": "The Origin of the Dog's Hind Leg",
+          "start_page": 175,
+          "end_page": 176,
+          "markdown_file": "story_019.md",
+          "has_khao_di": false,
+          "footnote_count": 2
+        },
+        {
+          "story_number": 20,
+          "title": "The Origin of the Broom",
+          "start_page": 177,
+          "end_page": 178,
+          "markdown_file": "story_020.md",
+          "has_khao_di": true,
+          "footnote_count": 1
+        },
+        {
+          "story_number": 21,
+          "title": "The Origin of the Kitchen Gods",
+          "start_page": 179,
+          "end_page": 185,
+          "markdown_file": "story_021.md",
+          "has_khao_di": true,
+          "footnote_count": 6
+        },
+        {
+          "story_number": 22,
+          "title": "The Origin of the Lime Pot",
+          "start_page": 186,
+          "end_page": 188,
+          "markdown_file": "story_022.md",
+          "has_khao_di": true,
+          "footnote_count": 3
+        },
+        {
+          "story_number": 23,
+          "title": "The Origin of the New Year Nêu Pole",
+          "start_page": 189,
+          "end_page": 196,
+          "markdown_file": "story_023.md",
+          "has_khao_di": true,
+          "footnote_count": 9
+        },
+        {
+          "story_number": 24,
+          "title": "The Origin of Bánh Chưng and Bánh Dầy",
+          "start_page": 197,
+          "end_page": 198,
+          "markdown_file": "story_024.md",
+          "has_khao_di": false,
+          "footnote_count": 1
+        },
+        {
+          "story_number": 25,
+          "title": "The Origin of Thác Đao Fields, or the Tale of Lê Phụng Hiểu",
+          "start_page": 199,
+          "end_page": 203,
+          "markdown_file": "story_025.md",
+          "has_khao_di": true,
+          "footnote_count": 4
+        }
+      ]
+    }
+  ]
+}

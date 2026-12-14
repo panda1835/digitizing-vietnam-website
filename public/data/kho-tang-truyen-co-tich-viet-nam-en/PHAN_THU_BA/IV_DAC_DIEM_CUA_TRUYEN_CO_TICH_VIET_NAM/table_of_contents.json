@@ -1,0 +1,45 @@
+{
+  "book_title": "A Treasury of Vietnamese Folktales",
+  "extracted_range": "1341 - 1392",
+  "total_essays": 4,
+  "sections": [
+    {
+      "section_id": "IV",
+      "section_title": "IV. Characteristics of Vietnamese Folktales",
+      "essays": [
+        {
+          "essay_number": 1,
+          "title": "Symbolic Elements in Vietnamese Folktales Generally Remain Close to Human Nature; Everyday-Life Tales Form a Relatively High Proportion, While Magical Tales, Animal Tales, and Tales of Adventure Form a Relatively Low Proportion",
+          "start_page": 1341,
+          "end_page": 1356,
+          "markdown_file": "essay_01.md",
+          "footnote_count": 18
+        },
+        {
+          "essay_number": 2,
+          "title": "Vietnamese Folktales Are Steeped in the Social Life of Old Vietnam and Artistically Embody Gentleness, Compassion, and Moderation in the National Psychology",
+          "start_page": 1356,
+          "end_page": 1371,
+          "markdown_file": "essay_02.md",
+          "footnote_count": 5
+        },
+        {
+          "essay_number": 3,
+          "title": "Vietnamese Folktales Strongly Criticize Reality; Positive Characters Often Reject Established Order and Custom and Resist Pettiness and Mediocrity",
+          "start_page": 1371,
+          "end_page": 1383,
+          "markdown_file": "essay_03.md",
+          "footnote_count": 8
+        },
+        {
+          "essay_number": 4,
+          "title": "A Substantial Body of Vietnamese Folktales Emphasizes Women's Active Role and Expresses Dreams of Free Love and Marriage",
+          "start_page": 1383,
+          "end_page": 1392,
+          "markdown_file": "essay_04.md",
+          "footnote_count": 7
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "book_title": "A Treasury of Vietnamese Folktales",
+  "extracted_range": "59 - 72",
+  "total_essays": 5,
+  "sections": [
+    {
+      "section_id": "II",
+      "section_title": "II. The Origins of Folktales",
+      "essays": [
+        {
+          "essay_number": 1,
+          "title": "The Path of Development from Myth to Folktale",
+          "start_page": 59,
+          "end_page": 61,
+          "markdown_file": "essay_01.md",
+          "footnote_count": 3
+        },
+        {
+          "essay_number": 2,
+          "title": "On What Conception of the Universe Were Legends and Folktales Based?",
+          "start_page": 61,
+          "end_page": 63,
+          "markdown_file": "essay_02.md",
+          "footnote_count": 1
+        },
+        {
+          "essay_number": 3,
+          "title": "The Emergence and Decline of the Folktale",
+          "start_page": 63,
+          "end_page": 66,
+          "markdown_file": "essay_03.md",
+          "footnote_count": 1
+        },
+        {
+          "essay_number": 4,
+          "title": "How a Folktale Takes Shape",
+          "start_page": 66,
+          "end_page": 69,
+          "markdown_file": "essay_04.md",
+          "footnote_count": 3
+        },
+        {
+          "essay_number": 5,
+          "title": "The Creators of Folktales",
+          "start_page": 69,
+          "end_page": 72,
+          "markdown_file": "essay_05.md",
+          "footnote_count": 1
+        }
+      ]
+    }
+  ]
+}

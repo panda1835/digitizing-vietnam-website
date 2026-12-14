@@ -1016,6 +1016,7 @@
     }
   },
   "BookReader": {
+    "aiTranslationDisclosure": "Phiên bản tiếng Anh được dịch tự động với sự hỗ trợ của AI. Nếu phát hiện sai sót, vui lòng cho chúng tôi biết qua email info@digitizingvietnam.com.",
     "contentsTitle": "Mục lục",
     "partTab": "Phần {n}",
     "bibliographyTab": "Thư mục",

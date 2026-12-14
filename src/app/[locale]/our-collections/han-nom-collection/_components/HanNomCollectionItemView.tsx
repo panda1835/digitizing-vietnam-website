@@ -1,34 +1,42 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
-import LearnMoreButton from "@/components/LearnMoreButton";
-import { Merriweather } from "next/font/google";
 import type { HanNomManifestEntry } from "../_data";
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Button } from "@/components/ui/button";
 import { normalizeSearchText } from "@/lib/utils";
 
-const merriweather = Merriweather({ weight: "300", subsets: ["vietnamese"] });
-
 interface HanNomCollectionItemViewProps {
-  items: HanNomManifestEntry[];
+  items: Array<HanNomManifestEntry & { pagodas?: string[] }>;
   pageSize?: number;
   initialPage?: number;
-  learnMoreLabel: string;
+  collectionSlug?: string;
+  showPagodaFilter?: boolean;
 }
 
 const FILTER_KEYS = [
-  { key: "names" },
-  { key: "formats" },
-  { key: "languages" },
+  { key: "pagodas", param: "pagoda" },
+  { key: "names", param: "name" },
+  { key: "formats", param: "format" },
+  { key: "languages", param: "lang" },
 ] as const;
 
 type FilterKey = typeof FILTER_KEYS[number]["key"];
+type FilterOptions = Record<FilterKey, { name: string; count: number }[]>;
+type BrowseItem = HanNomCollectionItemViewProps["items"][number];
+
+const STANDARD_FILTERS = FILTER_KEYS.filter(({ key }) => key !== "pagodas");
+const EMPTY_FILTERS: Record<FilterKey, string[]> = {
+  pagodas: [],
+  names: [],
+  formats: [],
+  languages: [],
+};
 
 const PAGE_SIZE_DEFAULT = 20;
 
@@ -49,12 +57,18 @@ const HanNomCollectionItemView = ({
   items,
   pageSize = PAGE_SIZE_DEFAULT,
   initialPage = 1,
-  learnMoreLabel,
+  collectionSlug = "han-nom-collection",
+  showPagodaFilter = false,
 }: HanNomCollectionItemViewProps) => {
   const t = useTranslations();
+  const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+
+  const filters: ReadonlyArray<typeof FILTER_KEYS[number]> = showPagodaFilter
+    ? FILTER_KEYS
+    : STANDARD_FILTERS;
 
   const getInitialPage = () => {
     const pageFromUrl = Number.parseInt(searchParams.get("page") || "", 10);
@@ -67,14 +81,16 @@ const HanNomCollectionItemView = ({
   );
   const [selectedFilters, setSelectedFilters] = useState<
     Record<FilterKey, string[]>
-  >({
-    names: searchParams.getAll("name"),
-    formats: searchParams.getAll("format"),
-    languages: searchParams.getAll("lang"),
+  >(() => {
+    const selections = { ...EMPTY_FILTERS };
+    for (const { key, param } of filters)
+      selections[key] = searchParams.getAll(param);
+    return selections;
   });
   const [showAllOptions, setShowAllOptions] = useState<
     Record<FilterKey, boolean>
   >({
+    pagodas: false,
     names: false,
     formats: false,
     languages: false,
@@ -107,15 +123,17 @@ const HanNomCollectionItemView = ({
   );
 
   const matchesFacetFilters = useCallback(
-    (item: HanNomManifestEntry, excludedFilter?: FilterKey) => {
-      return FILTER_KEYS.every(({ key }) => {
+    (item: BrowseItem, excludedFilter?: FilterKey) => {
+      return filters.every(({ key }) => {
         if (key === excludedFilter) return true;
         if (selectedFilters[key].length === 0) return true;
 
-        return item[key].some((value) => selectedFilters[key].includes(value));
+        return (item[key] ?? []).some((value) =>
+          selectedFilters[key].includes(value)
+        );
       });
     },
-    [selectedFilters]
+    [filters, selectedFilters]
   );
 
   const filteredItems = useMemo(
@@ -130,16 +148,18 @@ const HanNomCollectionItemView = ({
   );
 
   const optionCountsByKey = useMemo(() => {
-    return FILTER_KEYS.reduce(
+    return filters.reduce<FilterOptions>(
       (acc, filter) => {
-        const counts = new Map<string, number>();
+        const counts = new Map(
+          selectedFilters[filter.key].map((value) => [value, 0])
+        );
 
         items.forEach((item) => {
           if (!matchesSearchQuery(item, normalizedQuery)) return;
           if (!matchesDateRange(item)) return;
           if (!matchesFacetFilters(item, filter.key)) return;
 
-          item[filter.key].forEach((value) => {
+          (item[filter.key] ?? []).forEach((value) => {
             counts.set(value, (counts.get(value) || 0) + 1);
           });
         });
@@ -150,16 +170,20 @@ const HanNomCollectionItemView = ({
         return acc;
       },
       {
-        names: [] as { name: string; count: number }[],
-        formats: [] as { name: string; count: number }[],
-        languages: [] as { name: string; count: number }[],
+        pagodas: [],
+        names: [],
+        formats: [],
+        languages: [],
       }
     );
-  }, [items, normalizedQuery, matchesDateRange, matchesFacetFilters]);
-
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [titleQuery, selectedFilters, fromYear, toYear]);
+  }, [
+    filters,
+    items,
+    normalizedQuery,
+    matchesDateRange,
+    matchesFacetFilters,
+    selectedFilters,
+  ]);
 
   const totalItems = filteredItems.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
@@ -174,6 +198,7 @@ const HanNomCollectionItemView = ({
     value: string,
     checked: boolean
   ) => {
+    setCurrentPage(1);
     setSelectedFilters((prev) => {
       const existing = prev[key];
       const updated = checked
@@ -185,10 +210,16 @@ const HanNomCollectionItemView = ({
 
   const clearAllFilters = () => {
     setTitleQuery("");
-    setSelectedFilters({ names: [], formats: [], languages: [] });
+    setSelectedFilters(EMPTY_FILTERS);
+    setCurrentPage(1);
     setFromYear("");
     setToYear("");
-    setShowAllOptions({ names: false, formats: false, languages: false });
+    setShowAllOptions({
+      pagodas: false,
+      names: false,
+      formats: false,
+      languages: false,
+    });
   };
 
   useEffect(() => {
@@ -196,9 +227,9 @@ const HanNomCollectionItemView = ({
     const trimmedQuery = titleQuery.trim();
 
     if (trimmedQuery) params.set("q", trimmedQuery);
-    selectedFilters.names.forEach((value) => params.append("name", value));
-    selectedFilters.formats.forEach((value) => params.append("format", value));
-    selectedFilters.languages.forEach((value) => params.append("lang", value));
+    for (const { key, param } of filters) {
+      selectedFilters[key].forEach((value) => params.append(param, value));
+    }
     if (fromYear) params.set("from", fromYear);
     if (toYear) params.set("to", toYear);
     if (safeCurrentPage > 1) params.set("page", String(safeCurrentPage));
@@ -206,6 +237,7 @@ const HanNomCollectionItemView = ({
     const nextUrl = params.toString() ? `${pathname}?${params}` : pathname;
     router.replace(nextUrl, { scroll: false });
   }, [
+    filters,
     titleQuery,
     selectedFilters,
     fromYear,
@@ -226,15 +258,24 @@ const HanNomCollectionItemView = ({
             <div className="mt-4">
               <Input
                 value={titleQuery}
-                onChange={(event) => setTitleQuery(event.target.value)}
+                onChange={(event) => {
+                  setTitleQuery(event.target.value);
+                  setCurrentPage(1);
+                }}
                 placeholder={t("Filter.search-title-placeholder")}
                 aria-label={t("Filter.search-title-label")}
               />
             </div>
 
             <div className="mt-4">
-              {FILTER_KEYS.map((filter) => {
+              {filters.map((filter) => {
                 const options = optionCountsByKey[filter.key];
+                const label =
+                  filter.key === "pagodas"
+                    ? locale === "vi"
+                      ? "Chùa"
+                      : "Pagoda"
+                    : t(`Filter.category.${filter.key}`);
                 const isNameFilter = filter.key === "names";
                 const visibleOptions =
                   isNameFilter || showAllOptions[filter.key]
@@ -244,7 +285,7 @@ const HanNomCollectionItemView = ({
                 return (
                   <div key={filter.key} className="mt-6">
                     <div className="font-['Helvetica Neue'] text-lg text-branding-black">
-                      {t(`Filter.category.${filter.key}`)}
+                      {label}
                     </div>
                     <div className="mt-3 space-y-2 max-h-72 overflow-auto pr-1">
                       {visibleOptions.map((option) => (
@@ -304,11 +345,12 @@ const HanNomCollectionItemView = ({
                 <Input
                   className="flex-1"
                   value={fromYear}
-                  onChange={(event) =>
+                  onChange={(event) => {
                     setFromYear(
                       event.target.value.replace(/[^\d]/g, "").slice(0, 4)
-                    )
-                  }
+                    );
+                    setCurrentPage(1);
+                  }}
                   placeholder={t("Filter.year-placeholder")}
                   inputMode="numeric"
                 />
@@ -316,11 +358,12 @@ const HanNomCollectionItemView = ({
                 <Input
                   className="flex-1"
                   value={toYear}
-                  onChange={(event) =>
+                  onChange={(event) => {
                     setToYear(
                       event.target.value.replace(/[^\d]/g, "").slice(0, 4)
-                    )
-                  }
+                    );
+                    setCurrentPage(1);
+                  }}
                   placeholder={t("Filter.year-placeholder")}
                   inputMode="numeric"
                 />
@@ -338,13 +381,13 @@ const HanNomCollectionItemView = ({
 
           <div className="flex-1">
             <div
-              id="han-nom-collection-list"
+              id={`${collectionSlug}-list`}
               className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-8 gap-y-12"
             >
               {currentItems.map((item) => (
                 <div key={item.itemId}>
                   <Link
-                    href={`/our-collections/han-nom-collection/${item.itemId}`}
+                    href={`/our-collections/${collectionSlug}/${item.itemId}`}
                   >
                     {item.thumbnailUrl && (
                       <Image
@@ -358,7 +401,7 @@ const HanNomCollectionItemView = ({
                     )}
                   </Link>
                   <Link
-                    href={`/our-collections/han-nom-collection/${item.itemId}`}
+                    href={`/our-collections/${collectionSlug}/${item.itemId}`}
                   >
                     <div
                       className={`font-['Helvetica Neue'] font-medium text-branding-black text-xl mt-[12px] hover:text-branding-brown hover:underline`}
@@ -371,13 +414,11 @@ const HanNomCollectionItemView = ({
                       {item.otherTitles[0]}
                     </div>
                   )}
-                  {/* <div className="mt-3">
-                    <LearnMoreButton
-                      url={`/our-collections/han-nom-collection/${item.itemId}`}
-                      text={learnMoreLabel}
-                      newTab={false}
-                    />
-                  </div> */}
+                  {item.pagodas?.length ? (
+                    <div className="mt-2 text-sm text-gray-600">
+                      {item.pagodas.join(", ")}
+                    </div>
+                  ) : null}
                 </div>
               ))}
             </div>

@@ -1,0 +1,1276 @@
+{
+  "pagoda": "Chùa Thắng Nghiêm",
+  "nomFoundationCollectionUrl": "https://lib.nomfoundation.org/collection/2/",
+  "columbiaCollectionUrl": "https://dlc.library.columbia.edu/npf_vietnamese",
+  "documents": [
+    {
+      "vnpfId": "tnvnpf-001",
+      "title": "[Chu tộc gia phả]",
+      "columbiaPid": "cul:k98sf7m2mt",
+      "doi": "10.7916/d8-xawz-x297",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-xawz-x297/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-001",
+          "shelfmark": "TN.146",
+          "title": "[Chu tộc gia phả]",
+          "hanNomTitle": "[朱族譜記]",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1255/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-002",
+      "title": "Lê tộc đại tông gia phả",
+      "columbiaPid": "cul:6djh9w0z0z",
+      "doi": "10.7916/d8-kdem-3z23",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-kdem-3z23/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-002",
+          "shelfmark": "TN.147",
+          "title": "[Lê tộc đại tông gia phả]",
+          "hanNomTitle": "[黎族大宗家譜]",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1256/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-003",
+      "title": "Bách dụ kinh",
+      "columbiaPid": "cul:qz612jm8b5",
+      "doi": "10.7916/d8-q7q2-db38",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-q7q2-db38/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-003",
+          "shelfmark": "TN.024",
+          "title": "Bách dụ kinh",
+          "hanNomTitle": "百喻經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1257/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-004",
+      "title": "Công văn tâm nang diệu ngữ q2",
+      "columbiaPid": "cul:1jwstqjs6j",
+      "doi": "10.7916/d8-h4jh-hs34",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-h4jh-hs34/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-004",
+          "shelfmark": "TN.057",
+          "title": "Công văn tâm nang diệu ngữ q2",
+          "hanNomTitle": "攻文心囊妙語",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1258/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-005",
+      "title": "Đại báo phụ mẫu ân trọng kinh q1",
+      "columbiaPid": "cul:m63xsj3x1w",
+      "doi": "10.7916/d8-vm9g-cc98",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-vm9g-cc98/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-005-01",
+          "shelfmark": "TN.039",
+          "title": "Đại báo phụ mẫu ân trọng kinh q1",
+          "hanNomTitle": "大報父母恩重經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1259/"
+        },
+        {
+          "vnpfId": "tnvnpf-005-02",
+          "shelfmark": "TN.040",
+          "title": "Đại báo phụ mẫu ân trọng kinh q2",
+          "hanNomTitle": "大報父母恩重經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1260/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-006",
+      "title": "Quan đế minh thánh kinh giải",
+      "columbiaPid": "cul:w6m905qj26",
+      "doi": "10.7916/d8-khat-6g72",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-khat-6g72/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-006",
+          "shelfmark": "TN.044",
+          "title": "Quan đế minh thánh kinh giải",
+          "hanNomTitle": "關帝明聖經觧",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1261/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-007",
+      "title": "Đại phương quảng phật Hoa nghiêm kinh",
+      "columbiaPid": "cul:hmgqnk9bwt",
+      "doi": "10.7916/d8-027e-7q50",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-027e-7q50/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-007-01",
+          "shelfmark": "TN.061",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.01-05",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1262/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-02",
+          "shelfmark": "TN.062",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.06-10",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1263/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-03",
+          "shelfmark": "TN.063",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.11-15",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1264/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-04",
+          "shelfmark": "TN.064",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.16-20",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1265/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-05",
+          "shelfmark": "TN.065",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.21-25",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1266/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-06",
+          "shelfmark": "TN.066",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.26-30",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1267/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-07",
+          "shelfmark": "TN.067",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.31-35",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1268/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-08",
+          "shelfmark": "TN.068",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.36-40",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1269/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-09",
+          "shelfmark": "TN.069",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.41-45",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1270/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-10",
+          "shelfmark": "TN.070",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.46-50",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1271/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-11",
+          "shelfmark": "TN.071",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.51-55",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1272/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-12",
+          "shelfmark": "TN.072",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.56-60",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1273/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-13",
+          "shelfmark": "TN.073",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.61-65",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1274/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-14",
+          "shelfmark": "TN.074",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.66-70",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1275/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-15",
+          "shelfmark": "TN.075",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.71-75",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1276/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-16",
+          "shelfmark": "TN.076",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.76-80",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1277/"
+        },
+        {
+          "vnpfId": "tnvnpf-007-17",
+          "shelfmark": "TN.077",
+          "title": "Đại phương quảng phật Hoa nghiêm kinh q.81-85",
+          "hanNomTitle": "大方廣佛華嚴經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1278/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-008",
+      "title": "Đại phương tiện Phật báo ân kinh",
+      "columbiaPid": "cul:4f4qrfj8xc",
+      "doi": "10.7916/d8-f4js-fe18",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-f4js-fe18/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-008-01",
+          "shelfmark": "TN.020",
+          "title": "Đại phương tiện Phật báo ân kinh q.01",
+          "hanNomTitle": "大方便佛報恩經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1279/"
+        },
+        {
+          "vnpfId": "tnvnpf-008-02",
+          "shelfmark": "TN.021",
+          "title": "Đại phương tiện Phật báo ân kinh q.02-03",
+          "hanNomTitle": "大方便佛報恩經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1280/"
+        },
+        {
+          "vnpfId": "tnvnpf-008-03",
+          "shelfmark": "TN.022",
+          "title": "Đại phương tiện Phật báo ân kinh q.04-05",
+          "hanNomTitle": "大方便佛報恩經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1281/"
+        },
+        {
+          "vnpfId": "tnvnpf-008-04",
+          "shelfmark": "TN.023",
+          "title": "Đại phương tiện Phật báo ân kinh q.06-07",
+          "hanNomTitle": "大方便佛報恩經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1282/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-009",
+      "title": "Địa tạng Bồ Tát bản nguyện kinh",
+      "columbiaPid": "cul:qrfj6q59b0",
+      "doi": "10.7916/d8-dvtm-a192",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-dvtm-a192/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-009",
+          "shelfmark": "TN.055",
+          "title": "Địa tạng Bồ Tát bản nguyện kinh",
+          "hanNomTitle": "地藏菩蕯本願經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1283/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-010",
+      "title": "Diệu pháp liên hoa kinh",
+      "columbiaPid": "cul:mw6m905smm",
+      "doi": "10.7916/d8-tnp9-qt36",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-tnp9-qt36/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-010-01",
+          "shelfmark": "TN.100",
+          "title": "Diệu pháp liên hoa kinh q.01",
+          "hanNomTitle": "妙法蓮華經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1284/"
+        },
+        {
+          "vnpfId": "tnvnpf-010-02",
+          "shelfmark": "TN.101",
+          "title": "Diệu pháp liên hoa kinh q.02",
+          "hanNomTitle": "妙法蓮華經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1285/"
+        },
+        {
+          "vnpfId": "tnvnpf-010-03",
+          "shelfmark": "TN.102",
+          "title": "Diệu pháp liên hoa kinh q.03",
+          "hanNomTitle": "妙法蓮華經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1286/"
+        },
+        {
+          "vnpfId": "tnvnpf-010-04",
+          "shelfmark": "TN.103",
+          "title": "Diệu pháp liên hoa kinh q.04",
+          "hanNomTitle": "妙法蓮華經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1287/"
+        },
+        {
+          "vnpfId": "tnvnpf-010-05",
+          "shelfmark": "TN.104",
+          "title": "Diệu pháp liên hoa kinh q.05",
+          "hanNomTitle": "妙法蓮華經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1288/"
+        },
+        {
+          "vnpfId": "tnvnpf-010-06",
+          "shelfmark": "TN.105",
+          "title": "Diệu pháp liên hoa kinh q.06",
+          "hanNomTitle": "妙法蓮華經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1289/"
+        },
+        {
+          "vnpfId": "tnvnpf-010-07",
+          "shelfmark": "TN.106",
+          "title": "Diệu pháp liên hoa kinh q.07",
+          "hanNomTitle": "妙法蓮華經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1290/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-011",
+      "title": "Đính Phong Tùng Lục tân soạn tẩm tử Tâm nang đại tập. Q.01-02",
+      "columbiaPid": "cul:s7h44j11vz",
+      "doi": "10.7916/d8-717z-v064",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-717z-v064/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-011",
+          "shelfmark": "TN.056",
+          "title": "Đính Phong Tùng Lục tân soạn tẩm tử Tâm nang đại tập q.01-02",
+          "hanNomTitle": "頂峯菘菉 新撰鋟梓心囊大集",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1291/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-013",
+      "title": "Duy thức tam thập tụng thích lược",
+      "columbiaPid": "cul:h18931zfx3",
+      "doi": "10.7916/d8-rx26-zb18",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-rx26-zb18/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-013",
+          "shelfmark": "TN.027",
+          "title": "Duy thức tam thập tụng thích lược",
+          "hanNomTitle": "唯識三十誦釋略",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1292/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-014",
+      "title": "Hiền ngu nhân duyên kinh",
+      "columbiaPid": "cul:n5tb2rbr4p",
+      "doi": "10.7916/d8-hk9x-e025",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-hk9x-e025/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-014-01",
+          "shelfmark": "TN.053",
+          "title": "Hiền ngu nhân duyên kinh q.trung",
+          "hanNomTitle": "賢愚因緣經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1293/"
+        },
+        {
+          "vnpfId": "tnvnpf-014-02",
+          "shelfmark": "TN.052",
+          "title": "Hiền ngu nhân duyên kinh q.hạ",
+          "hanNomTitle": "賢愚因緣經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1294/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-015",
+      "title": "Khâm Thiên giải ách kinh",
+      "columbiaPid": "cul:h18931zfx4",
+      "doi": "10.7916/d8-9bgy-nk93",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-9bgy-nk93/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-015",
+          "shelfmark": "TN.046",
+          "title": "Khâm Thiên giải ách kinh",
+          "hanNomTitle": "欽天解厄經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1295/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-016",
+      "title": "Kim Cương bát nhã ba la mật kinh",
+      "columbiaPid": "cul:b2rbnzs9px",
+      "doi": "10.7916/d8-29px-k531",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-29px-k531/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-016",
+          "shelfmark": "TN.028",
+          "title": "Kim Cương bát nhã ba la mật kinh",
+          "hanNomTitle": "金剛般若波羅密經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1296/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-017",
+      "title": "Kim Quang minh kinh q01-02",
+      "columbiaPid": "cul:2547d7wp72",
+      "doi": "10.7916/d8-jxwq-hp40",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-jxwq-hp40/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-017-01",
+          "shelfmark": "TN. 005",
+          "title": "Kim Quang minh kinh q01-02",
+          "hanNomTitle": "金光明經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1297/"
+        },
+        {
+          "vnpfId": "tnvnpf-017-02",
+          "shelfmark": "TN. 006",
+          "title": "Kim Quang minh kinh q03-04",
+          "hanNomTitle": "金光明經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1298/"
+        },
+        {
+          "vnpfId": "tnvnpf-017-03",
+          "shelfmark": "TN. 007",
+          "title": "Kim Quang minh kinh q05-06",
+          "hanNomTitle": "金光明經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1299/"
+        },
+        {
+          "vnpfId": "tnvnpf-017-04",
+          "shelfmark": "TN. 008",
+          "title": "Kim Quang minh kinh q07-08",
+          "hanNomTitle": "金光明經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1300/"
+        },
+        {
+          "vnpfId": "tnvnpf-017-05",
+          "shelfmark": "TN. 009",
+          "title": "Kim Quang minh kinh q09-10",
+          "hanNomTitle": "金光明經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1301/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-018",
+      "title": "Lăng Nghiêm chính mạch",
+      "columbiaPid": "cul:np5hqbznn0",
+      "doi": "10.7916/d8-m9hd-fk87",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-m9hd-fk87/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-018-01",
+          "shelfmark": "TN.030",
+          "title": "Lăng Nghiêm chính mạch q.01-02",
+          "hanNomTitle": "楞嚴正脈",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1302/"
+        },
+        {
+          "vnpfId": "tnvnpf-018-02",
+          "shelfmark": "TN.031",
+          "title": "Lăng Nghiêm chính mạch q.03-04",
+          "hanNomTitle": "楞嚴正脈",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1303/"
+        },
+        {
+          "vnpfId": "tnvnpf-018-03",
+          "shelfmark": "TN.036",
+          "title": "Lăng Nghiêm chính mạch q.05-06",
+          "hanNomTitle": "楞嚴正脈",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1304/"
+        },
+        {
+          "vnpfId": "tnvnpf-018-04",
+          "shelfmark": "TN.037",
+          "title": "Lăng Nghiêm chính mạch q.07-08",
+          "hanNomTitle": "楞嚴正脈",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1305/"
+        },
+        {
+          "vnpfId": "tnvnpf-018-05",
+          "shelfmark": "TN.038",
+          "title": "Lăng Nghiêm chính mạch q.09-10",
+          "hanNomTitle": "楞嚴正脈",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1306/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-019",
+      "title": "Lễ kí đại toàn. Q.01-02",
+      "columbiaPid": "cul:18931zctqx",
+      "doi": "10.7916/d8-cdaz-3q44",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-cdaz-3q44/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-019",
+          "shelfmark": "TN.048",
+          "title": "Lễ kí đại toàn q.01-02",
+          "hanNomTitle": "禮記大全",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1307/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-021",
+      "title": "Ngũ bách danh Quan Thế Âm kinh",
+      "columbiaPid": "cul:15dv41nv6g",
+      "doi": "10.7916/d8-6nq1-nb48",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-6nq1-nb48/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-021",
+          "shelfmark": "TN.043",
+          "title": "Ngũ bách danh Quan Thế Âm kinh",
+          "hanNomTitle": "五百名觀世音經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1308/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-022",
+      "title": "Pháp bảo đàn kinh",
+      "columbiaPid": "cul:1c59zw3t57",
+      "doi": "10.7916/d8-bc4h-b428",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-bc4h-b428/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-022",
+          "shelfmark": "TN.047",
+          "title": "Pháp bảo đàn kinh",
+          "hanNomTitle": "法寶壇經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1309/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-023",
+      "title": "Phật thuyết phật danh kinh",
+      "columbiaPid": "cul:f7m0cfxrv0",
+      "doi": "10.7916/d8-69yp-8p07",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-69yp-8p07/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-023-01",
+          "shelfmark": "TN.090",
+          "title": "Phật thuyết phật danh kinh q.01",
+          "hanNomTitle": "佛説佛名經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1310/"
+        },
+        {
+          "vnpfId": "tnvnpf-023-02",
+          "shelfmark": "TN.091",
+          "title": "Phật thuyết phật danh kinh q.02",
+          "hanNomTitle": "佛説佛名經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1311/"
+        },
+        {
+          "vnpfId": "tnvnpf-023-03",
+          "shelfmark": "TN.092",
+          "title": "Phật thuyết phật danh kinh q.03",
+          "hanNomTitle": "佛説佛名經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1312/"
+        },
+        {
+          "vnpfId": "tnvnpf-023-04",
+          "shelfmark": "TN.093",
+          "title": "Phật thuyết phật danh kinh q.04",
+          "hanNomTitle": "佛説佛名經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1313/"
+        },
+        {
+          "vnpfId": "tnvnpf-023-05",
+          "shelfmark": "TN.094",
+          "title": "Phật thuyết phật danh kinh q.05",
+          "hanNomTitle": "佛説佛名經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1314/"
+        },
+        {
+          "vnpfId": "tnvnpf-023-06",
+          "shelfmark": "TN.095",
+          "title": "Phật thuyết phật danh kinh q.06",
+          "hanNomTitle": "佛説佛名經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1315/"
+        },
+        {
+          "vnpfId": "tnvnpf-023-07",
+          "shelfmark": "TN.096",
+          "title": "Phật thuyết phật danh kinh q.07",
+          "hanNomTitle": "佛説佛名經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1316/"
+        },
+        {
+          "vnpfId": "tnvnpf-023-08",
+          "shelfmark": "TN.097",
+          "title": "Phật thuyết phật danh kinh q.08",
+          "hanNomTitle": "佛説佛名經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1317/"
+        },
+        {
+          "vnpfId": "tnvnpf-023-11",
+          "shelfmark": "TN.098",
+          "title": "Phật thuyết phật danh kinh q.11",
+          "hanNomTitle": "佛説佛名經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1318/"
+        },
+        {
+          "vnpfId": "tnvnpf-023-12",
+          "shelfmark": "TN.099",
+          "title": "Phật thuyết phật danh kinh q.12",
+          "hanNomTitle": "佛説佛名經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1319/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-024",
+      "title": "Tam kinh nhật tụng",
+      "columbiaPid": "cul:4b8gtht9dr",
+      "doi": "10.7916/d8-twcq-xe54",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-twcq-xe54/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-024",
+          "shelfmark": "TN.059",
+          "title": "Tam kinh nhật tụng",
+          "hanNomTitle": "三經日誦",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1320/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-025",
+      "title": "Quan âm quá hải chân kinh",
+      "columbiaPid": "cul:sn02v6wzx0",
+      "doi": "10.7916/d8-88fv-9h82",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-88fv-9h82/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-025",
+          "shelfmark": "TN.054",
+          "title": "Quan âm quá hải chân kinh",
+          "hanNomTitle": "觀音過海眞經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1321/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-026",
+      "title": "Đại Nam quốc sử diễn ca",
+      "columbiaPid": "cul:kwh70rxzms",
+      "doi": "10.7916/d8-zvtw-gw90",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-zvtw-gw90/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-026",
+          "shelfmark": "TN.045",
+          "title": "Đại Nam quốc sử diễn ca",
+          "hanNomTitle": "大南國史演歌",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1322/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-027",
+      "title": "Sa di luật nghi  yếu lược tăng chú",
+      "columbiaPid": "cul:h9w0vt4dgh",
+      "doi": "10.7916/d8-a17g-sy92",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-a17g-sy92/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-027",
+          "shelfmark": "TN.080",
+          "title": "Sa di luật nghi yếu lược tăng chú",
+          "hanNomTitle": "沙彌律儀要略增註",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1323/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-028",
+      "title": "Tỉ khiêu ni giới",
+      "columbiaPid": "cul:0p2ngf1xp6",
+      "doi": "10.7916/d8-w3zs-rq22",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-w3zs-rq22/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-028",
+          "shelfmark": "TN.078",
+          "title": "Tỉ khiêu ni giới",
+          "hanNomTitle": "比丘尼戒",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1324/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-029",
+      "title": "Tân san đức sinh lục",
+      "columbiaPid": "cul:k0p2ngf43d",
+      "doi": "10.7916/d8-1xwc-fq66",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-1xwc-fq66/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-029",
+          "shelfmark": "TN.060",
+          "title": "Tân san đức sinh lục",
+          "hanNomTitle": "新刊德生錄",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1325/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-030",
+      "title": "Thiền lâm bảo huấn hợp chú",
+      "columbiaPid": "cul:jh9w0vt6fv",
+      "doi": "10.7916/d8-mqv6-fv30",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-mqv6-fv30/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-030-01",
+          "shelfmark": "TN.025",
+          "title": "Thiền lâm bảo huấn hợp chú q.01-02",
+          "hanNomTitle": "禪林寶訓合註",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1326/"
+        },
+        {
+          "vnpfId": "tnvnpf-030-02",
+          "shelfmark": "TN.026",
+          "title": "Thiền lâm bảo huấn hợp chú q.03-04",
+          "hanNomTitle": "禪林寶訓合註",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1327/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-031",
+      "title": "Thuỷ lục chư khoa",
+      "columbiaPid": "cul:bk3j9kd75p",
+      "doi": "10.7916/d8-anv7-g896",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-anv7-g896/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-031-01",
+          "shelfmark": "TN.032",
+          "title": "Thuỷ lục chư khoa q.01",
+          "hanNomTitle": "水陸諸科",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1328/"
+        },
+        {
+          "vnpfId": "tnvnpf-031-02",
+          "shelfmark": "TN.033",
+          "title": "Thuỷ lục chư khoa q.02",
+          "hanNomTitle": "水陸諸科",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1329/"
+        },
+        {
+          "vnpfId": "tnvnpf-031-03",
+          "shelfmark": "TN.035",
+          "title": "Thuỷ lục chư khoa q.03",
+          "hanNomTitle": "水陸諸科",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1330/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-032",
+      "title": "Tịnh độ sám nguyện",
+      "columbiaPid": "cul:b2rbnzs9q2",
+      "doi": "10.7916/d8-887e-th27",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-887e-th27/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-032",
+          "shelfmark": "TN.058",
+          "title": "Tịnh độ sám nguyện",
+          "hanNomTitle": "凈土懺願",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1331/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-033",
+      "title": "Trúc song tuỳ bút",
+      "columbiaPid": "cul:mgqnk98vm9",
+      "doi": "10.7916/d8-e0vm-3h98",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-e0vm-3h98/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-033-01",
+          "shelfmark": "TN.049",
+          "title": "Trúc song tuỳ bút q.01",
+          "hanNomTitle": "竹窻隨筆",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1332/"
+        },
+        {
+          "vnpfId": "tnvnpf-033-02",
+          "shelfmark": "TN.050",
+          "title": "Trúc song tuỳ bút q.02",
+          "hanNomTitle": "竹窻隨筆",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1333/"
+        },
+        {
+          "vnpfId": "tnvnpf-033-03",
+          "shelfmark": "TN.051",
+          "title": "Trúc song tuỳ bút q.03",
+          "hanNomTitle": "竹窻隨筆",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1334/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-034",
+      "title": "Tứ  phần giới bản như thích ngữ",
+      "columbiaPid": "cul:ghx3ffbjd6",
+      "doi": "10.7916/d8-9qzr-qp03",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-9qzr-qp03/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-034-01",
+          "shelfmark": "TN.001",
+          "title": "Tứ phần giới bản như thích ngữ q.01-03",
+          "hanNomTitle": "四分戒本如釋語",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1335/"
+        },
+        {
+          "vnpfId": "tnvnpf-034-02",
+          "shelfmark": "TN.002",
+          "title": "Tứ phần giới bản như thích ngữ q.04-06",
+          "hanNomTitle": "四分戒本如釋語",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1336/"
+        },
+        {
+          "vnpfId": "tnvnpf-034-03",
+          "shelfmark": "TN.003",
+          "title": "Tứ phần giới bản như thích ngữ q.07-09",
+          "hanNomTitle": "四分戒本如釋語",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1337/"
+        },
+        {
+          "vnpfId": "tnvnpf-034-04",
+          "shelfmark": "TN.004",
+          "title": "Tứ phần giới bản như thích ngữ q.10-12",
+          "hanNomTitle": "四分戒本如釋語",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1338/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-035",
+      "title": "Từ bi Quan Âm bảo sám",
+      "columbiaPid": "cul:280gb5mnq8",
+      "doi": "10.7916/d8-3aja-9t92",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-3aja-9t92/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-035",
+          "shelfmark": "TN.029",
+          "title": "Từ bi Quan Âm bảo sám",
+          "hanNomTitle": "慈悲觀音寶懺",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1339/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-036",
+      "title": "Từ bi thuỷ sám pháp. Q.thượng + q.hạ ; Từ bi tam muội thuỷ sám linh văn",
+      "columbiaPid": "cul:ghx3ffbjd5",
+      "doi": "10.7916/d8-dadz-8049",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-dadz-8049/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-036",
+          "shelfmark": "TN.034",
+          "title": "Từ bi thuỷ sám pháp q.thượng + q.hạ",
+          "hanNomTitle": "慈悲水懺法",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1340/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-037",
+      "title": "Tứ phần luật san bổ",
+      "columbiaPid": "cul:s4mw6m92d5",
+      "doi": "10.7916/d8-q1k0-8x98",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-q1k0-8x98/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-037-01",
+          "shelfmark": "TN.017",
+          "title": "Tứ phần luật san bổ q.01-03",
+          "hanNomTitle": "四分律刪補",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1341/"
+        },
+        {
+          "vnpfId": "tnvnpf-037-02",
+          "shelfmark": "TN.015",
+          "title": "Tứ phần luật san bổ q.04-06",
+          "hanNomTitle": "四分律刪補",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1342/"
+        },
+        {
+          "vnpfId": "tnvnpf-037-03",
+          "shelfmark": "TN.016",
+          "title": "Tứ phần luật san bổ q.10-12",
+          "hanNomTitle": "四分律刪補",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1343/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-038",
+      "title": "Tụng  lưỡng thừa giới kinh nghi thức",
+      "columbiaPid": "cul:ttdz08krw5",
+      "doi": "10.7916/d8-6apg-5d68",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-6apg-5d68/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-038",
+          "shelfmark": "TN.079",
+          "title": "Tụng lưỡng thừa giới kinh nghi thức",
+          "hanNomTitle": "誦两乘戒經儀式",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1344/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-039",
+      "title": "Quy Sơn cảnh sách văn",
+      "columbiaPid": "cul:kkwh70s126",
+      "doi": "10.7916/d8-mfnv-et39",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-mfnv-et39/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-039",
+          "shelfmark": "TN.042",
+          "title": "Quy Sơn cảnh sách văn",
+          "hanNomTitle": "潙山警策文",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1345/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-040",
+      "title": "Lương hoàng bảo sám",
+      "columbiaPid": "cul:t4b8gthwf6",
+      "doi": "10.7916/d8-bqkc-9102",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-bqkc-9102/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-040-01",
+          "shelfmark": "TN.127",
+          "title": "Lương hoàng bảo sám q.01-02",
+          "hanNomTitle": "梁皇寳懺",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1346/"
+        },
+        {
+          "vnpfId": "tnvnpf-040-02",
+          "shelfmark": "TN.110",
+          "title": "Lương hoàng bảo sám q.03-04",
+          "hanNomTitle": "梁皇寳懺",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1347/"
+        },
+        {
+          "vnpfId": "tnvnpf-040-03",
+          "shelfmark": "TN.126",
+          "title": "Lương hoàng bảo sám q.05-06",
+          "hanNomTitle": "梁皇寳懺",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1348/"
+        },
+        {
+          "vnpfId": "tnvnpf-040-04",
+          "shelfmark": "TN.111",
+          "title": "Lương hoàng bảo sám q.07-08",
+          "hanNomTitle": "梁皇寳懺",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1349/"
+        },
+        {
+          "vnpfId": "tnvnpf-040-05",
+          "shelfmark": "TN.112",
+          "title": "Lương hoàng bảo sám q.09-10",
+          "hanNomTitle": "梁皇寳懺",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1350/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-041",
+      "title": "Diệu pháp liên hoa kinh",
+      "columbiaPid": "cul:mkkwh70v3z",
+      "doi": "10.7916/d8-5zxr-3s86",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-5zxr-3s86/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-041-01",
+          "shelfmark": "TN.113",
+          "title": "Diệu pháp liên hoa kinh q.01-04",
+          "hanNomTitle": "妙法蓮華經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1351/"
+        },
+        {
+          "vnpfId": "tnvnpf-041-02",
+          "shelfmark": "TN.114",
+          "title": "Diệu pháp liên hoa kinh q.05-07",
+          "hanNomTitle": "妙法蓮華經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1352/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-042",
+      "title": "Trực chỉ quy nguyên",
+      "columbiaPid": "cul:w3r2280jh2",
+      "doi": "10.7916/d8-q4kw-xp12",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-q4kw-xp12/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-042-01",
+          "shelfmark": "TN.116",
+          "title": "Trực chỉ quy nguyên q.thượng",
+          "hanNomTitle": "直指歸元",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1353/"
+        },
+        {
+          "vnpfId": "tnvnpf-042-02",
+          "shelfmark": "TN.117",
+          "title": "Trực chỉ quy nguyên q.hạ",
+          "hanNomTitle": "直指歸元",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1354/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-043",
+      "title": "Thánh mẫu phương danh",
+      "columbiaPid": "cul:hqbzkh1bkj",
+      "doi": "10.7916/d8-51ry-jx66",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-51ry-jx66/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-043",
+          "shelfmark": "TN.118",
+          "title": "Thánh mẫu phương danh",
+          "hanNomTitle": "聖母方名",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1355/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-044",
+      "title": "Cúng Tôn sư khoa",
+      "columbiaPid": "cul:1zcrjdfq8c",
+      "doi": "10.7916/d8-dbt0-p143",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-dbt0-p143/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-044",
+          "shelfmark": "TN.119",
+          "title": "Cúng Tôn sư khoa",
+          "hanNomTitle": "供尊師科",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1356/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-045",
+      "title": "Pháp cú thí dụ kinh",
+      "columbiaPid": "cul:tht76hdtfm",
+      "doi": "10.7916/d8-gcvd-r518",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-gcvd-r518/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-045",
+          "shelfmark": "TN.120",
+          "title": "Pháp cú thí dụ kinh",
+          "hanNomTitle": "法句譬喻經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1357/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-046",
+      "title": "Tam kinh nhật dụng",
+      "columbiaPid": "cul:dfn2z34wvq",
+      "doi": "10.7916/d8-y5sr-6t03",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-y5sr-6t03/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-046",
+          "shelfmark": "TN.121",
+          "title": "Tam kinh nhật dụng",
+          "hanNomTitle": "三經日用",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1358/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-047",
+      "title": "Tịnh độ sám nguyện",
+      "columbiaPid": "cul:5qfttdz2d4",
+      "doi": "10.7916/d8-fqds-b705",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-fqds-b705/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-047",
+          "shelfmark": "TN.122",
+          "title": "Tịnh độ sám nguyện",
+          "hanNomTitle": "淨土懺願",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1359/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-048",
+      "title": "Phổ môn kinh",
+      "columbiaPid": "cul:d7wm37pxtk",
+      "doi": "10.7916/d8-sj65-an64",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-sj65-an64/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-048",
+          "shelfmark": "TN.125",
+          "title": "Phổ môn kinh",
+          "hanNomTitle": "普門經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1360/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-049",
+      "title": "Lương hoàng bảo sám",
+      "columbiaPid": "cul:47d7wm39tx",
+      "doi": "10.7916/d8-6sny-1d91",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-6sny-1d91/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-049-01",
+          "shelfmark": "TN.128",
+          "title": "Lương hoàng bảo sám q.01",
+          "hanNomTitle": "梁皇寳懺",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1361/"
+        },
+        {
+          "vnpfId": "tnvnpf-049-06",
+          "shelfmark": "TN.129",
+          "title": "Lương hoàng bảo sám q.06",
+          "hanNomTitle": "梁皇寳懺",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1362/"
+        },
+        {
+          "vnpfId": "tnvnpf-049-07",
+          "shelfmark": "TN.131",
+          "title": "Lương hoàng bảo sám q.07",
+          "hanNomTitle": "梁皇寳懺",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1363/"
+        },
+        {
+          "vnpfId": "tnvnpf-049-08",
+          "shelfmark": "TN.132",
+          "title": "Lương hoàng bảo sám q.08",
+          "hanNomTitle": "梁皇寳懺",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1364/"
+        },
+        {
+          "vnpfId": "tnvnpf-049-09",
+          "shelfmark": "TN.133",
+          "title": "Lương hoàng bảo sám q.09",
+          "hanNomTitle": "梁皇寳懺",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1365/"
+        },
+        {
+          "vnpfId": "tnvnpf-049-10",
+          "shelfmark": "TN.134",
+          "title": "Lương hoàng bảo sám q.10",
+          "hanNomTitle": "梁皇寳懺",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1366/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-050",
+      "title": "Địa tạng Bồ Tát bản nguyện kinh",
+      "columbiaPid": "cul:bk3j9kd75c",
+      "doi": "10.7916/d8-eayf-xm34",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-eayf-xm34/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-050-01",
+          "shelfmark": "TN.135",
+          "title": "Địa tạng Bồ Tát bản nguyện kinh q.thượng",
+          "hanNomTitle": "地藏菩蕯本願經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1367/"
+        },
+        {
+          "vnpfId": "tnvnpf-050-02",
+          "shelfmark": "TN.136",
+          "title": "Địa tạng Bồ Tát bản nguyện kinh q.trung",
+          "hanNomTitle": "地藏菩蕯本願經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1368/"
+        },
+        {
+          "vnpfId": "tnvnpf-050-03",
+          "shelfmark": "TN.137",
+          "title": "Địa tạng Bồ Tát bản nguyện kinh q.hạ",
+          "hanNomTitle": "地藏菩蕯本願經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1369/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-051",
+      "title": "Di đà kinh",
+      "columbiaPid": "cul:gqnk98shd5",
+      "doi": "10.7916/d8-z674-8h57",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-z674-8h57/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-051",
+          "shelfmark": "TN. 138",
+          "title": "Di đà kinh",
+          "hanNomTitle": "彌陀經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1370/"
+        }
+      ]
+    },
+    {
+      "vnpfId": "tnvnpf-052",
+      "title": "Tỉ khiêu giới kinh",
+      "columbiaPid": "cul:sqv9s4mzff",
+      "doi": "10.7916/d8-t3pr-6h74",
+      "manifestUrl": "https://dlc.library.columbia.edu/iiif/3/presentation/10.7916/d8-t3pr-6h74/manifest",
+      "nomFoundationVolumes": [
+        {
+          "vnpfId": "tnvnpf-052",
+          "shelfmark": "TN.145",
+          "title": "Tỉ khiêu giới kinh",
+          "hanNomTitle": "比丘戒經",
+          "catalogUrl": "https://lib.nomfoundation.org/collection/2/volume/1371/"
+        }
+      ]
+    }
+  ]
+}
