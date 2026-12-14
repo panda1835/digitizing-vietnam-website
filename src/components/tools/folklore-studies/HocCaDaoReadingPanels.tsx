@@ -11,7 +11,7 @@ const merriweather = Merriweather({
 });
 
 function SourceLine() {
-  const t = useTranslations("Tools.ca-dao-tuc-ngu.hoc-ca-dao");
+  const t = useTranslations("Tools.folklore-studies.hoc-ca-dao");
 
   return (
     <p
@@ -22,7 +22,7 @@ function SourceLine() {
 }
 
 export function ProverbsIdiomsPanel() {
-  const t = useTranslations("Tools.ca-dao-tuc-ngu.hoc-ca-dao");
+  const t = useTranslations("Tools.folklore-studies.hoc-ca-dao");
   const [expandedItems, setExpandedItems] = useState<Record<number, boolean>>(
     {}
   );
@@ -174,7 +174,7 @@ export function ProverbsIdiomsPanel() {
 }
 
 export function PoetrySongsPanel({ locale }: { locale: string }) {
-  const t = useTranslations("Tools.ca-dao-tuc-ngu.hoc-ca-dao");
+  const t = useTranslations("Tools.folklore-studies.hoc-ca-dao");
 
   return (
     <div className="flex flex-col gap-8 w-full mx-auto">

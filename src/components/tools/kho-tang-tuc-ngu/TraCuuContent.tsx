@@ -20,7 +20,7 @@ const focusClass =
 const PAGE_SIZE = 10;
 
 export function TraCuuContent() {
-  const t = useTranslations("Tools.ca-dao-tuc-ngu.kho-tang");
+  const t = useTranslations("Tools.folklore-studies.kho-tang");
   const locale = useLocale();
   const { filters, setFilters, queryInput, setQueryInput } =
     useProverbFilters();

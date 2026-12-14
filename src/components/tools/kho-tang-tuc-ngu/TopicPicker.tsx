@@ -36,7 +36,7 @@ export function TopicPicker({
   selected: TieuChuDe | null;
   onSelect: (id: string) => void;
 }) {
-  const t = useTranslations("Tools.ca-dao-tuc-ngu.kho-tang");
+  const t = useTranslations("Tools.folklore-studies.kho-tang");
   const locale = useLocale();
   const listId = useId();
   const [open, setOpen] = useState(false);

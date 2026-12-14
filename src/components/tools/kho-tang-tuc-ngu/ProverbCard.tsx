@@ -114,7 +114,7 @@ export function ProverbCard({
   onTuDien: (match: TuDienMatch) => void;
   onOpenImage: (entry: ProverbEntry) => void;
 }) {
-  const t = useTranslations("Tools.ca-dao-tuc-ngu.kho-tang");
+  const t = useTranslations("Tools.folklore-studies.kho-tang");
   const locale = useLocale();
   const [copied, setCopied] = useState(false);
   const [tuDienMatches, setTuDienMatches] = useState<TuDienMatch[]>([]);
