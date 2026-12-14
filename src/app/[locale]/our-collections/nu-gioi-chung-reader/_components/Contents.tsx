@@ -1,36 +1,45 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 
-import { groupByMuc, type IssueContents } from "../_data/issues";
-import type { Labels } from "../_data/labels";
-import styles from "../reader.module.css";
+import { cn } from "@/lib/utils";
+import {
+  formatIssueDate,
+  groupByMuc,
+  type IssueContents,
+} from "../_data/issues";
+
+const listClass =
+  "min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain p-2";
+const rowClass =
+  "w-full rounded px-3 py-2 text-start [overflow-wrap:anywhere] hover:bg-black/5 aria-[current=true]:bg-[#f4e7cf] aria-[current=true]:font-semibold";
 
 export default function Contents({
   issues,
   so,
   activeId,
-  labels,
   onPickIssue,
   onPickItem,
 }: {
   issues: IssueContents[];
   so: number;
   activeId: number | null;
-  labels: Labels;
   onPickIssue: (so: number) => void;
   onPickItem: (id: number) => void;
 }) {
+  const t = useTranslations("NuGioiChungReader");
+  const locale = useLocale();
   const items = issues.find((issue) => issue.so === so)?.items ?? [];
   const groups = groupByMuc(items);
   const [picked, setPicked] = useState(
     () => items.find((item) => item.id === activeId)?.muc
   );
   const current = groups.find(([muc]) => muc === picked) ?? groups[0];
-  const issueList = useRef<HTMLUListElement>(null);
+  const issueListRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
-    const list = issueList.current;
+    const list = issueListRef.current;
     const row = list?.querySelector<HTMLElement>("[aria-current]");
     if (list && row)
       list.scrollTop +=
@@ -38,49 +47,72 @@ export default function Contents({
   }, []);
 
   return (
-    <div className={styles.contents}>
-      <ul ref={issueList} aria-label={labels.issues}>
+    <div className="absolute inset-x-0 top-full grid h-[min(70dvh,100dvh_-_var(--stuck))] grid-cols-[6.5rem_minmax(0,1fr)] grid-rows-[minmax(0,2fr)_minmax(0,3fr)] border-b border-black/15 bg-white shadow-2xl md:grid-cols-[12rem_14rem_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
+      <ul
+        ref={issueListRef}
+        aria-label={t("issues")}
+        className={cn(listClass, "row-span-full border-e border-black/15")}
+      >
         {issues.map((issue) => (
           <li key={issue.so}>
             <button
               type="button"
+              className={rowClass}
               aria-current={issue.so === so || undefined}
               onClick={() => {
                 setPicked(undefined);
                 onPickIssue(issue.so);
               }}
             >
-              <span className="md:hidden">{labels.issue(issue.so)}</span>
+              <span className="md:hidden">{t("issue", { so: issue.so })}</span>
               <span className="max-md:hidden">
-                {labels.issueDate(issue.so, issue.date)}
+                {t("issueDate", {
+                  so: issue.so,
+                  date: formatIssueDate(issue.date, locale),
+                })}
               </span>
             </button>
           </li>
         ))}
       </ul>
-      <ul aria-label={labels.sections} lang="vi">
+      <ul
+        aria-label={t("sections")}
+        lang="vi"
+        className={cn(
+          listClass,
+          "border-b border-black/15 md:border-b-0 md:border-e"
+        )}
+      >
         {groups.map(([muc, members]) => (
           <li key={muc}>
             <button
               type="button"
+              className={cn(rowClass, "flex justify-between gap-2")}
               aria-current={muc === current?.[0] || undefined}
               onClick={() => setPicked(muc)}
             >
-              {muc} <span className={styles.count}>{members.length}</span>
+              {muc}{" "}
+              <span className="text-sm font-normal text-[#595959]">
+                {members.length}
+              </span>
             </button>
           </li>
         ))}
       </ul>
       <ul
         key={`${so}-${current?.[0]}`}
-        className={styles.titles}
-        aria-label={labels.titles}
+        aria-label={t("titles")}
         lang="vi"
+        className={cn(
+          listClass,
+          "text-sm md:grid md:grid-cols-2 md:content-start md:gap-x-2"
+        )}
       >
         {current?.[1].map((item) => (
           <li key={item.id}>
             <button
               type="button"
+              className={rowClass}
               aria-current={item.id === activeId || undefined}
               onClick={() => onPickItem(item.id)}
             >

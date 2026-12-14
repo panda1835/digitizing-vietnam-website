@@ -13,16 +13,15 @@ import {
   NU_GIOI_CHUNG_COLLECTION_SLUG,
   READER_SLUG as SLUG,
 } from "./_data/collection";
-import { labelsFor } from "./_data/labels";
 
 type Props = { params: { locale: string } };
 
-export function generateMetadata({ params: { locale } }: Props): Metadata {
+export async function generateMetadata({
+  params: { locale },
+}: Props): Promise<Metadata> {
+  const t = await getTranslations({ locale, namespace: "NuGioiChungReader" });
   const title = "Nữ Giới Chung | Digitizing Việt Nam";
-  const description =
-    locale === "vi"
-      ? "Đọc tuần báo Nữ Giới Chung (Sài Gòn, 1918): toàn văn bên cạnh bản chụp của từng số báo."
-      : "Read the weekly newspaper Nữ Giới Chung (Saigon, 1918): each issue's full text beside its scan.";
+  const description = t("metaDescription");
   const images = [`${SITE_URL}/opengraph-image.png`];
   const canonical = getCollectionCanonical(locale, SLUG);
   return {
@@ -49,11 +48,10 @@ export function generateMetadata({ params: { locale } }: Props): Metadata {
 export default async function Page({ params: { locale } }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations();
-  const labels = labelsFor(locale);
   return (
     <>
       <PageHeader
-        title={labels.collection}
+        title={t("NuGioiChungReader.title")}
         subtitle={null}
         breadcrumbItems={[
           {
@@ -61,10 +59,10 @@ export default async function Page({ params: { locale } }: Props) {
             href: "our-collections",
           },
           {
-            label: labels.collection,
+            label: t("NuGioiChungReader.title"),
             href: `our-collections/${NU_GIOI_CHUNG_COLLECTION_SLUG}`,
           },
-          { label: labels.readNewspaper },
+          { label: t("NuGioiChungReader.readNewspaper") },
         ]}
         locale={locale}
       />

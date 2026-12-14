@@ -1,15 +1,16 @@
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 
 import { Link } from "@/i18n/routing";
 import { merriweather } from "@/fonts/merriweather";
 import { READER_SLUG } from "../_data/collection";
-import { labelsFor } from "../_data/labels";
 
 const sheet =
   "absolute left-1/2 top-0 h-[324px] w-[250px] rounded-[3px] transition-transform duration-300 ease-out motion-reduce:transition-none";
 
-export default function ReaderCard({ locale }: { locale: string }) {
+export default function ReaderCard() {
+  const t = useTranslations("NuGioiChungReader");
   return (
     <Link
       href={`/our-collections/${READER_SLUG}`}
@@ -19,7 +20,7 @@ export default function ReaderCard({ locale }: { locale: string }) {
         <span
           className={`${merriweather.className} text-[40px] font-light leading-[1.05] md:text-[52px]`}
         >
-          {labelsFor(locale).readNewspaper}
+          {t("readNewspaper")}
         </span>
         <span
           aria-hidden

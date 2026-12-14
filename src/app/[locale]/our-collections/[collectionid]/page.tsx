@@ -259,7 +259,7 @@ const OurCollections = async ({
         />
       )}
       {collectionId === NU_GIOI_CHUNG_COLLECTION_SLUG && (
-        <ReaderCard locale={locale} />
+        <ReaderCard />
       )}
       <Separator className=" w-full" />
       <FeatureArticle highlights={featuredBlogs} locale={locale} />
