@@ -9,11 +9,11 @@ export async function getKhoTangMetadata(
 ): Promise<Metadata> {
   const t = await getTranslations({
     locale,
-    namespace: "Tools.ca-dao-tuc-ngu",
+    namespace: "Tools.folklore-studies",
   });
   const title = `${t(`kho-tang.seo.${page}.title`)} | Digitizing Việt Nam`;
   const description = t(`kho-tang.seo.${page}.description`);
-  const path = `/research/ca-dao-tuc-ngu/kho-tang-tuc-ngu${
+  const path = `/research/folklore-studies/kho-tang-tuc-ngu${
     page === "lookup" ? "/tra-cuu" : ""
   }`;
   const url = `${SITE_URL}/${locale}${path}`;

@@ -29,27 +29,27 @@ export default async function KhoTangTucNguPage({
     <main className="flex flex-col items-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="w-full mb-20">
         <PageHeader
-          title={t("Tools.ca-dao-tuc-ngu.kho-tang.title")}
-          subtitle={t("Tools.ca-dao-tuc-ngu.kho-tang.intro-subtitle")}
+          title={t("Tools.folklore-studies.kho-tang.title")}
+          subtitle={t("Tools.folklore-studies.kho-tang.intro-subtitle")}
           breadcrumbItems={[
             { label: t("ResearchHub.title"), href: "research" },
             {
-              label: t("Tools.ca-dao-tuc-ngu.name"),
-              href: "research/ca-dao-tuc-ngu",
+              label: t("Tools.folklore-studies.name"),
+              href: "research/folklore-studies",
             },
-            { label: t("Tools.ca-dao-tuc-ngu.kho-tang.title") },
+            { label: t("Tools.folklore-studies.kho-tang.title") },
           ]}
           locale={locale}
         />
 
         <div className="mt-8 w-full">
           <IntroContent
-            enterLabel={t("Tools.ca-dao-tuc-ngu.kho-tang.enter-list")}
+            enterLabel={t("Tools.folklore-studies.kho-tang.enter-list")}
             enterAlphabetLabel={t(
-              "Tools.ca-dao-tuc-ngu.kho-tang.enter-alphabet"
+              "Tools.folklore-studies.kho-tang.enter-alphabet"
             )}
-            enterTopicsLabel={t("Tools.ca-dao-tuc-ngu.kho-tang.enter-topics")}
-            tocLabel={t("Tools.ca-dao-tuc-ngu.kho-tang.toc")}
+            enterTopicsLabel={t("Tools.folklore-studies.kho-tang.enter-topics")}
+            tocLabel={t("Tools.folklore-studies.kho-tang.toc")}
           />
         </div>
       </div>

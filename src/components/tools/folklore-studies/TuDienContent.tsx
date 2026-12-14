@@ -15,7 +15,7 @@ const merriweather = Merriweather({
 });
 
 export function TuDienContent({ locale }: { locale: string }) {
-  const t = useTranslations("Tools.ca-dao-tuc-ngu.tu-dien");
+  const t = useTranslations("Tools.folklore-studies.tu-dien");
 
   // Guide state
   const [isGuideOpen, setIsGuideOpen] = useState(true);

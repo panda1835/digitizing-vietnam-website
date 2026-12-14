@@ -51,7 +51,7 @@ interface HocCaDaoContentProps {
 }
 
 export function HocCaDaoContent({ locale, initialData }: HocCaDaoContentProps) {
-  const t = useTranslations("Tools.ca-dao-tuc-ngu.hoc-ca-dao");
+  const t = useTranslations("Tools.folklore-studies.hoc-ca-dao");
   const [activeTab, setActiveTab] = useState<"game" | "proverbs" | "poetry">(
     "game"
   );
@@ -104,7 +104,7 @@ export function HocCaDaoContent({ locale, initialData }: HocCaDaoContentProps) {
 }
 
 function GamePanel({ locale, initialData }: HocCaDaoContentProps) {
-  const t = useTranslations("Tools.ca-dao-tuc-ngu.hoc-ca-dao");
+  const t = useTranslations("Tools.folklore-studies.hoc-ca-dao");
 
   // Game data state
   const [data, setData] = useState<TopicData[]>(initialData || []);
@@ -162,7 +162,7 @@ function GamePanel({ locale, initialData }: HocCaDaoContentProps) {
       return;
     }
 
-    fetch("/data/ca-dao-tuc-ngu/learning-data.json")
+    fetch("/data/folklore-studies/learning-data.json")
       .then((res) => {
         if (!res.ok) throw new Error("Failed to load data");
         return res.json();

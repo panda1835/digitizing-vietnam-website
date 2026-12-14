@@ -28,11 +28,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const t = await getTranslations({
     locale,
-    namespace: "Tools.ca-dao-tuc-ngu",
+    namespace: "Tools.folklore-studies",
   });
   const title = `${t("seo.title")} | Digitizing Việt Nam`;
   const description = t("seo.description");
-  const url = `${SITE_URL}/${locale}/research/ca-dao-tuc-ngu`;
+  const url = `${SITE_URL}/${locale}/research/folklore-studies`;
   const image = {
     url: `${SITE_URL}/images/research-hub/opengraph-image.png`,
     width: 1200,
@@ -46,8 +46,8 @@ export async function generateMetadata({
     alternates: {
       canonical: url,
       languages: {
-        en: `${SITE_URL}/en/research/ca-dao-tuc-ngu`,
-        vi: `${SITE_URL}/vi/research/ca-dao-tuc-ngu`,
+        en: `${SITE_URL}/en/research/folklore-studies`,
+        vi: `${SITE_URL}/vi/research/folklore-studies`,
       },
     },
     openGraph: {
@@ -83,11 +83,11 @@ export default async function CaDaoTucNguPage({
       icon: Layers,
       items: [
         {
-          label: t("Tools.ca-dao-tuc-ngu.sidebar.archive-item1"),
+          label: t("Tools.folklore-studies.sidebar.archive-item1"),
           href: "/our-collections/vietnamese-folk-literature#folk-verses-proverbs",
         },
         {
-          label: t("Tools.ca-dao-tuc-ngu.sidebar.archive-item2"),
+          label: t("Tools.folklore-studies.sidebar.archive-item2"),
           href: "/our-collections/vietnamese-folk-literature#folktales",
         },
       ],
@@ -97,15 +97,15 @@ export default async function CaDaoTucNguPage({
       icon: Boxes,
       items: [
         {
-          label: t("Tools.ca-dao-tuc-ngu.sidebar.tools-item1"),
-          href: "/research/ca-dao-tuc-ngu/tu-dien",
+          label: t("Tools.folklore-studies.sidebar.tools-item1"),
+          href: "/research/folklore-studies/tu-dien",
         },
         {
-          label: t("Tools.ca-dao-tuc-ngu.sidebar.tools-item3"),
-          href: "/research/ca-dao-tuc-ngu/kho-tang-tuc-ngu/tra-cuu",
+          label: t("Tools.folklore-studies.sidebar.tools-item3"),
+          href: "/research/folklore-studies/kho-tang-tuc-ngu/tra-cuu",
         },
         {
-          label: t("Tools.ca-dao-tuc-ngu.sidebar.tools-item2"),
+          label: t("Tools.folklore-studies.sidebar.tools-item2"),
           href: "https://cadao.richardhoa.io.vn/qa-page",
         },
       ],
@@ -115,8 +115,8 @@ export default async function CaDaoTucNguPage({
       icon: GraduationCap,
       items: [
         {
-          label: t("Tools.ca-dao-tuc-ngu.sidebar.learning-item1"),
-          href: "/research/ca-dao-tuc-ngu/hoc-ca-dao",
+          label: t("Tools.folklore-studies.sidebar.learning-item1"),
+          href: "/research/folklore-studies/hoc-ca-dao",
         },
       ],
     },
@@ -145,12 +145,12 @@ export default async function CaDaoTucNguPage({
     },
     {
       key: "kho-tang",
-      href: "/research/ca-dao-tuc-ngu/kho-tang-tuc-ngu",
+      href: "/research/folklore-studies/kho-tang-tuc-ngu",
       icon: Search,
     },
     {
       key: "dictionary",
-      href: "/research/ca-dao-tuc-ngu/tu-dien",
+      href: "/research/folklore-studies/tu-dien",
       icon: Search,
     },
     {
@@ -160,7 +160,7 @@ export default async function CaDaoTucNguPage({
     },
     {
       key: "learning",
-      href: "/research/ca-dao-tuc-ngu/hoc-ca-dao",
+      href: "/research/folklore-studies/hoc-ca-dao",
       icon: GraduationCap,
     },
   ];
@@ -168,7 +168,7 @@ export default async function CaDaoTucNguPage({
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-branding-brown";
   const navLinkClass = `inline-flex items-start gap-0.5 text-[15px] leading-[1.4] text-branding-black/75 font-medium hover:text-[#956319] hover:underline underline-offset-2 ${focusClass}`;
 
-  const pageUrl = `${SITE_URL}/${locale}/research/ca-dao-tuc-ngu`;
+  const pageUrl = `${SITE_URL}/${locale}/research/folklore-studies`;
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -176,8 +176,8 @@ export default async function CaDaoTucNguPage({
         "@type": "CollectionPage",
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
-        name: t("Tools.ca-dao-tuc-ngu.seo.title"),
-        description: t("Tools.ca-dao-tuc-ngu.hero.intro"),
+        name: t("Tools.folklore-studies.seo.title"),
+        description: t("Tools.folklore-studies.hero.intro"),
         inLanguage: locale,
         image: `${SITE_URL}/images/research-hub/opengraph-image.png`,
         breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
@@ -187,7 +187,7 @@ export default async function CaDaoTucNguPage({
             (item, index) => ({
               "@type": "ListItem",
               position: index + 1,
-              name: t(`Tools.ca-dao-tuc-ngu.cards.${item.key}.title`),
+              name: t(`Tools.folklore-studies.cards.${item.key}.title`),
               url: item.href.startsWith("https://")
                 ? item.href
                 : `${SITE_URL}/${locale}${item.href}`,
@@ -208,7 +208,7 @@ export default async function CaDaoTucNguPage({
           {
             "@type": "ListItem",
             position: 2,
-            name: t("Tools.ca-dao-tuc-ngu.name"),
+            name: t("Tools.folklore-studies.name"),
             item: pageUrl,
           },
         ],
@@ -229,13 +229,13 @@ export default async function CaDaoTucNguPage({
           locale={locale}
           breadcrumbItems={[
             { label: t("ResearchHub.title"), href: "research" },
-            { label: t("Tools.ca-dao-tuc-ngu.name") },
+            { label: t("Tools.folklore-studies.name") },
           ]}
         />
 
         <section className="relative isolate mt-2 overflow-hidden rounded-2xl px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
           <Image
-            src="/images/research-hub/ca-dao-tuc-ngu.png"
+            src="/images/research-hub/folklore-studies.png"
             alt=""
             aria-hidden
             fill
@@ -250,16 +250,16 @@ export default async function CaDaoTucNguPage({
           <h1
             className={`${merriweather.className} max-w-4xl text-4xl sm:text-5xl xl:text-[3.5rem] leading-[1.25] sm:leading-[1.25] xl:leading-[1.25] text-branding-black mb-4`}
           >
-            {t("Tools.ca-dao-tuc-ngu.hero.title")}
+            {t("Tools.folklore-studies.hero.title")}
           </h1>
           <p className="text-lg text-branding-black/70 leading-relaxed max-w-3xl mb-7">
-            {t("Tools.ca-dao-tuc-ngu.hero.subtitle")}
+            {t("Tools.folklore-studies.hero.subtitle")}
           </p>
           <Link
             href="/our-collections/vietnamese-folk-literature#folk-verses-proverbs"
             className={`inline-flex items-center gap-2 rounded-lg bg-[#956319] px-6 py-3 text-sm font-bold text-white shadow-md shadow-branding-brown/20 hover:bg-[#805516] transition-colors ${focusClass}`}
           >
-            {t("Tools.ca-dao-tuc-ngu.sidebar.archive-item1")}
+            {t("Tools.folklore-studies.sidebar.archive-item1")}
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
           </Link>
         </section>
@@ -269,10 +269,10 @@ export default async function CaDaoTucNguPage({
             id="explore-heading"
             className={`${merriweather.className} text-[28px] sm:text-[32px] leading-relaxed text-branding-black mb-4`}
           >
-            {t("Tools.ca-dao-tuc-ngu.sections.introduction")}
+            {t("Tools.folklore-studies.sections.introduction")}
           </h2>
           <p className="w-full text-base leading-relaxed text-branding-black/75">
-            {t("Tools.ca-dao-tuc-ngu.hero.intro")}
+            {t("Tools.folklore-studies.hero.intro")}
           </p>
           <nav
             aria-labelledby="explore-heading"
@@ -332,7 +332,7 @@ export default async function CaDaoTucNguPage({
             id="featured-heading"
             className={`${merriweather.className} text-[28px] sm:text-[32px] leading-relaxed text-branding-black mb-4`}
           >
-            {t("Tools.ca-dao-tuc-ngu.sections.featured")}
+            {t("Tools.folklore-studies.sections.featured")}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
             {featuredContent.map((card) => (
@@ -341,11 +341,11 @@ export default async function CaDaoTucNguPage({
                 alignRows
                 key={card.key}
                 url={card.href}
-                name={t(`Tools.ca-dao-tuc-ngu.cards.${card.key}.title`)}
+                name={t(`Tools.folklore-studies.cards.${card.key}.title`)}
                 description={t(
-                  `Tools.ca-dao-tuc-ngu.cards.${card.key}.description`
+                  `Tools.folklore-studies.cards.${card.key}.description`
                 )}
-                ctaText={t(`Tools.ca-dao-tuc-ngu.cards.${card.key}.cta`)}
+                ctaText={t(`Tools.folklore-studies.cards.${card.key}.cta`)}
               />
             ))}
           </div>
@@ -356,7 +356,7 @@ export default async function CaDaoTucNguPage({
             id="tools-heading"
             className={`${merriweather.className} text-[28px] sm:text-[32px] leading-relaxed text-branding-black mb-4`}
           >
-            {t("Tools.ca-dao-tuc-ngu.sections.tools")}
+            {t("Tools.folklore-studies.sections.tools")}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
             {tools.map((tool) => (
@@ -366,11 +366,11 @@ export default async function CaDaoTucNguPage({
                 key={tool.key}
                 url={tool.href}
                 newTab={tool.href.startsWith("https://")}
-                name={t(`Tools.ca-dao-tuc-ngu.cards.${tool.key}.title`)}
+                name={t(`Tools.folklore-studies.cards.${tool.key}.title`)}
                 description={t(
-                  `Tools.ca-dao-tuc-ngu.cards.${tool.key}.description`
+                  `Tools.folklore-studies.cards.${tool.key}.description`
                 )}
-                ctaText={t(`Tools.ca-dao-tuc-ngu.cards.${tool.key}.cta`)}
+                ctaText={t(`Tools.folklore-studies.cards.${tool.key}.cta`)}
                 icon={tool.icon}
               />
             ))}

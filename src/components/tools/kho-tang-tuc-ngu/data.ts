@@ -9,7 +9,7 @@ export type { TuDienEntry } from "@/lib/dictionaries/tu-dien";
 const DATA_BASE = "/data/kho-tang-tuc-ngu";
 
 /** The intro (Front and Back Matter) and list routes, without the locale. */
-export const INTRO_PATH = "/research/ca-dao-tuc-ngu/kho-tang-tuc-ngu";
+export const INTRO_PATH = "/research/folklore-studies/kho-tang-tuc-ngu";
 export const LIST_PATH = `${INTRO_PATH}/tra-cuu`;
 
 const ENTRY_IMAGE_BASE =
@@ -186,13 +186,13 @@ export function foldDiacritics(text: string): string {
 }
 
 /** The Từ điển page, without the locale; a Từ điển Entry's id is its hash. */
-export const TU_DIEN_PATH = "/research/ca-dao-tuc-ngu/tu-dien";
+export const TU_DIEN_PATH = "/research/folklore-studies/tu-dien";
 
 /**
  * Precomputed dictionary matches live outside the Kho export's folder so
  * that folder can still be replaced wholesale.
  */
-const TU_DIEN_MATCHES_URL = "/data/ca-dao-tuc-ngu-links/tu-dien-matches.json";
+const TU_DIEN_MATCHES_URL = "/data/folklore-studies-links/tu-dien-matches.json";
 
 /** Kho's abbreviations for the two volumes of the book on the Từ điển page. */
 const VC_ABBREVIATIONS = ["VC I", "VC II"];
