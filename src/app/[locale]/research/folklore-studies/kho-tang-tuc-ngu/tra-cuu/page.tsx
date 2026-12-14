@@ -24,19 +24,19 @@ export default async function KhoTangTraCuuPage({
     <main className="flex flex-col items-center w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="w-full mb-20">
         <PageHeader
-          title={t("Tools.ca-dao-tuc-ngu.kho-tang.list-title")}
-          subtitle={t("Tools.ca-dao-tuc-ngu.kho-tang.list-subtitle")}
+          title={t("Tools.folklore-studies.kho-tang.list-title")}
+          subtitle={t("Tools.folklore-studies.kho-tang.list-subtitle")}
           breadcrumbItems={[
             { label: t("ResearchHub.title"), href: "research" },
             {
-              label: t("Tools.ca-dao-tuc-ngu.name"),
-              href: "research/ca-dao-tuc-ngu",
+              label: t("Tools.folklore-studies.name"),
+              href: "research/folklore-studies",
             },
             {
-              label: t("Tools.ca-dao-tuc-ngu.kho-tang.title"),
-              href: "research/ca-dao-tuc-ngu/kho-tang-tuc-ngu",
+              label: t("Tools.folklore-studies.kho-tang.title"),
+              href: "research/folklore-studies/kho-tang-tuc-ngu",
             },
-            { label: t("Tools.ca-dao-tuc-ngu.kho-tang.list-title") },
+            { label: t("Tools.folklore-studies.kho-tang.list-title") },
           ]}
           locale={locale}
         />

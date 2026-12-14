@@ -48,7 +48,7 @@ export function FilterPanel({
   topics: ChuDe[];
   topic: TieuChuDe | null;
 }) {
-  const t = useTranslations("Tools.ca-dao-tuc-ngu.kho-tang");
+  const t = useTranslations("Tools.folklore-studies.kho-tang");
   const [sourceFilter, setSourceFilter] = useState("");
 
   const shownSources = sourceCounts.filter(([abbr]) => {

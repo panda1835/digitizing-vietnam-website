@@ -73,7 +73,7 @@ export function fetchTuDienLetter(letter: string): Promise<TuDienEntry[]> {
   let pending = letters.get(file);
   if (!pending) {
     pending = fetchJson<TuDienEntry[]>(
-      `/data/ca-dao-tuc-ngu/letters/${encodeURIComponent(file)}.json`
+      `/data/folklore-studies/letters/${encodeURIComponent(file)}.json`
     ).catch((error) => {
       letters.delete(file);
       throw error;
@@ -97,7 +97,7 @@ export async function fetchTuDienEntry({
 export function loadTuDienSearch(): Promise<MiniSearch<TuDienEntry>> {
   if (!searchIndex) {
     searchIndex = fetchJson<TuDienEntry[]>(
-      "/data/ca-dao-tuc-ngu/search-index.json"
+      "/data/folklore-studies/search-index.json"
     )
       .then((entries) => {
         const index = new MiniSearch<TuDienEntry>({
