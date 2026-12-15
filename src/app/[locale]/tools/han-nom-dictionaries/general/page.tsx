@@ -30,7 +30,7 @@ export default async function DictionaryPage({
   searchParams: Promise<{ q: string | undefined }>;
 }) {
   const t = await getTranslations();
-  const searchWord = (await searchParams).q;
+  const searchWord = (await searchParams).q?.trim();
   let data: GeneralDictionaryData | null = null;
   if (searchWord) {
     const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";

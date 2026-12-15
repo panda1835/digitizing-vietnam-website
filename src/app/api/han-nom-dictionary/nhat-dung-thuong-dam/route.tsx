@@ -6,7 +6,7 @@ export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
 
-    const query = searchParams.get("q");
+    const query = searchParams.get("q")?.trim() ?? "";
     const tocId = searchParams.get("toc");
 
     if (!query && !tocId) {

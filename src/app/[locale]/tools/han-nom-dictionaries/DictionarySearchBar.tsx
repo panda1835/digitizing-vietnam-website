@@ -191,13 +191,13 @@ export default function DictionarySearchBar({
 
   const navigateToSearch = (searchTerm: string) => {
     setUserIsTyping(false);
-    const query = `?q=${encodeURIComponent(searchTerm)}`;
+    const query = `?q=${encodeURIComponent(searchTerm.trim())}`;
     window.location.href = searchPath ? `${searchPath}${query}` : query;
   };
 
   const handleSearch = (term?: string) => {
-    const searchTerm = term || searchKeyword;
-    if (!searchTerm.trim()) return;
+    const searchTerm = (term || searchKeyword).trim();
+    if (!searchTerm) return;
     navigateToSearch(searchTerm);
   };
 

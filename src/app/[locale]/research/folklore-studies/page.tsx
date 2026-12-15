@@ -163,6 +163,11 @@ export default async function CaDaoTucNguPage({
       href: "/research/folklore-studies/hoc-ca-dao",
       icon: GraduationCap,
     },
+    {
+      key: "crafts-encyclopedia",
+      href: "/research/folklore-studies/tu-dien-nghe-thu-cong",
+      icon: Search,
+    },
   ];
   const focusClass =
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-branding-brown";

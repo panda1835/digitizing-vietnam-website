@@ -7,7 +7,7 @@ export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
 
-    const query = searchParams.get("q");
+    const query = searchParams.get("q")?.trim() ?? "";
 
     if (!query) {
       return NextResponse.json({ error: "Missing query" }, { status: 400 });
