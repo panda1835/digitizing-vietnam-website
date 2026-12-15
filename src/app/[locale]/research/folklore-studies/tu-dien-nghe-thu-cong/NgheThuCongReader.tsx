@@ -19,7 +19,7 @@ import {
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Merriweather } from "next/font/google";
+import { merriweather } from "@/fonts/merriweather";
 
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -29,8 +29,6 @@ import {
 } from "@/components/tools/kho-tang-tuc-ngu/Markdown";
 import { cn, normalizeSearchText } from "@/lib/utils";
 import { type Book, type Entry, parseBook } from "./parseBook";
-
-const merriweather = Merriweather({ weight: "300", subsets: ["vietnamese"] });
 
 const BOOK_URL = "/data/tu-dien-nghe-thu-cong/book.md";
 
@@ -80,7 +78,7 @@ const MARKDOWN_COMPONENTS: Components = {
 };
 
 export default function NgheThuCongReader() {
-  const t = useTranslations("Tools.ca-dao-tuc-ngu.nghe-thu-cong");
+  const t = useTranslations("Tools.folklore-studies.nghe-thu-cong");
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();

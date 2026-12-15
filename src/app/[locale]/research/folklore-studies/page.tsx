@@ -165,7 +165,7 @@ export default async function CaDaoTucNguPage({
     },
     {
       key: "crafts-encyclopedia",
-      href: "/research/ca-dao-tuc-ngu/tu-dien-nghe-thu-cong",
+      href: "/research/folklore-studies/tu-dien-nghe-thu-cong",
       icon: Search,
     },
   ];

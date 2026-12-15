@@ -1,5 +1,5 @@
 // Splits the Từ điển nghề thủ công export (public/data/tu-dien-nghe-thu-cong/
-// book.md) into its Entries. Pure and written in erasable TypeScript only, so
+// book.md) into its entries. Pure and written in erasable TypeScript only, so
 // parseBook.test.mjs runs it in Node with the types stripped.
 //
 // The export's shape: front matter (Trang tên sách, Biên mục, Mục lục) before

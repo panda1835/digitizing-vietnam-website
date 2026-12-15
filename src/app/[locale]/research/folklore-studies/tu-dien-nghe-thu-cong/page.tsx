@@ -5,7 +5,7 @@ import { SITE_URL } from "@/utils/seo";
 import BreadcrumbAndSearchBar from "@/components/layout/BreadcrumbAndSearchBar";
 import NgheThuCongReader from "./NgheThuCongReader";
 
-const PATH = "research/ca-dao-tuc-ngu/tu-dien-nghe-thu-cong";
+const PATH = "research/folklore-studies/tu-dien-nghe-thu-cong";
 
 export async function generateMetadata({
   params: { locale },
@@ -14,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const t = await getTranslations({
     locale,
-    namespace: "Tools.ca-dao-tuc-ngu",
+    namespace: "Tools.folklore-studies",
   });
   const title = `${t("nghe-thu-cong.seo.title")} | Digitizing Việt Nam`;
   const description = t("nghe-thu-cong.seo.description");
@@ -71,10 +71,10 @@ export default async function TuDienNgheThuCongPage({
           breadcrumbItems={[
             { label: t("ResearchHub.title"), href: "research" },
             {
-              label: t("Tools.ca-dao-tuc-ngu.name"),
-              href: "research/ca-dao-tuc-ngu",
+              label: t("Tools.folklore-studies.name"),
+              href: "research/folklore-studies",
             },
-            { label: t("Tools.ca-dao-tuc-ngu.nghe-thu-cong.title") },
+            { label: t("Tools.folklore-studies.nghe-thu-cong.title") },
           ]}
         />
 
