@@ -12,7 +12,7 @@ export default async function DictionaryPage({
   searchParams: Promise<{ q: string | undefined }>;
 }) {
   const t = await getTranslations();
-  const searchWord = (await searchParams).q;
+  const searchWord = (await searchParams).q?.trim();
   let data = [];
   if (searchWord) {
     const apiUrl =
