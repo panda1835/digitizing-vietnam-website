@@ -234,7 +234,7 @@ export default function NgheThuCongReader() {
       >
         <header>
           <h2
-            className={`${merriweather.className} text-[32px] text-branding-black`}
+            className={`${merriweather.className} mt-2 text-[32px] font-light text-branding-black`}
           >
             {entry.title}
           </h2>
