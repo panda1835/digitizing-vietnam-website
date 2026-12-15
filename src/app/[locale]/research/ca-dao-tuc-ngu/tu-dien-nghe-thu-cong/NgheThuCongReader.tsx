@@ -188,7 +188,7 @@ export default function NgheThuCongReader() {
   return (
     <div className="w-full flex flex-col lg:flex-row mt-10 gap-8">
       {/* Contents panel */}
-      <aside className="w-full lg:w-96 shrink-0 min-w-0 font-light font-['Helvetica Neue']">
+      <aside className="w-full lg:w-80 shrink-0 min-w-0 font-light font-['Helvetica Neue']">
         <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
           <div className="p-4 border-b border-gray-200 bg-branding-brown uppercase flex justify-center">
             <h2 className="text-xl font-normal text-white">{t("contents")}</h2>
