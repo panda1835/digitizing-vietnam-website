@@ -10,7 +10,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { TuDienEntryCard } from "@/components/tools/ca-dao-tuc-ngu/TuDienEntryCard";
+import { TuDienEntryCard } from "@/components/tools/folklore-studies/TuDienEntryCard";
 import { ProverbCard } from "./ProverbCard";
 import {
   ProverbEntry,
@@ -58,7 +58,7 @@ export function EntryModal({
   onOpenTuDienScan: (id: string) => void;
   lightboxOpen: boolean;
 }) {
-  const t = useTranslations("Tools.ca-dao-tuc-ngu.kho-tang");
+  const t = useTranslations("Tools.folklore-studies.kho-tang");
   const locale = useLocale();
   const item = stack[stack.length - 1];
   const anchor = typeof item === "string" ? item : undefined;

@@ -30,7 +30,7 @@ const ResearchPage = async ({ params: { locale } }) => {
     {
       name: t("ResearchHub.hubs.ca-dao.title"),
       description: t("ResearchHub.hubs.ca-dao.description"),
-      href: "/research/ca-dao-tuc-ngu",
+      href: "/research/folklore-studies",
     },
     {
       name: t("ResearchHub.hubs.linguistics.title"),

@@ -349,7 +349,7 @@
       "name": "Công cụ Chuyển đổi Ngày tháng",
       "description": "Chuyển đổi giữa niên hiệu, can chi và năm Tây lịch qua các triều đại Việt Nam và Trung Quốc."
     },
-    "ca-dao-tuc-ngu": {
+    "folklore-studies": {
       "name": "Nghiên cứu Văn hóa Dân gian",
       "seo": {
         "title": "Nghiên cứu Văn hóa Dân gian",
@@ -490,6 +490,16 @@
         "prop_oral_desc": "Trước đây, truyền miệng là con đường phổ biến duy nhất. Ngày nay, dù dân trí cao hơn và có văn bản ghi chép, tính chất truyền miệng vẫn song hành tự nhiên, thể hiện sức sống bền bỉ."
       },
       "kho-tang": {
+        "seo": {
+          "intro": {
+            "title": "Kho tàng tục ngữ người Việt",
+            "description": "Khám phá Kho tàng tục ngữ người Việt: đọc lời giới thiệu, bảng chữ tắt và phàm lệ biên soạn, cùng công cụ tra cứu tục ngữ theo chữ cái và chủ đề."
+          },
+          "lookup": {
+            "title": "Tra cứu Kho tàng tục ngữ người Việt",
+            "description": "Tra cứu tục ngữ người Việt theo từ khóa, chữ cái, chủ đề và nguồn trích dẫn. Đọc chú thích, đối chiếu bản khác và xem bản quét sách gốc."
+          }
+        },
         "title": "Kho tàng Tục ngữ Người Việt",
         "intro-subtitle": "Lời giới thiệu, bảng chữ tắt và phàm lệ biên soạn của bộ sách, trước khi bạn tra cứu các câu tục ngữ.",
         "list-title": "Tra cứu tục ngữ",
@@ -1029,6 +1039,7 @@
     }
   },
   "BookReader": {
+    "aiTranslationDisclosure": "Phiên bản tiếng Anh được dịch tự động với sự hỗ trợ của AI. Nếu phát hiện sai sót, vui lòng cho chúng tôi biết qua email info@digitizingvietnam.com.",
     "contentsTitle": "Mục lục",
     "partTab": "Phần {n}",
     "bibliographyTab": "Thư mục",

@@ -13,6 +13,7 @@ const nextConfig = {
     outputFileTracingIncludes: {
       "our-collections/\\[collectionid\\]/\\[documentid\\]": [
         "./public/data/kho-tang-truyen-co-tich-viet-nam/**/*",
+        "./public/data/kho-tang-truyen-co-tich-viet-nam-en/**/*",
       ],
     },
   },

@@ -17,7 +17,7 @@ const staticPages = [
   "/highlights",
   "/events",
   "/online-resources",
-  "/research/ca-dao-tuc-ngu",
+  "/research/folklore-studies",
   "/tools",
   "/tools/han-nom-dictionaries",
   "/tools/kieu-tools",
