@@ -16,6 +16,7 @@ const actionClass =
 type Actions = {
   onCopyText: (id: number) => void;
   onCopyLink: (id: number) => void;
+  onPick: (id: number) => void;
 };
 
 const Article = memo(function Article({
@@ -24,12 +25,22 @@ const Article = memo(function Article({
   first,
   onCopyText,
   onCopyLink,
+  onPick,
 }: Actions & { item: Item; active: boolean; first: boolean }) {
   const t = useTranslations("NuGioiChungReader");
   return (
+    // A pointer's way to the Scans; the keyboard has the Mục lục and the red boxes.
     <article
       id={articleId(item.id)}
+      data-item={item.id}
       tabIndex={-1}
+      onClick={(event) => {
+        // Ending a selection, or using the article's own controls, is not a pick.
+        if (!window.getSelection()?.isCollapsed) return;
+        if ((event.target as Element).closest("button, a, [role=dialog]"))
+          return;
+        onPick(item.id);
+      }}
       className={cn(
         // Focused only by a jump, which tints it.
         "mx-auto max-w-[44rem] scroll-mt-[var(--stuck)] border-s-4 border-s-transparent py-4 pe-2 ps-4 focus:!outline-none",
@@ -38,7 +49,7 @@ const Article = memo(function Article({
       )}
     >
       <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-halyard text-sm text-[#595959]">
-        <span lang="vi">
+        <span lang="vi" data-header>
           <span className="text-[#85590f]">{item.muc}</span>
           {item.authors.length > 0 && ` · ${item.authors.join(" · ")}`}
         </span>

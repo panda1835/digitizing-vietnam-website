@@ -8,29 +8,18 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import {
+  cells,
+  HEADING,
+  INLINE,
+  RULE,
+  splitNotes,
+  TABLE_DIVIDER,
+  unpark,
+} from "../_data/itemText";
 
 type Notes = Map<string, string>;
 type Translate = ReturnType<typeof useTranslations<"NuGioiChungReader">>;
-
-const FOOTNOTE = /^\[\^([^\]]+)\]:?\s*(.*)$/;
-const RULE = /^\s*(?:(?:\*\s*){3,}|-{3,})$/;
-const HEADING = /^#{1,6}\s+(.*)$/;
-const TABLE_DIVIDER = /^\s*\|[\s:|-]+$/;
-const EMPHASIS = /\*\*\*(.+?)\*\*\*|\*\*(.+?)\*\*|\*(.+?)\*/g;
-const INLINE = new RegExp(
-  `${EMPHASIS.source}|(\\[Hình\\])|(\\[\\?\\])|\\((\\w{1,3})\\)`,
-  "g"
-);
-
-// Escaped punctuation is parked in the private use area while the Markdown is parsed.
-const park = (s: string) =>
-  s.replace(/\\([$*_|\\[\]])/g, (_, c: string) =>
-    String.fromCharCode(0xe000 + c.charCodeAt(0))
-  );
-const unpark = (s: string) =>
-  s.replace(/[\ue000-\ue07f]/g, (c) =>
-    String.fromCharCode(c.charCodeAt(0) - 0xe000)
-  );
 
 function inline(text: string, notes: Notes, t: Translate): ReactNode[] {
   const out: ReactNode[] = [];
@@ -54,6 +43,7 @@ function inline(text: string, notes: Notes, t: Translate): ReactNode[] {
       out.push(
         <span
           key={at}
+          data-unsearched
           className="inline-block border border-dashed border-[#8a8a8a] px-[0.6rem] py-[0.1rem] text-[0.8rem] text-[#595959]"
         >
           {t("picture")}
@@ -94,74 +84,6 @@ function inline(text: string, notes: Notes, t: Translate): ReactNode[] {
   }
   if (end < text.length) out.push(unpark(text.slice(end)));
   return out;
-}
-
-const cells = (line: string) =>
-  line
-    .trim()
-    .replace(/^\||\|$/g, "")
-    .split("|")
-    .map((cell) => cell.trim());
-
-/** The text's lines, with escaped punctuation parked, and its footnotes taken out. */
-function splitNotes(markdown: string) {
-  const noteList: [string, string][] = [];
-  // Forced line breaks come as a trailing backslash, some of them as a literal "\\n".
-  const lines: string[] = [];
-  let inNote = false;
-  for (const line of park(
-    markdown.replace(/\\n(?![a-z])|\\$/gm, (mark) =>
-      mark === "\\" ? "" : "\n"
-    )
-  ).split("\n")) {
-    const note = FOOTNOTE.exec(line);
-    if (note) noteList.push([note[1], note[2]]);
-    // A note runs on until a blank line.
-    else if (inNote && line.trim())
-      noteList[noteList.length - 1][1] += `\n${line}`;
-    else lines.push(line);
-    inNote = note !== null || (inNote && line.trim() !== "");
-  }
-  return { lines, noteList };
-}
-
-/** The Item's text for the clipboard: no Markdown, footnotes at the end. */
-export function plainText(markdown: string) {
-  const flat = (text: string) => {
-    // Emphasis can nest, as the page renders it.
-    let out = text;
-    for (let was = ""; was !== out; ) {
-      was = out;
-      out = out.replace(EMPHASIS, "$1$2$3");
-    }
-    return unpark(out);
-  };
-  const { lines, noteList } = splitNotes(markdown);
-  const blocks: string[] = [];
-  let block: string[] = [];
-  const flush = () => {
-    if (block.length) blocks.push(block.join("\n"));
-    block = [];
-  };
-  for (const line of lines) {
-    const heading = HEADING.exec(line);
-    if (!line.trim()) flush();
-    else if (heading) {
-      flush();
-      blocks.push(flat(heading[1]));
-    } else if (RULE.test(line)) {
-      flush();
-      blocks.push("* * *");
-    } else if (line.trimStart().startsWith("|")) {
-      // Tabs between cells, so a table pastes into a spreadsheet.
-      if (!TABLE_DIVIDER.test(line))
-        block.push(cells(line).map(flat).join("\t"));
-    } else block.push(flat(line));
-  }
-  flush();
-  if (noteList.length)
-    blocks.push(noteList.map(([n, text]) => `(${n}) ${flat(text)}`).join("\n"));
-  return blocks.join("\n\n");
 }
 
 function ItemMarkdown({ markdown }: { markdown: string }) {
@@ -249,6 +171,7 @@ function ItemMarkdown({ markdown }: { markdown: string }) {
   return (
     <div
       lang="vi"
+      data-text
       className="flow-root space-y-[0.8rem] break-words text-base leading-[1.75]"
     >
       {blocks}

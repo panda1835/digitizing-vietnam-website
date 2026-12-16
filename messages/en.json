@@ -1100,6 +1100,25 @@
     "resizeHint": "Drag to resize; double-click to reset",
     "zoomOut": "Zoom out",
     "zoomIn": "Zoom in",
-    "page": "Page {n}/{total}"
+    "page": "Page {n}/{total}",
+    "noRegions": "This article hasn't been located on the scans yet",
+    "searchLabel": "Search the newspaper",
+    "searchPlaceholder": "Search the newspaper…",
+    "searchButton": "Search",
+    "openSearch": "Search the newspaper",
+    "closeSearch": "Close search",
+    "clearSearch": "Clear search",
+    "searchResults": "Search results",
+    "searchLoading": "Loading the issues… {n}/{total}",
+    "searchCount": "{results, plural, one {# article} other {# articles}} in {issues, plural, one {# issue} other {# issues}}",
+    "moreHits": "+{n} more",
+    "showMore": "Show more",
+    "noResults": "Nothing found for \"{query}\"",
+    "hintWords": "Try one word fewer.",
+    "hintShort": "Type at least 2 letters.",
+    "pressEnter": "Enter to search",
+    "previousHit": "Previous hit",
+    "nextHit": "Next hit",
+    "stepStatus": "Hit {n} of {total}"
   }
 }

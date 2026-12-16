@@ -1101,6 +1101,25 @@
     "resizeHint": "Kéo để đổi độ rộng; bấm đúp để về mặc định",
     "zoomOut": "Thu nhỏ",
     "zoomIn": "Phóng to",
-    "page": "Trang {n}/{total}"
+    "page": "Trang {n}/{total}",
+    "noRegions": "Bài này chưa được định vị trên bản chụp",
+    "searchLabel": "Tìm trong báo",
+    "searchPlaceholder": "Tìm trong báo…",
+    "searchButton": "Tìm",
+    "openSearch": "Tìm trong báo",
+    "closeSearch": "Đóng ô tìm",
+    "clearSearch": "Xoá tìm kiếm",
+    "searchResults": "Kết quả tìm kiếm",
+    "searchLoading": "Đang tải các số báo… {n}/{total}",
+    "searchCount": "{results} bài trong {issues} số",
+    "moreHits": "+{n} chỗ khác",
+    "showMore": "Xem thêm",
+    "noResults": "Không tìm thấy \"{query}\"",
+    "hintWords": "Thử bớt một chữ.",
+    "hintShort": "Gõ ít nhất 2 chữ cái.",
+    "pressEnter": "Enter để tìm",
+    "previousHit": "Chỗ khớp trước",
+    "nextHit": "Chỗ khớp sau",
+    "stepStatus": "Chỗ khớp {n}/{total}"
   }
 }

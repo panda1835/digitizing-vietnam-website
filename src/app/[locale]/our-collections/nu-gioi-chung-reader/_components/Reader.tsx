@@ -3,11 +3,14 @@
 import {
   useCallback,
   useEffect,
+  useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
 } from "react";
+import { flushSync } from "react-dom";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronLeft, ChevronRight, List, X } from "lucide-react";
@@ -23,15 +26,38 @@ import {
   type IssueContents,
   type IssueData,
 } from "../_data/issues";
+import { plainText } from "../_data/itemText";
+import {
+  search,
+  stepFrom,
+  type Search,
+  type SearchResult,
+} from "../_data/search";
 import Contents from "./Contents";
+import { hitRanges } from "./hitRanges";
+import SearchField from "./SearchField";
+import SearchResults from "./SearchResults";
 import ScanPane, { type ScanJump } from "./ScanPane";
-import { plainText } from "./ItemMarkdown";
 import TextPane, { articleId } from "./TextPane";
+import { hitStyles, useHitMarks } from "./useHitMarks";
 
 type Pane = "text" | "scan";
+type Panel = "contents" | "search";
 
-/** A place the reader asked for; a new object each time, so that the same place can be asked for twice. */
-type Target = { so: number; id: number | null; move: "both" | "text" };
+/**
+ * A place the reader asked for; a new object each time, so that the same
+ * place can be asked for twice. `land` puts the text at the current Hit
+ * rather than the article's top.
+ */
+type Target = {
+  so: number;
+  id: number | null;
+  move: "both" | "text" | "scan";
+  land?: boolean;
+};
+
+/** A search the reader has run, and the Issue open when they ran it. */
+type Run = { query: string; so: number };
 
 const FIRST_ISSUE = 1;
 const SPLIT = { start: 42, min: 20, max: 75, step: 2 };
@@ -44,6 +70,29 @@ function targetFrom(params: { get(name: string): string | null }): Target {
   const read = (name: string) =>
     params.get(name) === null ? null : numberOrNull(params.get(name)) ?? -1;
   return { so: read("so") ?? FIRST_ISSUE, id: read("id"), move: "both" };
+}
+
+/** The current Hit's place on the page, if it is in the article `id`. */
+function currentHitRange(
+  found: Search | null,
+  current: Search["steps"][number] | null,
+  id: number
+) {
+  if (!found || !current || current.id !== id) return null;
+  const result = found.groups
+    .find((group) => group.so === current.so)
+    ?.results.find(({ item }) => item.id === id);
+  return result ? hitRanges(result)[current.hit] : null;
+}
+
+/** Scrolls a Hit to a third of the way down the space below the sticky bars. */
+function landOn(hit: Range, bar: HTMLElement) {
+  const top =
+    (document.querySelector("header")?.offsetHeight ?? 0) + bar.offsetHeight;
+  window.scrollBy({
+    top: hit.getBoundingClientRect().top - top - (window.innerHeight - top) / 3,
+    behavior: "instant",
+  });
 }
 
 const isPhone = () => window.matchMedia("(max-width: 767px)").matches;
@@ -68,8 +117,15 @@ export default function Reader() {
   const [activeId, setActiveId] = useState<number | null>(null);
   const [pane, setPane] = useState<Pane>("text");
   const [jump, setJump] = useState<ScanJump | null>(null);
-  const [open, setOpen] = useState(false);
+  const [panel, setPanel] = useState<Panel | null>(null);
   const [split, setSplit] = useState(SPLIT.start);
+  const [query, setQuery] = useState("");
+  const [run, setRun] = useState<Run | null>(null);
+  const [step, setStep] = useState(-1);
+  const [unfolded, setUnfolded] = useState(false);
+  const [library, setLibrary] = useState<Record<number, IssueData>>({});
+  const [libraryFailed, setLibraryFailed] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
 
   const rootRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
@@ -80,6 +136,10 @@ export default function Reader() {
   const lastSoRef = useRef<number | null>(null);
   const textPlaceRef = useRef(0);
   const restoringRef = useRef(false);
+  const fieldRef = useRef<HTMLInputElement>(null);
+  const quietFocusRef = useRef(false);
+  const marksLayerRef = useRef<HTMLDivElement>(null);
+  const resultsId = useId();
 
   const issue = contents?.find(({ so }) => so === target.so);
   const data = loaded && loaded.so === issue?.so ? loaded.data : null;
@@ -87,6 +147,27 @@ export default function Reader() {
   const at = contents && issue ? contents.indexOf(issue) : -1;
   const previous = at > 0 ? contents![at - 1] : null;
   const next = at >= 0 ? contents![at + 1] ?? null : null;
+
+  const libraryCount = contents
+    ? contents.filter((each) => library[each.so]).length
+    : 0;
+  const libraryReady = !!contents && libraryCount === contents.length;
+  const found: Search | null = useMemo(
+    () =>
+      run && contents && libraryReady
+        ? search(
+            contents.map((each) => ({
+              so: each.so,
+              items: library[each.so].items,
+            })),
+            run.query,
+            run.so
+          )
+        : null,
+    [run, contents, libraryReady, library]
+  );
+  const current = found && step >= 0 ? found.steps[step] ?? null : null;
+  const stale = run !== null && query.trim() !== run.query;
 
   // ---- The site's frame: the nav bar's height, and the width inside a scrollbar ----
 
@@ -203,14 +284,25 @@ export default function Reader() {
 
     const article = item && document.getElementById(articleId(item.id));
     if (article) {
-      article.scrollIntoView({ block: "start", behavior: "instant" });
-      article.focus({ preventScroll: true });
-      // Text set in a font still on its way reflows when the font arrives.
-      const at = window.scrollY;
-      document.fonts.ready.then(() => {
-        if (handledRef.current === target && window.scrollY === at)
-          article.scrollIntoView({ block: "start", behavior: "instant" });
-      });
+      // A pick from the text leaves the text where the reader is.
+      if (target.move !== "scan") {
+        const hit = target.land
+          ? currentHitRange(found, current, item.id)
+          : null;
+        const place = () => {
+          if (hit) landOn(hit, barRef.current!);
+          else article.scrollIntoView({ block: "start", behavior: "instant" });
+        };
+        place();
+        // Stepping from the search field keeps the field, so Enter goes on stepping.
+        if (!(target.land && barRef.current!.contains(document.activeElement)))
+          article.focus({ preventScroll: true });
+        // Text set in a font still on its way reflows when the font arrives.
+        const at = window.scrollY;
+        document.fonts.ready.then(() => {
+          if (handledRef.current === target && window.scrollY === at) place();
+        });
+      }
     } else if (
       rootRef.current!.getBoundingClientRect().top <
       (document.querySelector("header")?.offsetHeight ?? 0)
@@ -221,17 +313,23 @@ export default function Reader() {
       // An Item code couldn't place leaves the Scans alone, unless its Issue has just opened.
       const opened = lastSoRef.current !== target.so;
       if (region || !item || opened) setJump({ region });
+      else if (target.move === "scan")
+        toast(t("noRegions"), { id: "ngc-no-regions" });
     }
     // A place kept in another Issue's text means nothing in this one.
     if (lastSoRef.current !== target.so) textPlaceRef.current = 0;
     lastSoRef.current = target.so;
-  }, [contents, data, issue, target, t, go]);
+  }, [contents, data, issue, target, t, go, found, current]);
 
   const read = useCallback(
     (id: number) => {
       setPane("text");
       go({ so, id, move: "text" }, "replace");
     },
+    [go, so]
+  );
+  const pickFromText = useCallback(
+    (id: number) => go({ so, id, move: "scan" }, "replace"),
     [go, so]
   );
   const linkTo = useCallback(
@@ -290,15 +388,128 @@ export default function Reader() {
     restoringRef.current = false;
   }, [pane]);
 
+  // ---- Search: the field, the panel it shares with the Mục lục, and stepping ----
+
+  const focusField = useCallback((quietly: boolean) => {
+    quietFocusRef.current = quietly;
+    flushSync(() => setUnfolded(true));
+    fieldRef.current?.focus();
+    quietFocusRef.current = false;
+  }, []);
+
+  const loadLibrary = useCallback(() => {
+    if (!contents) return;
+    setLibraryFailed(false);
+    for (const { so: each, key } of contents)
+      fetchIssue(key)
+        .then((loadedData) =>
+          setLibrary((all) =>
+            all[each] ? all : { ...all, [each]: loadedData }
+          )
+        )
+        .catch(() => setLibraryFailed(true));
+  }, [contents]);
+
+  const closeResults = () => setPanel((was) => (was === "search" ? null : was));
+
+  const clearSearch = () => {
+    setQuery("");
+    setRun(null);
+    setStep(-1);
+    setAnnouncement("");
+    closeResults();
+  };
+
+  const goToStep = (n: number, history: "push" | "replace") => {
+    const to = found?.steps[n];
+    if (!found || !to) return;
+    setStep(n);
+    setPane("text");
+    setAnnouncement(t("stepStatus", { n: n + 1, total: found.hitCount }));
+    const sameArticle = to.so === so && to.id === activeId;
+    go(
+      { so: to.so, id: to.id, move: sameArticle ? "text" : "both", land: true },
+      history
+    );
+  };
+
+  const stepBy = (by: 1 | -1) => {
+    if (!found?.hitCount) return;
+    const n =
+      step < 0
+        ? by === 1
+          ? 0
+          : found.hitCount - 1
+        : stepFrom(found, step, by);
+    closeResults();
+    goToStep(n, "replace");
+  };
+
+  const submit = (back: boolean) => {
+    const asked = query.trim();
+    if (!asked) return clearSearch();
+    if (run && asked === run.query) {
+      if (found) stepBy(back ? -1 : 1);
+      else setPanel("search");
+      return;
+    }
+    setRun({ query: asked, so });
+    setStep(-1);
+    setPanel("search");
+    loadLibrary();
+  };
+
+  const pickResult = (result: SearchResult) => {
+    setPanel(null);
+    goToStep(
+      found?.steps.findIndex(
+        (each) => each.so === result.so && each.id === result.item.id
+      ) ?? -1,
+      "push"
+    );
+  };
+
   useEffect(() => {
-    if (!open) return;
+    if (!found) return;
+    setAnnouncement(
+      found.resultCount
+        ? t("searchCount", {
+            results: found.resultCount,
+            issues: found.issueCount,
+          })
+        : t("noResults", { query: found.query })
+    );
+  }, [found, t]);
+
+  useHitMarks(found, so, current, data, marksLayerRef);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      const typing =
+        event.target instanceof Element &&
+        event.target.closest("input, textarea, select, [contenteditable]");
+      const slash =
+        event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey;
+      const k =
+        event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey);
+      if (typing || (!slash && !k) || !contents) return;
+      event.preventDefault();
+      focusField(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [contents, focusField]);
+
+  useEffect(() => {
+    if (!panel) return;
     const onPointer = (event: PointerEvent) => {
-      if (!barRef.current?.contains(event.target as Node)) setOpen(false);
+      if (!barRef.current?.contains(event.target as Node)) setPanel(null);
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      setOpen(false);
-      contentsButtonRef.current?.focus();
+      setPanel(null);
+      if (panel === "contents") contentsButtonRef.current?.focus();
+      else focusField(true);
     };
     document.addEventListener("pointerdown", onPointer);
     document.addEventListener("keydown", onKey);
@@ -306,7 +517,7 @@ export default function Reader() {
       document.removeEventListener("pointerdown", onPointer);
       document.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [panel, focusField]);
 
   // ---- The draggable line: the text keeps its place as it reflows ----
 
@@ -355,26 +566,62 @@ export default function Reader() {
       ref={rootRef}
       className="relative ml-[calc(50%_-_var(--ngc-width,100vw)_/_2)] mt-6 w-[var(--ngc-width,100vw)] scroll-mt-[var(--ngc-nav,0px)] bg-white text-branding-black [--stuck:calc(var(--ngc-nav,0px)_+_3.5rem)] [&_:focus-visible]:outline [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#85590f]"
     >
+      <style>{hitStyles}</style>
+      <p className="sr-only" role="status" aria-live="polite">
+        {announcement}
+      </p>
       <div
         ref={barRef}
         className="sticky top-[var(--ngc-nav,0px)] z-40 border-y border-black/15 bg-branding-white"
       >
-        <div className="flex h-[calc(3.5rem_-_2px)] items-center gap-4 px-4 md:px-8">
+        <div className="relative flex h-[calc(3.5rem_-_2px)] items-center gap-2 px-4 md:gap-4 md:px-8">
           <button
             ref={contentsButtonRef}
             type="button"
             className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[#d9d9d9] bg-white px-4 text-[0.9375rem] hover:border-[#85590f] hover:text-[#85590f] aria-expanded:border-[#85590f] aria-expanded:text-[#85590f]"
-            aria-expanded={open}
+            aria-expanded={panel === "contents"}
             disabled={!contents}
-            onClick={() => setOpen(!open)}
+            onClick={() => setPanel(panel === "contents" ? null : "contents")}
           >
-            {open ? (
+            {panel === "contents" ? (
               <X className="h-4 w-4" aria-hidden />
             ) : (
               <List className="h-4 w-4" aria-hidden />
             )}
             {t("contents")}
           </button>
+          <SearchField
+            inputRef={fieldRef}
+            value={query}
+            panelId={resultsId}
+            panelOpen={panel === "search"}
+            disabled={!contents}
+            stale={stale}
+            step={step}
+            hitCount={found ? found.hitCount : null}
+            unfolded={unfolded}
+            onUnfold={setUnfolded}
+            onChange={(value) => {
+              if (value) setQuery(value);
+              else clearSearch();
+            }}
+            onFocus={() => {
+              loadLibrary();
+              if (run && !quietFocusRef.current) setPanel("search");
+            }}
+            onSubmit={submit}
+            onStep={stepBy}
+            onClear={() => {
+              clearSearch();
+              focusField(true);
+            }}
+            onDown={() =>
+              document
+                .getElementById(resultsId)
+                ?.querySelector<HTMLElement>("[data-row]")
+                ?.focus()
+            }
+          />
           <p
             className={`${merriweather.className} min-w-0 flex-1 truncate text-lg`}
           >
@@ -412,7 +659,20 @@ export default function Reader() {
             </button>
           </div>
         </div>
-        {open && contents && (
+        {panel === "search" && contents && run && (
+          <SearchResults
+            id={resultsId}
+            issues={contents}
+            found={found}
+            query={run.query}
+            loaded={libraryCount}
+            failed={libraryFailed && !libraryReady}
+            onRetry={loadLibrary}
+            onPick={pickResult}
+            onLeave={() => focusField(true)}
+          />
+        )}
+        {panel === "contents" && contents && (
           <Contents
             issues={contents}
             so={so}
@@ -421,7 +681,7 @@ export default function Reader() {
               go({ so: picked, id: null, move: "both" }, "push")
             }
             onPickItem={(id) => {
-              setOpen(false);
+              setPanel(null);
               setPane("text");
               go({ so, id, move: "both" }, "push");
             }}
@@ -438,7 +698,7 @@ export default function Reader() {
         <div
           className={cn(
             merriweather.className,
-            "min-h-[calc(100dvh_-_var(--stuck))] min-w-0 px-2 pb-24 md:px-6",
+            "relative min-h-[calc(100dvh_-_var(--stuck))] min-w-0 px-2 pb-24 md:px-6",
             pane === "scan" && "max-md:hidden"
           )}
         >
@@ -449,10 +709,16 @@ export default function Reader() {
               activeId={activeId}
               onCopyText={copyText}
               onCopyLink={copyLink}
+              onPick={pickFromText}
             />
           ) : (
             status
           )}
+          <div
+            ref={marksLayerRef}
+            className="pointer-events-none absolute inset-0"
+            aria-hidden
+          />
         </div>
         <div
           ref={separatorRef}
