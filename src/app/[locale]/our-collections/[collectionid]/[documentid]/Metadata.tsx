@@ -21,7 +21,12 @@ export default function DocumentMetadata({ locale, collectionItemData }) {
   ) {
     createdDate = new Date(
       collectionItemData.date_created?.full_date || createdDateNew
-    ).toLocaleDateString(locale);
+    ).toLocaleDateString(locale, {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    });
   } else if (
     collectionItemData.date_created?.year_month_only ||
     isValidYearMonthFormat(createdDateNew)
@@ -31,6 +36,7 @@ export default function DocumentMetadata({ locale, collectionItemData }) {
     ).toLocaleDateString(locale, {
       year: "numeric",
       month: "long",
+      timeZone: "UTC",
     });
   } else if (
     collectionItemData.date_created?.year_only ||
@@ -40,6 +46,7 @@ export default function DocumentMetadata({ locale, collectionItemData }) {
       collectionItemData.date_created?.year_only || createdDateNew
     ).toLocaleDateString(locale, {
       year: "numeric",
+      timeZone: "UTC",
     });
   } else if (
     collectionItemData.date_created?.approximate_date ||
