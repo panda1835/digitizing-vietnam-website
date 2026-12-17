@@ -1,9 +1,9 @@
 export function formatDate(date: string, locale: string) {
-  // Format date as "Month Day, Year"
   const formattedDate = new Date(date).toLocaleDateString(locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
+    timeZone: "UTC",
   });
   return formattedDate;
 }
