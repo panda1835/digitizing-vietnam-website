@@ -5,7 +5,7 @@
 - **Collection** — a Strapi `collections` record grouping related items, addressed by its slug at `/our-collections/<collection>` (e.g. `vietnamese-folk-literature`, "Văn học Dân gian Việt Nam").
 - **Collection Item** — a Strapi `collection-items` record inside one or more Collections, addressed at `/our-collections/<collection>/<item>`. Its title, abstract and metadata always come from Strapi.
 - **Item Viewer** — what renders a Collection Item's content: Mirador (IIIF images, the default), a media embed, or a custom reader for a digitized text.
-- **Book Reader** — the Item Viewer for a digitized Book, driven by a book config (its Collection Item, public data folder, table-of-contents shape, search source and labels). It shows a contents panel with search beside the open Entry, with previous/next links and Footnote popovers. It serves Kho Tàng and Truyện cổ dân gian Chăm.
+- **Book Reader** — the Item Viewer for a digitized Book, driven by a book config (its Collection Item, public data folder, table-of-contents shape, search source and labels). It shows a contents panel with search beside the open Entry, with previous/next links and Footnote popovers. It serves Kho Tàng, Truyện cổ dân gian Chăm, Truyện cổ Cơ Ho and Truyện cổ Mạ.
 
 ## Kho Tàng Truyện Cổ Tích Việt Nam
 
@@ -33,3 +33,26 @@ The Collection Item `truyen-co-dan-gian-cham` in `vietnamese-folk-literature`: s
 - **Story** (Truyện) — a numbered folktale, 1 to 58. Its Notes are numbered 1, 2, 3… within the Story.
 - **Note** (Chú thích) — a note on the Preface or a Story, beginning "(Trang N)" with the printed page it appears on. A Note may be called from the Story's title.
 - Search covers story titles (and the Preface's title), ignoring case and diacritics. There is no name highlighting.
+
+## Truyện cổ Cơ Ho
+
+The Collection Item `truyen-co-co-ho`, in both `vietnamese-folk-literature` and `dan-toc-viet-nam-ngon-ngu-van-hoa`: the 1988 Văn hóa Dân tộc collection of Cơ Ho folktales, shown in full as digitized text by the Book Reader instead of Mirador. There is no way to view the scans from this page.
+
+- **Book** — the Preface plus the numbered Stories that were digitized, in printed order. Story 2, *Sự tích Sông Đạ-rơ-nga*, is in the printed Mục lục but its pages are missing from the scan, so it is not in the Book at all: the contents run 1, 3, 4… The colophon is not part of the Book.
+- **Preface** (Lời giới thiệu) — Võ Quang Nhơn's introduction (1983), the Book's first Entry.
+- **Story** (Truyện) — a numbered folktale, 1 to 28 (no 2).
+- **Scan Gap Notice** — the line in a Preface or Story whose pages are partly missing from the scan (*Bản quét thiếu trang 16.*), at the start or the end, wherever the missing pages fall. It is shown to readers, so they know the text is incomplete.
+  _Avoid_: missing-page note
+- **Teller Credit** — the line closing a Story that names who told it and where (*Theo lời kể của anh K'Sinh ở xã Đinh Trang Thượng…*), or whose telling it was compiled from (*Biên soạn theo lời kể của…*). Shown as one line, aligned right. Some Stories have none.
+  _Avoid_: source, source line, attribution
+- Search covers story titles (and the Preface's title), ignoring case and diacritics. There is no name highlighting.
+
+## Truyện cổ Mạ
+
+The Collection Item `truyen-co-ma`, in both `vietnamese-folk-literature` and `dan-toc-viet-nam-ngon-ngu-van-hoa`: Tạ Văn Thông's 1986 Văn hóa collection of Mạ folktales, shown in full as digitized text by the Book Reader instead of Mirador. The scan is complete.
+
+- **Book** — the Preface, the Essay, then Stories 1 to 21, in printed order. The colophon is not part of the Book.
+- **Preface** (Lời giới thiệu) — Hà Giang Dê's introduction, the Book's first Entry.
+- **Essay** (Tiểu luận) — *Dân tộc Mạ và truyện cổ Mạ*, the study of the Mạ people and their tales, unnumbered, at `?muc=tieu-luan`.
+- **Story** (Truyện) — a numbered folktale, 1 to 21.
+- Search covers story titles (and the Preface's and Essay's titles), ignoring case and diacritics. There is no name highlighting.

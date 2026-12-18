@@ -393,6 +393,16 @@
           "description": "Explore a digitized anthology of 58 Chăm folktales collected by the Ninh Thuận Center for Chăm Cultural Studies.",
           "cta": "Search Chăm Folktales"
         },
+        "co-ho-folktales": {
+          "title": "Cơ Ho Folktales",
+          "description": "Explore a digitized collection of folktales of the Cơ Ho people of Lâm Đồng, collected by Hoàng Thị Thiệu and Hồ Choóc (Văn hóa Dân tộc Publishing House, 1988).",
+          "cta": "Search Cơ Ho Folktales"
+        },
+        "ma-folktales": {
+          "title": "Mạ Folktales",
+          "description": "Explore a digitized collection of 21 folktales of the Mạ people of Lâm Đồng, collected by Tạ Văn Thông (Văn hóa Publishing House, 1986).",
+          "cta": "Search Mạ Folktales"
+        },
         "dictionary": {
           "title": "Dictionary of Vietnamese Idioms, Proverbs and Folk Verses",
           "description": "Look up Vietnamese idioms, proverbs and folk verses and learn their meanings through a digitized edition of the work collected and edited by the scholar Việt Chương (2004), with the original scanned pages for comparison.",
@@ -1057,6 +1067,16 @@
       "noResults": "No matching tale names."
     },
     "cham": {
+      "searchPlaceholder": "Search story titles…",
+      "searchLabel": "Search story titles",
+      "noResults": "No matching stories."
+    },
+    "coHo": {
+      "searchPlaceholder": "Search story titles…",
+      "searchLabel": "Search story titles",
+      "noResults": "No matching stories."
+    },
+    "ma": {
       "searchPlaceholder": "Search story titles…",
       "searchLabel": "Search story titles",
       "noResults": "No matching stories."

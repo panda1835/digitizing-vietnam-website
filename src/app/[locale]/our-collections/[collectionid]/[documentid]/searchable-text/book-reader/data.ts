@@ -11,7 +11,8 @@
 //   each one markdown file. Parts and the Bibliography are both "divisions":
 //   one contents tab each.
 // - "flat" (Truyện cổ dân gian Chăm's Web Edition): the Preface, then numbered
-//   Stories. One division holds them all, with no Sections.
+//   Stories. One division holds them all, with no Sections. Truyện cổ Mạ adds
+//   an Essay between the Preface and the Stories.
 
 import { readFileSync } from "fs";
 import { join } from "path";
@@ -180,6 +181,8 @@ interface PartsToc {
 interface FlatToc {
   book_title: string;
   preface: TocPreface;
+  /** Truyện cổ Mạ's study of the people and their tales, after the Preface. */
+  essay?: TocPreface;
   /** In book order; markdown_file is relative to the data folder. */
   stories: TocStory[];
 }
@@ -264,7 +267,7 @@ const loadBook = (book: BookConfig): Book => {
 
 type AddEntry = (entry: Entry, mdPath: string) => void;
 
-/** One division: the Preface, then the Stories in book order. */
+/** One division: the Preface, the Essay if any, then the Stories in book order. */
 const buildFlatDivisions = (
   book: BookConfig,
   dir: string,
@@ -280,6 +283,19 @@ const buildFlatDivisions = (
     footnoteCount: toc.preface.footnote_count,
   };
   add(preface, join(dir, toc.preface.markdown_file));
+
+  const front: Entry[] = [preface];
+  if (toc.essay) {
+    const essay: Entry = {
+      kind: "essay",
+      muc: "tieu-luan",
+      divisionId,
+      title: toc.essay.title,
+      footnoteCount: toc.essay.footnote_count,
+    };
+    add(essay, join(dir, toc.essay.markdown_file));
+    front.push(essay);
+  }
 
   const stories = toc.stories.map((story) => {
     const entry: Entry = {
@@ -298,7 +314,7 @@ const buildFlatDivisions = (
     {
       id: divisionId,
       title: toc.book_title,
-      entries: [preface, ...stories],
+      entries: [...front, ...stories],
       sections: [],
     },
   ];

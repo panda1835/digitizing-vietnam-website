@@ -1,0 +1,187 @@
+{
+  "book_title": "Truyện cổ Mạ",
+  "preface": {
+    "title": "Lời giới thiệu",
+    "markdown_file": "loi_gioi_thieu.md",
+    "start_page": 5,
+    "end_page": 6,
+    "footnote_count": 0
+  },
+  "essay": {
+    "title": "Dân tộc Mạ và truyện cổ Mạ",
+    "markdown_file": "dan_toc_ma_va_truyen_co_ma.md",
+    "start_page": 7,
+    "end_page": 13,
+    "footnote_count": 2
+  },
+  "stories": [
+    {
+      "story_number": 1,
+      "title": "Sự tích núi Đăng Buớch",
+      "start_page": 15,
+      "end_page": 18,
+      "markdown_file": "story_001.md",
+      "footnote_count": 5
+    },
+    {
+      "story_number": 2,
+      "title": "Sự tích bãi cát tiên và sông Đạ Đờng",
+      "start_page": 19,
+      "end_page": 23,
+      "markdown_file": "story_002.md",
+      "footnote_count": 6
+    },
+    {
+      "story_number": 3,
+      "title": "Vì sao nước biền mặn",
+      "start_page": 24,
+      "end_page": 26,
+      "markdown_file": "story_003.md",
+      "footnote_count": 1
+    },
+    {
+      "story_number": 4,
+      "title": "Vì sao thỏ tai dài, đuôi ngắn",
+      "start_page": 27,
+      "end_page": 29,
+      "markdown_file": "story_004.md",
+      "footnote_count": 0
+    },
+    {
+      "story_number": 5,
+      "title": "Mèo và chuột",
+      "start_page": 30,
+      "end_page": 31,
+      "markdown_file": "story_005.md",
+      "footnote_count": 0
+    },
+    {
+      "story_number": 6,
+      "title": "Sự tích con đỉa, con muỗi và con vắt",
+      "start_page": 32,
+      "end_page": 34,
+      "markdown_file": "story_006.md",
+      "footnote_count": 0
+    },
+    {
+      "story_number": 7,
+      "title": "Tích Tơ-li",
+      "start_page": 35,
+      "end_page": 39,
+      "markdown_file": "story_007.md",
+      "footnote_count": 0
+    },
+    {
+      "story_number": 8,
+      "title": "Lươn thần và cậu bé nghèo khổ",
+      "start_page": 40,
+      "end_page": 43,
+      "markdown_file": "story_008.md",
+      "footnote_count": 0
+    },
+    {
+      "story_number": 9,
+      "title": "Cậu bé Rơ-bah và Giàng Nẫu",
+      "start_page": 44,
+      "end_page": 48,
+      "markdown_file": "story_009.md",
+      "footnote_count": 4
+    },
+    {
+      "story_number": 10,
+      "title": "Chàng Kơn-rộ",
+      "start_page": 48,
+      "end_page": 51,
+      "markdown_file": "story_010.md",
+      "footnote_count": 2
+    },
+    {
+      "story_number": 11,
+      "title": "K’Ram và mũi tên của thần Sơ-na",
+      "start_page": 52,
+      "end_page": 55,
+      "markdown_file": "story_011.md",
+      "footnote_count": 1
+    },
+    {
+      "story_number": 12,
+      "title": "Nàng Ka Đăn đi tìm hạnh phúc",
+      "start_page": 56,
+      "end_page": 60,
+      "markdown_file": "story_012.md",
+      "footnote_count": 12
+    },
+    {
+      "story_number": 13,
+      "title": "K’Buh lấy vợ",
+      "start_page": 61,
+      "end_page": 65,
+      "markdown_file": "story_013.md",
+      "footnote_count": 1
+    },
+    {
+      "story_number": 14,
+      "title": "Chàng K’Làng và nàng tiên cá",
+      "start_page": 65,
+      "end_page": 69,
+      "markdown_file": "story_014.md",
+      "footnote_count": 6
+    },
+    {
+      "story_number": 15,
+      "title": "Chàng K’Giải và nàng Ka Giút",
+      "start_page": 69,
+      "end_page": 74,
+      "markdown_file": "story_015.md",
+      "footnote_count": 4
+    },
+    {
+      "story_number": 16,
+      "title": "Truyện sáu đứa trẻ trong rừng",
+      "start_page": 75,
+      "end_page": 79,
+      "markdown_file": "story_016.md",
+      "footnote_count": 3
+    },
+    {
+      "story_number": 17,
+      "title": "Hai anh em K’Rung và K’Rìng",
+      "start_page": 80,
+      "end_page": 84,
+      "markdown_file": "story_017.md",
+      "footnote_count": 1
+    },
+    {
+      "story_number": 18,
+      "title": "Nàng Ka Kông xấu xí",
+      "start_page": 85,
+      "end_page": 88,
+      "markdown_file": "story_018.md",
+      "footnote_count": 3
+    },
+    {
+      "story_number": 19,
+      "title": "K’Đông và Ka Ròng",
+      "start_page": 89,
+      "end_page": 92,
+      "markdown_file": "story_019.md",
+      "footnote_count": 1
+    },
+    {
+      "story_number": 20,
+      "title": "K’Đời và chàng khổng lồ K’Giút",
+      "start_page": 92,
+      "end_page": 97,
+      "markdown_file": "story_020.md",
+      "footnote_count": 0
+    },
+    {
+      "story_number": 21,
+      "title": "Thỏ, Người và Cọp",
+      "start_page": 97,
+      "end_page": 99,
+      "markdown_file": "story_021.md",
+      "footnote_count": 0
+    }
+  ]
+}

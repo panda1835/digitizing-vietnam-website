@@ -405,6 +405,34 @@ const CollectionItemViewer = async ({
             }}
             muc={searchParams?.muc}
           />
+        ) : (collectionId === "vietnamese-folk-literature" ||
+            collectionId === "dan-toc-viet-nam-ngon-ngu-van-hoa") &&
+          documentId === "truyen-co-co-ho" ? (
+          <BookReader
+            book={{
+              id: "truyen-co-co-ho",
+              dataFolder: "truyen-co-co-ho",
+              tocShape: "flat",
+              prefaceMuc: "loi-gioi-thieu",
+              search: "story-titles",
+              messagesKey: "coHo",
+            }}
+            muc={searchParams?.muc}
+          />
+        ) : (collectionId === "vietnamese-folk-literature" ||
+            collectionId === "dan-toc-viet-nam-ngon-ngu-van-hoa") &&
+          documentId === "truyen-co-ma" ? (
+          <BookReader
+            book={{
+              id: "truyen-co-ma",
+              dataFolder: "truyen-co-ma",
+              tocShape: "flat",
+              prefaceMuc: "loi-gioi-thieu",
+              search: "story-titles",
+              messagesKey: "ma",
+            }}
+            muc={searchParams?.muc}
+          />
         ) : (
           <div className="flex flex-row mt-10">
             {/* Item viewer */}

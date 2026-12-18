@@ -394,6 +394,16 @@
           "description": "Tra cứu bản số hóa của tuyển tập 58 truyện cổ dân gian Chăm, do Trung tâm Nghiên cứu Văn hóa Chăm Ninh Thuận sưu tầm.",
           "cta": "Tra cứu Truyện cổ Chăm"
         },
+        "co-ho-folktales": {
+          "title": "Truyện cổ Cơ Ho",
+          "description": "Tra cứu bản số hóa tập truyện cổ của người Cơ Ho ở Lâm Đồng, do Hoàng Thị Thiệu và Hồ Choóc sưu tập (Nhà xuất bản Văn hóa Dân tộc, 1988).",
+          "cta": "Tra cứu Truyện cổ Cơ Ho"
+        },
+        "ma-folktales": {
+          "title": "Truyện cổ Mạ",
+          "description": "Tra cứu bản số hóa tập 21 truyện cổ của người Mạ ở Lâm Đồng, do Tạ Văn Thông sưu tầm (Nhà xuất bản Văn hóa, 1986).",
+          "cta": "Tra cứu Truyện cổ Mạ"
+        },
         "dictionary": {
           "title": "Từ điển Thành ngữ, Tục ngữ, Ca dao Việt Nam",
           "description": "Truy xuất và tìm hiểu ý nghĩa của các thành ngữ, tục ngữ, ca dao Việt Nam qua bản số hóa công trình sưu tầm và biên tập của học giả Việt Chương (2004), kèm ảnh scan gốc để đối chiếu.",
@@ -1058,6 +1068,16 @@
       "noResults": "Không tìm thấy tên truyện phù hợp."
     },
     "cham": {
+      "searchPlaceholder": "Tìm tên truyện…",
+      "searchLabel": "Tìm theo tên truyện",
+      "noResults": "Không tìm thấy truyện phù hợp."
+    },
+    "coHo": {
+      "searchPlaceholder": "Tìm tên truyện…",
+      "searchLabel": "Tìm theo tên truyện",
+      "noResults": "Không tìm thấy truyện phù hợp."
+    },
+    "ma": {
       "searchPlaceholder": "Tìm tên truyện…",
       "searchLabel": "Tìm theo tên truyện",
       "noResults": "Không tìm thấy truyện phù hợp."
