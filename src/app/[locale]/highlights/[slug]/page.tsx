@@ -130,7 +130,10 @@ const BlogArticle = async ({ params: { slug, locale } }) => {
     const blogPost = data.data[0];
     post = {
       title: blogPost.title,
-      author: (blogPost.blog_authors[0] && blogPost.blog_authors[0].name) || "",
+      author: (blogPost.blog_authors ?? [])
+        .map((author: { name?: string } | null) => author?.name?.trim())
+        .filter(Boolean)
+        .join(", "),
       date: blogPost.publishedAt,
       thumbnail: {
         url: getImageByKey(blogPost.thumbnail[0].formats, "large")!.url,
