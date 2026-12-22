@@ -15,10 +15,13 @@ import { getCollectionCanonical, getCollectionLanguages } from "@/utils/seo";
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Merriweather } from "next/font/google";
+import { Suspense } from "react";
 
 import BreadcrumbAndSearchBar from "@/components/layout/BreadcrumbAndSearchBar";
 import CollectionPermalink from "@/components/CollectionPermalink";
 import MiradorViewer from "@/components/mirador/MiradorViewer";
+import PhilippheBinhReader from "../../[collectionid]/[documentid]/searchable-text/the-han-nom-catholic-prayer-philipphe-binh/PhilippheBinhReader";
+import { BORGIA_TRANSCRIPTIONS } from "../../[collectionid]/[documentid]/searchable-text/the-han-nom-catholic-prayer-philipphe-binh/transcriptions";
 import BorgiaMetadata from "../_components/BorgiaMetadata";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -112,6 +115,7 @@ export default async function BorgiaItemPage({
   // Until DVN catalogues a volume, the heading is its shelfmark — which is all
   // the Vatican itself shows for it.
   const { title, summary, isVietnameseFallback } = getBorgiaText(entry, locale);
+  const transcription = BORGIA_TRANSCRIPTIONS[entry.itemId];
 
   return (
     <div className="flex flex-col w-full items-center">
@@ -170,11 +174,22 @@ export default async function BorgiaItemPage({
         {/* `relative` is load-bearing: Mirador's root is absolutely positioned,
             so without a positioned ancestor it anchors to the viewport and
             covers the whole page. The other item pages do the same. */}
-        <div className="flex flex-row mt-10">
-          <div className="w-full relative">
-            <MiradorViewer manifestUrl={entry.manifestUrl} canvasId="" />
+        {transcription ? (
+          <Suspense>
+            <PhilippheBinhReader
+              key={entry.itemId}
+              locale={locale}
+              manifestUrl={entry.manifestUrl}
+              transcription={transcription}
+            />
+          </Suspense>
+        ) : (
+          <div className="flex flex-row mt-10">
+            <div className="w-full relative">
+              <MiradorViewer manifestUrl={entry.manifestUrl} canvasId="" />
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="mt-8">
           <Separator />
