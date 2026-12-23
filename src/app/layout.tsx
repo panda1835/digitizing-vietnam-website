@@ -50,13 +50,11 @@ export const metadata: Metadata = {
     alternateLocale: "vi_VN",
     url: BASE_URL,
     siteName: "Digitizing Việt Nam",
-    title: "Digitizing Việt Nam",
     description:
       "A cutting-edge digital hub for Vietnam Studies, offering Hán-Nôm manuscripts and other digitized collections, pedagogical resources, and research tools for scholars, educators and the public.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digitizing Việt Nam",
     description:
       "A cutting-edge digital hub for Vietnam Studies, offering Hán-Nôm manuscripts and other digitized collections, pedagogical resources, and research tools for scholars, educators and the public.",
   },

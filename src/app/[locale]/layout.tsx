@@ -37,7 +37,7 @@ export async function generateMetadata({
       canonical: `${BASE_URL}/${locale}`,
     },
     openGraph: {
-      title,
+      // Let Next.js use the resolved page title in link previews.
       description,
       url: `${BASE_URL}/${locale}`,
       locale: isVietnamese ? "vi_VN" : "en_US",
