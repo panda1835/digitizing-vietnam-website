@@ -256,7 +256,16 @@
           "name": "Từ Điển Taberd",
           "description": "Từ điển Dictionarium Anamitico Latinum, lần đầu xuất bản năm 1884 và được tái bản năm 2004, do Giám mục người Pháp A.J.L. Taberd biên soạn, ghi chép cả chữ Nôm và chữ Quốc Ngữ thời kì đầu. Từ điển này lưu giữ nhiều từ cổ của tiếng Việt, trở thành nguồn tư liệu quan trọng để nghiên cứu và bảo tồn lịch sử chữ viết Việt Nam. Phiên bản trực tuyến, được số hóa từ ấn bản năm 2004, cho phép tra cứu theo bộ thủ theo nét hoặc theo chữ Quốc Ngữ, đồng thời bao gồm các tham chiếu về thực vật, thảo dược và chi tiết lịch sử khác. Dù có thể còn sai sót, đây vẫn là công cụ hữu ích cho các học giả và người yêu thích ngôn ngữ, và rất cần sự góp ý từ độc giả để hoàn thiện hơn.",
           "search-placeholder": "Tra cứu Hán Nôm hoặc Quốc Ngữ",
-          "author": "Aditum A J. L. Taberd"
+          "author": "Aditum A J. L. Taberd",
+          "search-unavailable": "Tính năng tra cứu Taberd tạm thời không khả dụng.",
+          "entries-unavailable": "Tính năng tra cứu mục từ tạm thời không khả dụng. Bạn vẫn có thể tìm trong các trang quét.",
+          "ocr-heading": "“{keyword}” được nhắc đến trong các mục từ khác",
+          "ocr-count": "Tìm thấy {count, number} kết quả. Văn bản nhận dạng tự động (OCR) có thể có sai sót.",
+          "ocr-scan": "Mở bản quét {scan}",
+          "ocr-printed-page": "<label>Trang:</label> {page}",
+          "ocr-page": "Trang {page}/{total}",
+          "ocr-previous": "Kết quả trước",
+          "ocr-next": "Kết quả tiếp theo"
         },
         "tu-dien-chu-nom-tay": {
           "name": "Từ điển chữ Nôm Tày",

@@ -3,12 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2, X } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
+import { ScanHighlights, type ScanBox } from "./ScanHighlights";
 
 export interface ScanViewerProps {
   src: string;
   alt: string;
   onClose: () => void;
   errorText?: string;
+  /** Coordinates are normalized to the original image in page mode. */
+  boxes?: ScanBox[];
+  closeOnOutsideImageClick?: boolean;
   /** Page popups retain click zoom and wheel pan; scans retain wheel zoom. */
   mode?: "scan" | "page";
 }
@@ -23,11 +27,14 @@ function OpenScanViewer({
   alt,
   onClose,
   mode = "scan",
+  boxes,
+  closeOnOutsideImageClick = false,
   errorText = "Could not load the image.",
 }: ScanViewerProps) {
   const [status, setStatus] = useState<"loading" | "loaded" | "error">(
     "loading"
   );
+  const [aspectRatio, setAspectRatio] = useState<number>();
   const [view, setView] = useState({ scale: 1, x: 0, y: 0 });
   const [dragging, setDragging] = useState(false);
   const viewRef = useRef(view);
@@ -133,6 +140,34 @@ function OpenScanViewer({
   }, [mode, updateView, zoom]);
 
   const page = mode === "page";
+  const annotated = page && !!boxes?.length;
+  const transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
+  // IIIF and collection sources must load at their supplied resolution.
+  const image = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      ref={imageRef}
+      src={src}
+      alt={alt}
+      draggable={false}
+      onLoad={({ currentTarget }) => {
+        if (annotated)
+          setAspectRatio(
+            currentTarget.naturalWidth / currentTarget.naturalHeight
+          );
+        setStatus("loaded");
+      }}
+      onError={() => setStatus("error")}
+      className={`${
+        annotated
+          ? "block h-auto w-full"
+          : page
+          ? "max-w-full max-h-[95vh] object-contain"
+          : "w-full h-full object-contain"
+      } select-none ${status === "loaded" ? "" : "invisible"}`}
+      style={annotated ? undefined : { transform }}
+    />
+  );
   return (
     <Dialog.Root
       open
@@ -229,7 +264,22 @@ function OpenScanViewer({
             onPointerUp={(event) => {
               pointers.current.delete(event.pointerId);
               setDragging(false);
-              if (page && !moved.current && status === "loaded")
+              if (!page || moved.current) return;
+              if (closeOnOutsideImageClick) {
+                const bounds = imageRef.current?.getBoundingClientRect();
+                const insideImage =
+                  status === "loaded" &&
+                  bounds &&
+                  event.clientX >= bounds.left &&
+                  event.clientX <= bounds.right &&
+                  event.clientY >= bounds.top &&
+                  event.clientY <= bounds.bottom;
+                if (!insideImage) {
+                  onClose();
+                  return;
+                }
+              }
+              if (status === "loaded")
                 zoom(viewRef.current.scale === 1 ? 2.5 : 1);
             }}
             onPointerCancel={(event) => {
@@ -259,25 +309,24 @@ function OpenScanViewer({
                 {errorText}
               </p>
             )}
-            {/* IIIF and collection sources must load at their supplied resolution. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              ref={imageRef}
-              src={src}
-              alt={alt}
-              draggable={false}
-              onLoad={() => setStatus("loaded")}
-              onError={() => setStatus("error")}
-              className={`${
-                page
-                  ? "max-w-full max-h-[95vh] object-contain"
-                  : "w-full h-full object-contain"
-              } select-none ${status === "loaded" ? "" : "invisible"}`}
-              style={{
-                transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
-                transformOrigin: "center",
-              }}
-            />
+            {annotated ? (
+              <div
+                className="relative max-w-full"
+                style={{
+                  transform,
+                  width: aspectRatio
+                    ? `min(100vw, ${95 * aspectRatio}vh)`
+                    : undefined,
+                }}
+              >
+                {image}
+                {status === "loaded" && boxes && (
+                  <ScanHighlights boxes={boxes} />
+                )}
+              </div>
+            ) : (
+              image
+            )}
           </div>
         </Dialog.Content>
       </Dialog.Portal>
