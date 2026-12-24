@@ -11,6 +11,7 @@ const nextConfig = {
     // the Collection Item route's serverless bundle explicitly. Brackets are
     // escaped: keys are picomatch globs matched against the route.
     outputFileTracingIncludes: {
+      "/api/han-nom-dictionary/taberd": ["./data/dictionaries/taberd/json/*.json"],
       "our-collections/\\[collectionid\\]/\\[documentid\\]": [
         "./public/data/kho-tang-truyen-co-tich-viet-nam/**/*",
         "./public/data/kho-tang-truyen-co-tich-viet-nam-en/**/*",
