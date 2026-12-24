@@ -89,7 +89,12 @@ export default async function DictionaryPage({
         `${apiUrl}/han-nom-dictionary/taberd?${params}`,
         { cache: "no-store" }
       );
-      if (response.ok) results = await response.json();
+      if (response.ok) {
+        const body = await response.json();
+        // An older API deployment returns a bare entry array.
+        if (Array.isArray(body?.entries)) results = body;
+        else console.error("Unexpected Taberd search response from", apiUrl);
+      }
     } catch (error) {
       console.error("Taberd search request failed", error);
     }

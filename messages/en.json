@@ -259,7 +259,7 @@
           "search-unavailable": "Taberd search is temporarily unavailable.",
           "entries-unavailable": "Dictionary entry lookup is temporarily unavailable. You can still search the scanned pages.",
           "ocr-heading": "“{keyword}” mentioned in other entries",
-          "ocr-count": "{count, plural, one {# result found} other {# results found}}. The text comes from OCR and may contain errors.",
+          "ocr-count": "{count, plural, one {# result found} other {# results found}}. The text comes from OCR and may contain errors. Hán Nôm is not shown or searched here because OCR of Hán Nôm is not yet reliable; only Quốc Ngữ is matched.",
           "ocr-scan": "Open scan {scan}",
           "ocr-printed-page": "<label>Page:</label> {page}",
           "ocr-page": "Page {page} of {total}",

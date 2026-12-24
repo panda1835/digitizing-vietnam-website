@@ -260,7 +260,7 @@
           "search-unavailable": "Tính năng tra cứu Taberd tạm thời không khả dụng.",
           "entries-unavailable": "Tính năng tra cứu mục từ tạm thời không khả dụng. Bạn vẫn có thể tìm trong các trang quét.",
           "ocr-heading": "“{keyword}” được nhắc đến trong các mục từ khác",
-          "ocr-count": "Tìm thấy {count, number} kết quả. Văn bản nhận dạng tự động (OCR) có thể có sai sót.",
+          "ocr-count": "Tìm thấy {count, number} kết quả. Văn bản nhận dạng tự động (OCR) có thể có sai sót. Kí tự Hán Nôm không được hiển thị hay tìm kiếm ở đây vì kết quả OCR kí tự Hán Nôm chưa đáng tin cậy; chỉ khớp phần kí tự Quốc ngữ.",
           "ocr-scan": "Mở bản quét {scan}",
           "ocr-printed-page": "<label>Trang:</label> {page}",
           "ocr-page": "Trang {page}/{total}",

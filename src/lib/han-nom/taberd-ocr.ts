@@ -38,6 +38,8 @@ const searchablePages = pages.map(({ scanId, page, lines }) => ({
     ...line,
     text,
     searchable: normalize(text),
+    // Han Nom from OCR is unreliable, so mention search only uses the text after "|".
+    quocNgu: normalize(text.slice(text.indexOf("|") + 1)),
   })),
 }));
 const scansById = new Map(searchablePages.map((page) => [page.scanId, page]));
@@ -147,7 +149,7 @@ export async function searchTaberdOcr(
 
   for (const { scanId, page, lines } of searchablePages) {
     const isMention = (line: SearchLine, index: number) => {
-      if (!pattern.test(line.searchable)) return false;
+      if (!pattern.test(line.quocNgu)) return false;
       if (line.headwordIndex !== index) return true;
 
       const [glyphs, definition] = line.searchable.split("|");
