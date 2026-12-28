@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import RadicalsClient from "./RadicalsClient";
 import db from "@/lib/db";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Tools.han-nom-tools.tools.radicals");
+  return { title: `${t("name")} | Digitizing Việt Nam` };
+}
 
 interface Radical {
   id: number;

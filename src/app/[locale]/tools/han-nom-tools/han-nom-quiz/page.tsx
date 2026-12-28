@@ -1,18 +1,27 @@
-import { getTranslations } from "next-intl/server";
+import type { Metadata } from "next";
 import HanNomQuizClient from "./HanNomQuizClient";
 
-export default async function HanNomQuizPage({
-  params,
+function getQuizTitle(locale: string) {
+  return locale === "vi" ? "Trắc Nghiệm Hán Nôm" : "Han Nom Quiz";
+}
+
+export function generateMetadata({
+  params: { locale },
+}: {
+  params: { locale: string };
+}): Metadata {
+  return { title: `${getQuizTitle(locale)} | Digitizing Việt Nam` };
+}
+
+export default function HanNomQuizPage({
+  params: { locale },
 }: {
   params: { locale: string };
 }) {
-  const t = await getTranslations();
-  const { locale } = params;
-
   return (
     <div className="container mx-auto px-4 py-8">
       <h1 className="text-3xl font-bold mb-6">
-        {locale === "vi" ? "Trắc Nghiệm Hán Nôm" : "Han Nom Quiz"}
+        {getQuizTitle(locale)}
       </h1>
       <p className="mb-8 text-gray-600">
         {locale === "vi"
