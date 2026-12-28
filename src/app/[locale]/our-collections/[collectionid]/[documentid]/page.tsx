@@ -31,6 +31,7 @@ import PhilippheBinh from "./searchable-text/the-han-nom-catholic-prayer-philipp
 import StreetCries from "./street-cries/StreetCries";
 import SaigonMarkets from "./saigon-markets/SaigonMarkets";
 import BookReader from "./searchable-text/book-reader/BookReader";
+import ViewModeLinks from "./ViewModeLinks";
 
 const merriweather = Merriweather({ weight: "300", subsets: ["vietnamese"] });
 
@@ -112,6 +113,7 @@ const CollectionItemViewer = async ({
   params: { collectionid: string; documentid: string; locale: string };
   searchParams?: {
     canvasId?: string;
+    view?: string;
     page?: string;
     topic?: string;
     line?: string;
@@ -126,6 +128,10 @@ const CollectionItemViewer = async ({
 
   const collectionId = params.collectionid;
   const documentId = params.documentid;
+  const hasFolktaleViews =
+    (collectionId === "vietnamese-folk-literature" ||
+      collectionId === "dan-toc-viet-nam-ngon-ngu-van-hoa") &&
+    (documentId === "truyen-co-co-ho" || documentId === "truyen-co-ma");
   const originalCanvasId = searchParams?.canvasId || "";
   const currentPage = searchParams?.page || "1";
   const currentTopic = searchParams?.topic || "";
@@ -226,6 +232,13 @@ const CollectionItemViewer = async ({
         <div id="document-header-divider" className="mt-[32px]">
           <Separator />
         </div>
+
+        {hasFolktaleViews && (
+          <ViewModeLinks
+            pdfLabel={t("BookReader.readPdf")}
+            textLabel={t("BookReader.searchText")}
+          />
+        )}
 
         {/* Content */}
         {collectionId === "vietnam-sound" &&
@@ -373,68 +386,58 @@ const CollectionItemViewer = async ({
           />
         ) : collectionId === "vietnamese-folk-literature" &&
           documentId === "truyen-co-tich-viet-nam" ? (
-          <BookReader
-            book={{
-              id: "kho-tang-truyen-co-tich-viet-nam",
-              dataFolder: "kho-tang-truyen-co-tich-viet-nam",
-              translationFolder:
-                locale === "en"
-                  ? "kho-tang-truyen-co-tich-viet-nam-en"
-                  : undefined,
-              tocShape: "parts",
-              prefaceMuc: "loi-noi-dau",
-              search: "story-name-index",
-              messagesKey: "khoTang",
-            }}
-            muc={searchParams?.muc}
-            highlightName={searchParams?.ten}
-            targetFootnote={searchParams?.["chu-thich"]}
-          />
+          <div className="pt-10">
+            <BookReader
+              book={{
+                id: "kho-tang-truyen-co-tich-viet-nam",
+                dataFolder: "kho-tang-truyen-co-tich-viet-nam",
+                translationFolder:
+                  locale === "en"
+                    ? "kho-tang-truyen-co-tich-viet-nam-en"
+                    : undefined,
+                tocShape: "parts",
+                prefaceMuc: "loi-noi-dau",
+                search: "story-name-index",
+                messagesKey: "khoTang",
+              }}
+              muc={searchParams?.muc}
+              highlightName={searchParams?.ten}
+              targetFootnote={searchParams?.["chu-thich"]}
+            />
+          </div>
         ) : (collectionId === "vietnamese-folk-literature" &&
             documentId === "truyen-co-dan-gian-cham") ||
           (collectionId === "dan-toc-viet-nam-ngon-ngu-van-hoa" &&
             documentId === "truyen-co-dan-gian-cham") ? (
-          <BookReader
-            book={{
-              id: "truyen-co-dan-gian-cham",
-              dataFolder: "truyen-co-dan-gian-cham",
-              tocShape: "flat",
-              prefaceMuc: "loi-gioi-thieu",
-              search: "story-titles",
-              messagesKey: "cham",
-            }}
-            muc={searchParams?.muc}
-          />
-        ) : (collectionId === "vietnamese-folk-literature" ||
-            collectionId === "dan-toc-viet-nam-ngon-ngu-van-hoa") &&
-          documentId === "truyen-co-co-ho" ? (
-          <BookReader
-            book={{
-              id: "truyen-co-co-ho",
-              dataFolder: "truyen-co-co-ho",
-              tocShape: "flat",
-              prefaceMuc: "loi-gioi-thieu",
-              search: "story-titles",
-              messagesKey: "coHo",
-            }}
-            muc={searchParams?.muc}
-          />
-        ) : (collectionId === "vietnamese-folk-literature" ||
-            collectionId === "dan-toc-viet-nam-ngon-ngu-van-hoa") &&
-          documentId === "truyen-co-ma" ? (
-          <BookReader
-            book={{
-              id: "truyen-co-ma",
-              dataFolder: "truyen-co-ma",
-              tocShape: "flat",
-              prefaceMuc: "loi-gioi-thieu",
-              search: "story-titles",
-              messagesKey: "ma",
-            }}
-            muc={searchParams?.muc}
-          />
+          <div className="pt-10">
+            <BookReader
+              book={{
+                id: "truyen-co-dan-gian-cham",
+                dataFolder: "truyen-co-dan-gian-cham",
+                tocShape: "flat",
+                prefaceMuc: "loi-gioi-thieu",
+                search: "story-titles",
+                messagesKey: "cham",
+              }}
+              muc={searchParams?.muc}
+            />
+          </div>
+        ) : hasFolktaleViews && searchParams?.view !== "pdf" ? (
+          <div className="pt-4">
+            <BookReader
+              book={{
+                id: documentId,
+                dataFolder: documentId,
+                tocShape: "flat",
+                prefaceMuc: "loi-gioi-thieu",
+                search: "story-titles",
+                messagesKey: documentId === "truyen-co-co-ho" ? "coHo" : "ma",
+              }}
+              muc={searchParams?.muc}
+            />
+          </div>
         ) : (
-          <div className="flex flex-row mt-10">
+          <div className={hasFolktaleViews ? "flex flex-row" : "flex flex-row mt-10"}>
             {/* Item viewer */}
             <div className="w-full relative">
               {/* Video/audio type */}

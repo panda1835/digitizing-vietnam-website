@@ -217,7 +217,7 @@ export default function BookReaderClient({
   );
 
   return (
-    <div className="w-full flex flex-col lg:flex-row mt-10 gap-8">
+    <div className="w-full flex flex-col lg:flex-row gap-8">
       {/* Contents panel */}
       <aside className="w-full lg:w-96 shrink-0 min-w-0 font-light font-['Helvetica Neue']">
         <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
