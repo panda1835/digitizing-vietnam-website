@@ -90,6 +90,8 @@ export interface Entry {
   /** Stories only. */
   hasKhaoDi?: boolean;
   footnoteCount: number;
+  /** 1-based page of the scan's PDF the Entry starts on; only in Books also shown as scans. */
+  startPdfPage?: number;
 }
 
 export interface BookSection {
@@ -127,6 +129,7 @@ interface TocStory {
   /** Absent in a flat Book, which has no Khảo dị. */
   has_khao_di?: boolean;
   footnote_count: number;
+  start_pdf_page?: number;
 }
 
 interface TocEssay {
@@ -170,6 +173,7 @@ interface TocPreface {
   /** Path relative to the data folder. */
   markdown_file: string;
   footnote_count: number;
+  start_pdf_page?: number;
 }
 
 interface PartsToc {
@@ -281,6 +285,7 @@ const buildFlatDivisions = (
     divisionId,
     title: toc.preface.title,
     footnoteCount: toc.preface.footnote_count,
+    startPdfPage: toc.preface.start_pdf_page,
   };
   add(preface, join(dir, toc.preface.markdown_file));
 
@@ -292,6 +297,7 @@ const buildFlatDivisions = (
       divisionId,
       title: toc.essay.title,
       footnoteCount: toc.essay.footnote_count,
+      startPdfPage: toc.essay.start_pdf_page,
     };
     add(essay, join(dir, toc.essay.markdown_file));
     front.push(essay);
@@ -305,6 +311,7 @@ const buildFlatDivisions = (
       number: story.story_number,
       title: story.title,
       footnoteCount: story.footnote_count,
+      startPdfPage: story.start_pdf_page,
     };
     add(entry, join(dir, story.markdown_file));
     return entry;

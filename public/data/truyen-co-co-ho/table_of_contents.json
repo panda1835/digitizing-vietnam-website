@@ -5,6 +5,7 @@
     "markdown_file": "loi_gioi_thieu.md",
     "start_page": 5,
     "end_page": 7,
+    "start_pdf_page": 3,
     "footnote_count": 0
   },
   "stories": [
@@ -13,6 +14,7 @@
       "title": "Ông Xơ-rơ-đen",
       "start_page": 8,
       "end_page": 12,
+      "start_pdf_page": 5,
       "markdown_file": "story_001.md",
       "footnote_count": 1
     },
@@ -21,6 +23,7 @@
       "title": "Môn Miên",
       "start_page": 17,
       "end_page": 20,
+      "start_pdf_page": 7,
       "markdown_file": "story_003.md",
       "footnote_count": 0
     },
@@ -29,6 +32,7 @@
       "title": "Cái rìu của thỏ",
       "start_page": 20,
       "end_page": 26,
+      "start_pdf_page": 9,
       "markdown_file": "story_004.md",
       "footnote_count": 0
     },
@@ -37,6 +41,7 @@
       "title": "Khỉ, rùa và cọp",
       "start_page": 26,
       "end_page": 33,
+      "start_pdf_page": 12,
       "markdown_file": "story_005.md",
       "footnote_count": 1
     },
@@ -45,6 +50,7 @@
       "title": "Hai em nhỏ mồ côi và trăn thần",
       "start_page": 33,
       "end_page": 39,
+      "start_pdf_page": 15,
       "markdown_file": "story_006.md",
       "footnote_count": 2
     },
@@ -53,6 +59,7 @@
       "title": "Chàng K'Đời và nàng Ka Bla",
       "start_page": 39,
       "end_page": 44,
+      "start_pdf_page": 18,
       "markdown_file": "story_007.md",
       "footnote_count": 1
     },
@@ -61,6 +68,7 @@
       "title": "Chàng sóc K'Prọ",
       "start_page": 44,
       "end_page": 48,
+      "start_pdf_page": 21,
       "markdown_file": "story_008.md",
       "footnote_count": 2
     },
@@ -69,6 +77,7 @@
       "title": "Chàng heo K'Sur và chàng K'Đrít",
       "start_page": 48,
       "end_page": 52,
+      "start_pdf_page": 23,
       "markdown_file": "story_009.md",
       "footnote_count": 1
     },
@@ -77,6 +86,7 @@
       "title": "Chàng Ếch và nàng công chúa út",
       "start_page": 53,
       "end_page": 60,
+      "start_pdf_page": 25,
       "markdown_file": "story_010.md",
       "footnote_count": 3
     },
@@ -85,6 +95,7 @@
       "title": "Chàng hủi K'Lút",
       "start_page": 61,
       "end_page": 66,
+      "start_pdf_page": 29,
       "markdown_file": "story_011.md",
       "footnote_count": 0
     },
@@ -93,6 +104,7 @@
       "title": "K'Chơi và Ma Lêng",
       "start_page": 67,
       "end_page": 72,
+      "start_pdf_page": 32,
       "markdown_file": "story_012.md",
       "footnote_count": 0
     },
@@ -101,6 +113,7 @@
       "title": "Cô gái trong rừng và chàng trai K'Khảr",
       "start_page": 72,
       "end_page": 77,
+      "start_pdf_page": 35,
       "markdown_file": "story_013.md",
       "footnote_count": 4
     },
@@ -109,6 +122,7 @@
       "title": "Hai chị em Đruh và Đroi",
       "start_page": 78,
       "end_page": 84,
+      "start_pdf_page": 38,
       "markdown_file": "story_014.md",
       "footnote_count": 6
     },
@@ -117,6 +131,7 @@
       "title": "K' Tàr",
       "start_page": 84,
       "end_page": 89,
+      "start_pdf_page": 41,
       "markdown_file": "story_015.md",
       "footnote_count": 1
     },
@@ -125,6 +140,7 @@
       "title": "Chàng K' Dùng và nàng Ka Làng",
       "start_page": 90,
       "end_page": 94,
+      "start_pdf_page": 44,
       "markdown_file": "story_016.md",
       "footnote_count": 1
     },
@@ -133,6 +149,7 @@
       "title": "Ka Mách, Ka Mài",
       "start_page": 94,
       "end_page": 101,
+      "start_pdf_page": 46,
       "markdown_file": "story_017.md",
       "footnote_count": 1
     },
@@ -141,6 +158,7 @@
       "title": "Nàng Ka Giờng",
       "start_page": 101,
       "end_page": 108,
+      "start_pdf_page": 49,
       "markdown_file": "story_018.md",
       "footnote_count": 8
     },
@@ -149,6 +167,7 @@
       "title": "K'Sách và K'Giong đi tìm vợ",
       "start_page": 109,
       "end_page": 117,
+      "start_pdf_page": 53,
       "markdown_file": "story_019.md",
       "footnote_count": 1
     },
@@ -157,6 +176,7 @@
       "title": "Chàng trai K'Bơng Ong",
       "start_page": 117,
       "end_page": 122,
+      "start_pdf_page": 57,
       "markdown_file": "story_020.md",
       "footnote_count": 0
     },
@@ -165,6 +185,7 @@
       "title": "Hai anh em K'Đrun, K'Đru",
       "start_page": 122,
       "end_page": 129,
+      "start_pdf_page": 60,
       "markdown_file": "story_021.md",
       "footnote_count": 0
     },
@@ -173,6 +194,7 @@
       "title": "Con quạ gian ác",
       "start_page": 129,
       "end_page": 133,
+      "start_pdf_page": 63,
       "markdown_file": "story_022.md",
       "footnote_count": 0
     },
@@ -181,6 +203,7 @@
       "title": "Chàng K'Lanh và loài tinh cọp",
       "start_page": 133,
       "end_page": 138,
+      "start_pdf_page": 65,
       "markdown_file": "story_023.md",
       "footnote_count": 0
     },
@@ -189,6 +212,7 @@
       "title": "Chàng K'Huơr dũng cảm",
       "start_page": 139,
       "end_page": 146,
+      "start_pdf_page": 69,
       "markdown_file": "story_024.md",
       "footnote_count": 0
     },
@@ -197,6 +221,7 @@
       "title": "Chàng K'Pút con thần Mặt trời",
       "start_page": 146,
       "end_page": 156,
+      "start_pdf_page": 73,
       "markdown_file": "story_025.md",
       "footnote_count": 4
     },
@@ -205,6 +230,7 @@
       "title": "Viên ngọc của Mặt trời",
       "start_page": 156,
       "end_page": 160,
+      "start_pdf_page": 78,
       "markdown_file": "story_026.md",
       "footnote_count": 1
     },
@@ -213,6 +239,7 @@
       "title": "Chàng Cơ-ho và công chúa Nai Tơ Lúy",
       "start_page": 161,
       "end_page": 170,
+      "start_pdf_page": 80,
       "markdown_file": "story_027.md",
       "footnote_count": 1
     },
@@ -221,6 +248,7 @@
       "title": "Thỏ giúp người đòi nợ",
       "start_page": 170,
       "end_page": 173,
+      "start_pdf_page": 85,
       "markdown_file": "story_028.md",
       "footnote_count": 0
     }

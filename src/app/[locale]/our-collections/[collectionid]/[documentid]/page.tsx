@@ -31,6 +31,10 @@ import PhilippheBinh from "./searchable-text/the-han-nom-catholic-prayer-philipp
 import StreetCries from "./street-cries/StreetCries";
 import SaigonMarkets from "./saigon-markets/SaigonMarkets";
 import BookReader from "./searchable-text/book-reader/BookReader";
+import {
+  type BookConfig,
+  getEntryBySlug,
+} from "./searchable-text/book-reader/data";
 import ViewModeLinks from "./ViewModeLinks";
 
 const merriweather = Merriweather({ weight: "300", subsets: ["vietnamese"] });
@@ -106,6 +110,19 @@ export async function generateMetadata({
   };
 }
 
+/** The canvas of a manifest showing a 1-based PDF page; "" (the first scan) when it can't be read. */
+const getCanvasIdOfPdfPage = async (manifestUrl: string, pdfPage: number) => {
+  try {
+    const manifest = await fetcher(manifestUrl, {
+      next: { revalidate: 60 * 30 }, // Cache for 30 minutes
+    });
+    return manifest.sequences[0].canvases[pdfPage - 1]["@id"] as string;
+  } catch (error) {
+    console.error("Error finding the scan of a PDF page:", error);
+    return "";
+  }
+};
+
 const CollectionItemViewer = async ({
   params,
   searchParams,
@@ -132,6 +149,16 @@ const CollectionItemViewer = async ({
     (collectionId === "vietnamese-folk-literature" ||
       collectionId === "dan-toc-viet-nam-ngon-ngu-van-hoa") &&
     (documentId === "truyen-co-co-ho" || documentId === "truyen-co-ma");
+  const folktaleBook: BookConfig | undefined = hasFolktaleViews
+    ? {
+        id: documentId,
+        dataFolder: documentId,
+        tocShape: "flat",
+        prefaceMuc: "loi-gioi-thieu",
+        search: "story-titles",
+        messagesKey: documentId === "truyen-co-co-ho" ? "coHo" : "ma",
+      }
+    : undefined;
   const originalCanvasId = searchParams?.canvasId || "";
   const currentPage = searchParams?.page || "1";
   const currentTopic = searchParams?.topic || "";
@@ -139,6 +166,15 @@ const CollectionItemViewer = async ({
 
   const t = await getTranslations();
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+  const manifestUrl = `${backendUrl}/get-manifest?item-slug=${documentId}&locale=${locale}`;
+
+  const entryPdfPage =
+    folktaleBook && searchParams?.view === "pdf" && searchParams.muc
+      ? getEntryBySlug(folktaleBook, searchParams.muc)?.startPdfPage
+      : undefined;
+  const viewerCanvasId =
+    originalCanvasId ||
+    (entryPdfPage ? await getCanvasIdOfPdfPage(manifestUrl, entryPdfPage) : "");
 
   let collectionItemData: any = {};
   let collectionTitle = "";
@@ -422,19 +458,9 @@ const CollectionItemViewer = async ({
               muc={searchParams?.muc}
             />
           </div>
-        ) : hasFolktaleViews && searchParams?.view !== "pdf" ? (
+        ) : folktaleBook && searchParams?.view !== "pdf" ? (
           <div className="pt-4">
-            <BookReader
-              book={{
-                id: documentId,
-                dataFolder: documentId,
-                tocShape: "flat",
-                prefaceMuc: "loi-gioi-thieu",
-                search: "story-titles",
-                messagesKey: documentId === "truyen-co-co-ho" ? "coHo" : "ma",
-              }}
-              muc={searchParams?.muc}
-            />
+            <BookReader book={folktaleBook} muc={searchParams?.muc} />
           </div>
         ) : (
           <div className={hasFolktaleViews ? "flex flex-row" : "flex flex-row mt-10"}>
@@ -455,8 +481,8 @@ const CollectionItemViewer = async ({
               {/* Automatic IIIF Manifest */}
               {documentType === "document" && (
                 <MiradorViewer
-                  manifestUrl={`${backendUrl}/get-manifest?item-slug=${documentId}&locale=${locale}`}
-                  canvasId={originalCanvasId}
+                  manifestUrl={manifestUrl}
+                  canvasId={viewerCanvasId}
                 />
               )}
             </div>

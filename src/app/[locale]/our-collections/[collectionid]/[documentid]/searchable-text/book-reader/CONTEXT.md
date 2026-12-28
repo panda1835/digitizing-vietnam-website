@@ -36,7 +36,7 @@ The Collection Item `truyen-co-dan-gian-cham` in `vietnamese-folk-literature`: s
 
 ## Truyện cổ Cơ Ho
 
-The Collection Item `truyen-co-co-ho`, in both `vietnamese-folk-literature` and `dan-toc-viet-nam-ngon-ngu-van-hoa`: the 1988 Văn hóa Dân tộc collection of Cơ Ho folktales, available in the searchable Book Reader and as scans in Mirador.
+The Collection Item `truyen-co-co-ho`, in both `vietnamese-folk-literature` and `dan-toc-viet-nam-ngon-ngu-van-hoa`: the 1988 Văn hóa Dân tộc collection of Cơ Ho folktales, available in the searchable Book Reader and as scans in Mirador. Switching from the text to the scans opens the scan the open Entry starts on.
 
 - **Book** — the Preface plus the numbered Stories that were digitized, in printed order. Story 2, *Sự tích Sông Đạ-rơ-nga*, is in the printed Mục lục but its pages are missing from the scan, so it is not in the Book at all: the contents run 1, 3, 4… The colophon is not part of the Book.
 - **Preface** (Lời giới thiệu) — Võ Quang Nhơn's introduction (1983), the Book's first Entry.
@@ -49,7 +49,7 @@ The Collection Item `truyen-co-co-ho`, in both `vietnamese-folk-literature` and 
 
 ## Truyện cổ Mạ
 
-The Collection Item `truyen-co-ma`, in both `vietnamese-folk-literature` and `dan-toc-viet-nam-ngon-ngu-van-hoa`: Tạ Văn Thông's 1986 Văn hóa collection of Mạ folktales, available in the searchable Book Reader and as scans in Mirador. The scan is complete.
+The Collection Item `truyen-co-ma`, in both `vietnamese-folk-literature` and `dan-toc-viet-nam-ngon-ngu-van-hoa`: Tạ Văn Thông's 1986 Văn hóa collection of Mạ folktales, available in the searchable Book Reader and as scans in Mirador. Switching from the text to the scans opens the scan the open Entry starts on. The scan is complete.
 
 - **Book** — the Preface, the Essay, then Stories 1 to 21, in printed order. The colophon is not part of the Book.
 - **Preface** (Lời giới thiệu) — Hà Giang Dê's introduction, the Book's first Entry.

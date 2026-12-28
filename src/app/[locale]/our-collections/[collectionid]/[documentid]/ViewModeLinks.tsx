@@ -24,6 +24,8 @@ export default function ViewModeLinks({
         const query = new URLSearchParams(searchParams.toString());
         query.set("view", id);
         const active = id === activeView;
+        // A canvasId left from an earlier look at the scans would win over the open Entry's page.
+        if (id === "pdf" && !active) query.delete("canvasId");
 
         return (
           <Link
