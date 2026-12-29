@@ -145,6 +145,11 @@ export default function Reader() {
   const previous = at > 0 ? contents![at - 1] : null;
   const next = at >= 0 ? contents![at + 1] ?? null : null;
 
+  const neighbours = useMemo(
+    () => [next, previous].flatMap((each) => (each ? [each.key] : [])),
+    [next, previous]
+  );
+
   const libraryCount = contents
     ? contents.filter((each) => library[each.key]).length
     : 0;
@@ -328,6 +333,14 @@ export default function Reader() {
   );
   const pickFromText = useCallback(
     (id: string) => go({ key, id, move: "scan" }, "replace"),
+    [go, key]
+  );
+  const openVersion = useCallback(
+    (from: string, to: string) => {
+      // The reader may have scrolled here, and Back must return to this Item.
+      window.history.replaceState(null, "", queryFor(key, from));
+      go({ key, id: to, move: "both" }, "push");
+    },
     [go, key]
   );
   const linkTo = useCallback(
@@ -708,10 +721,12 @@ export default function Reader() {
             <TextPane
               key={key}
               items={data.items}
+              missingPages={data.missing_pages}
               activeId={activeId}
               onCopyText={copyText}
               onCopyLink={copyLink}
               onPick={pickFromText}
+              onOpenVersion={openVersion}
             />
           ) : (
             status
@@ -761,8 +776,11 @@ export default function Reader() {
           {!data && <div className="md:hidden">{status}</div>}
           {issue && data && (
             <ScanPane
+              key={issue.key}
               issueKey={issue.key}
+              neighbours={neighbours}
               pages={data.pages}
+              notes={data.page_notes}
               items={data.items}
               activeId={activeId}
               jump={jump}

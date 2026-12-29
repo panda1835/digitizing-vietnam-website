@@ -4,9 +4,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "./testHooks.mjs";
 
-const { findIssue, formatIssueDate, placeFrom, queryFor } = await import(
-  "./issues.ts"
-);
+const { findIssue, formatIssueDate, pageRanges, placeFrom, queryFor } =
+  await import("./issues.ts");
 
 const dated = (date, han = null) => ({ date, han });
 
@@ -71,4 +70,10 @@ test("a link naming no Issue opens the first, and a missing one is not found", (
   assert.deepEqual(open("?id=p9-1"), ["so-3", "p9-1"]);
   for (const so of ["8", "27", "74", "", "so-29"])
     assert.deepEqual(open(`?so=${so}`), [undefined, null], so);
+});
+
+test("missing Printed Pages are given as ranges where they run on", () => {
+  assert.equal(pageRanges([25, 26, 27, 28]), "25–28");
+  assert.equal(pageRanges([10]), "10");
+  assert.equal(pageRanges([3, 4, 9, 12, 13, 14]), "3–4, 9, 12–14");
 });

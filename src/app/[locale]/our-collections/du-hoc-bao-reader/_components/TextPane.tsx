@@ -1,11 +1,12 @@
 "use client";
 
-import { memo } from "react";
+import { memo, useMemo } from "react";
 import { useTranslations } from "next-intl";
-import { Copy, Link2 } from "lucide-react";
+import { Copy, Languages, Link2 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import type { Item } from "../_data/issues";
+import { pageRanges, type Item } from "../_data/issues";
+import { languageOf } from "../_data/itemText";
 import { showsTitle } from "../_data/search";
 import { sans } from "./fonts";
 import ItemMarkdown from "./ItemMarkdown";
@@ -19,16 +20,24 @@ type Actions = {
   onCopyText: (id: string) => void;
   onCopyLink: (id: string) => void;
   onPick: (id: string) => void;
+  onOpenVersion: (from: string, to: string) => void;
 };
 
 const Article = memo(function Article({
   item,
+  versions,
   active,
   first,
   onCopyText,
   onCopyLink,
   onPick,
-}: Actions & { item: Item; active: boolean; first: boolean }) {
+  onOpenVersion,
+}: Actions & {
+  item: Item;
+  versions: Item[];
+  active: boolean;
+  first: boolean;
+}) {
   const t = useTranslations("DuHocBaoReader");
   return (
     // A pointer's way to the Scans; the keyboard has the Mục lục and the red boxes.
@@ -59,6 +68,18 @@ const Article = memo(function Article({
           {item.authors.length > 0 && ` · ${item.authors.join(" · ")}`}
         </span>
         <span className="ms-auto flex flex-wrap gap-x-2 gap-y-1">
+          {versions.map((version) => (
+            <button
+              key={version.id}
+              type="button"
+              className={actionClass}
+              title={version.title}
+              onClick={() => onOpenVersion(item.id, version.id)}
+            >
+              <Languages className="h-4 w-4" aria-hidden />{" "}
+              {t("version", { language: languageOf(version.markdown) })}
+            </button>
+          ))}
           <button
             type="button"
             className={cn(
@@ -94,15 +115,39 @@ const Article = memo(function Article({
 
 function TextPane({
   items,
+  missingPages,
   activeId,
   ...actions
-}: Actions & { items: Item[]; activeId: string | null }) {
+}: Actions & {
+  items: Item[];
+  missingPages: number[];
+  activeId: string | null;
+}) {
+  const t = useTranslations("DuHocBaoReader");
+  // Kept between renders, or every Article would draw again on each pick.
+  const versions = useMemo(
+    () =>
+      items.map((item) => items.filter(({ id }) => item.versions.includes(id))),
+    [items]
+  );
   return (
     <>
+      {missingPages.length > 0 && (
+        <p
+          className="mx-auto mt-4 max-w-[44rem] rounded bg-[#f4e7cf] px-4 py-2 text-sm"
+          style={sans}
+        >
+          {t("missingPages", {
+            pages: pageRanges(missingPages),
+            count: missingPages.length,
+          })}
+        </p>
+      )}
       {items.map((item, index) => (
         <Article
           key={item.id}
           item={item}
+          versions={versions[index]}
           active={item.id === activeId}
           first={index === 0}
           {...actions}

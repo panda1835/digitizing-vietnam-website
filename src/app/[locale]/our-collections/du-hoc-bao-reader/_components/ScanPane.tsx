@@ -22,12 +22,25 @@ import {
   scanCopies,
   scanPreview,
   type Item,
+  type PageNote,
   type Region,
   type Scan,
 } from "../_data/issues";
-import { openedIssue, startScanCache } from "../_data/scanCache";
+import { nearPages, type NearPages } from "../_data/nearPages";
+import {
+  keepNeighbours,
+  openedIssue,
+  startScanCache,
+  stopNeighbours,
+} from "../_data/scanCache";
 
 type PageBox = { item: Item; region: Region };
+type OpenScans = { list: Scan[]; neighbours: Scan[][] };
+
+/** Few, so that a page the reader jumps to never waits behind a whole Issue's. */
+const PREVIEWS_AT_ONCE = 6;
+/** In ms. Pages the reader only scrolls past are not worth a sharp copy. */
+const SCROLL_REST = 150;
 
 const retryClass = "text-[#85590f] underline";
 const litBoxClass =
@@ -43,8 +56,11 @@ const srcSetFor = (scan: Scan) =>
 const Sheet = memo(function Sheet({
   n,
   size,
+  note,
   scan,
   width,
+  previewed,
+  sharp,
   inView,
   boxes,
   holes,
@@ -54,12 +70,19 @@ const Sheet = memo(function Sheet({
   zoom,
   onPick,
   onHot,
+  onPreviewSettled,
+  onSharpSettled,
 }: {
   n: number;
   size: [number, number];
+  note: PageNote | undefined;
   scan: Scan | undefined;
   /** The sheet's width on screen, in CSS pixels; 0 until measured. */
   width: number;
+  /** Whether the preview may load; once it has begun it stays. */
+  previewed: boolean;
+  /** Whether the sharp copy may load; one that has arrived stays. */
+  sharp: boolean;
   inView: boolean;
   boxes: PageBox[];
   /** The focused Item's Regions on this page, left bright by the dimming. */
@@ -70,13 +93,23 @@ const Sheet = memo(function Sheet({
   zoom: number;
   onPick: (id: string) => void;
   onHot: (id: string | null) => void;
+  /** Both are called when the copy has arrived or failed. */
+  onPreviewSettled: (n: number) => void;
+  /** `url` is the copy the browser chose, or null if it failed. */
+  onSharpSettled: (n: number, url: string | null) => void;
 }) {
   const t = useTranslations("DuHocBaoReader");
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [preview, setPreview] = useState(previewed);
+  if (scan && previewed && !preview) setPreview(true);
+  const [arrived, setArrived] = useState(false);
+  // Held while the sheet is far away, or a new width would load every page read so far again.
+  const [sharpWidth, setSharpWidth] = useState(0);
+  if (sharp && width > 0 && sharpWidth !== width) setSharpWidth(width);
   const mask = `dhb-mask-${useId()}`;
 
-  return (
+  const sheet = (
     <div
       data-page={n}
       className="relative mb-3 bg-white shadow-[0_1px_3px_rgb(0_0_0/0.2)] [&>img]:absolute [&>img]:inset-0 [&>img]:size-full"
@@ -86,18 +119,33 @@ const Sheet = memo(function Sheet({
       }}
     >
       {/* eslint-disable @next/next/no-img-element -- the IIIF server already serves the sizes we want, and the optimizer would fetch each Scan again. */}
-      {scan && <img src={scanPreview(scan)} alt="" decoding="async" />}
-      {scan && width > 0 && !failed && (
+      {scan && preview && (
+        <img
+          src={scanPreview(scan)}
+          alt=""
+          decoding="async"
+          onLoad={() => onPreviewSettled(n)}
+          onError={() => onPreviewSettled(n)}
+        />
+      )}
+      {scan && sharpWidth > 0 && (sharp || arrived) && !failed && (
         // The preview stays underneath until this copy arrives.
         <img
           key={attempt}
           src={scanAt(scan, "full")}
           srcSet={srcSetFor(scan)}
-          sizes={`${width}px`}
+          sizes={`${sharpWidth}px`}
           alt=""
           decoding="async"
           fetchPriority={inView ? "high" : "auto"}
-          onError={() => setFailed(true)}
+          onLoad={(event) => {
+            setArrived(true);
+            onSharpSettled(n, event.currentTarget.currentSrc);
+          }}
+          onError={() => {
+            setFailed(true);
+            onSharpSettled(n, null);
+          }}
         />
       )}
       {/* eslint-enable @next/next/no-img-element */}
@@ -189,6 +237,23 @@ const Sheet = memo(function Sheet({
       })}
     </div>
   );
+  if (!note) return sheet;
+  return (
+    <>
+      <p
+        className={cn(
+          "sticky start-0 mb-1 w-fit rounded bg-[#f4e7cf] px-3 py-1 text-sm text-branding-black",
+          // Clear of a phone's controls, which cover the top of the first page.
+          n === 1 && "max-md:mt-11"
+        )}
+      >
+        {note.role === "duplicate"
+          ? t("duplicatePage", { n: note.of })
+          : t("strayPage")}
+      </p>
+      {sheet}
+    </>
+  );
 });
 
 const area = ({ region: { box } }: PageBox) =>
@@ -205,14 +270,19 @@ export type ScanJump = { region: Region | null };
 
 export default function ScanPane({
   issueKey,
+  neighbours,
   pages,
+  notes,
   items,
   activeId,
   jump,
   onRead,
 }: {
   issueKey: string;
+  /** The keys of the Issues before and after, whose Front Scans are fetched in advance. */
+  neighbours: string[];
   pages: [number, number][];
+  notes: PageNote[];
   items: Item[];
   activeId: string | null;
   jump: ScanJump | null;
@@ -220,7 +290,8 @@ export default function ScanPane({
 }) {
   const t = useTranslations("DuHocBaoReader");
   const scrollerRef = useRef<HTMLDivElement>(null);
-  const [scans, setScans] = useState<Scan[] | null>(null);
+  const [opened, setOpened] = useState<OpenScans | null>(null);
+  const scans = opened?.list ?? null;
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -230,6 +301,23 @@ export default function ScanPane({
   const [hotId, setHotId] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
   const viewerRef = useRef<HTMLDivElement>(null);
+  const [around, setAround] = useState<NearPages>({ seen: [], near: [] });
+  const [settledPreviews, setSettledPreviews] = useState(new Set<number>());
+  const [settledSharp, setSettledSharp] = useState(new Set<number>());
+  /** Which of scanCopies the browser chose for these sheets at normal zoom. */
+  const [copyIndex, setCopyIndex] = useState<number | null>(null);
+
+  const allSettled = (some: number[]) =>
+    some.length > 0 && some.every((n) => settledSharp.has(n));
+  // The pages in view load first: the server is slow, and the rest would share the line.
+  const viewReady = allSettled(around.seen);
+  const nearReady = allSettled(around.near);
+  const farPreviews = viewReady
+    ? pages
+        .map((_, k) => k + 1)
+        .filter((n) => !settledPreviews.has(n))
+        .slice(0, PREVIEWS_AT_ONCE)
+    : [];
 
   // Focus follows every new place the Reader opens, and is the Scans' own to drop.
   const [focusId, setFocusId] = useState(activeId);
@@ -255,6 +343,25 @@ export default function ScanPane({
       x: (el.scrollLeft + el.clientWidth / 2) / el.scrollWidth,
       y: (el.scrollTop + el.clientHeight / 2) / el.scrollHeight,
     };
+  }, []);
+
+  const lookAround = useCallback(() => {
+    const el = scrollerRef.current!;
+    // A phone's hidden pane shows no page, but the reader's place in it stands.
+    if (!el.clientHeight) return;
+    const from = el.getBoundingClientRect().top;
+    const now = nearPages(
+      Array.from(el.querySelectorAll("[data-page]"), (sheet) => {
+        const { top, bottom } = sheet.getBoundingClientRect();
+        return { top: top - from, bottom: bottom - from };
+      }),
+      el.clientHeight
+    );
+    setAround((was) =>
+      was.seen.join() === now.seen.join() && was.near.join() === now.near.join()
+        ? was
+        : now
+    );
   }, []);
 
   const settle = useCallback(() => {
@@ -291,6 +398,9 @@ export default function ScanPane({
 
   useLayoutEffect(settle, [zoom, settle]);
 
+  // After every settle above, so that a jump loads the page it lands on, not those it left.
+  useLayoutEffect(lookAround, [jump, zoom, pages, lookAround]);
+
   const measure = useCallback(() => {
     const sheet = scrollerRef.current!.querySelector("[data-page]");
     setSheetWidth(sheet ? Math.ceil(sheet.getBoundingClientRect().width) : 0);
@@ -302,10 +412,11 @@ export default function ScanPane({
       setVisible(scrollerRef.current!.clientHeight > 0);
       settle();
       measure();
+      lookAround();
     });
     sized.observe(scrollerRef.current!);
     return () => sized.disconnect();
-  }, [settle, measure]);
+  }, [settle, measure, lookAround]);
 
   useEffect(startScanCache, []);
 
@@ -319,20 +430,47 @@ export default function ScanPane({
     if (wanted !== issueKey) return;
     let dead = false;
     setFailed(false);
-    fetchScans(issueKey)
-      .then((list) => {
+    Promise.all([
+      fetchScans(issueKey),
+      ...neighbours.map((each) => fetchScans(each).catch(() => [])),
+    ])
+      .then(([list, ...beside]) => {
         if (dead) return;
-        openedIssue(list);
-        setScans(list);
+        openedIssue(list, beside);
+        setOpened({ list, neighbours: beside });
       })
       .catch(() => {
         if (!dead) setFailed(true);
       });
     return () => {
       dead = true;
-      setScans(null);
+      setOpened(null);
     };
-  }, [wanted, issueKey, attempt]);
+  }, [wanted, issueKey, neighbours, attempt]);
+
+  const onPreviewSettled = useCallback(
+    (n: number) =>
+      setSettledPreviews((was) => (was.has(n) ? was : new Set(was).add(n))),
+    []
+  );
+  const onSharpSettled = useCallback(
+    (n: number, url: string | null) => {
+      setSettledSharp((was) => (was.has(n) ? was : new Set(was).add(n)));
+      const scan = scans?.[n - 1];
+      // Zooming is a passing look, not the size the next Issue will open at.
+      if (!url || !scan || zoom !== 1) return;
+      const chosen = scanCopies(scan).findIndex((each) => each.url === url);
+      if (chosen !== -1) setCopyIndex(chosen);
+    },
+    [scans, zoom]
+  );
+
+  useEffect(() => {
+    if (!opened || !nearReady || copyIndex === null || !visible || zoom !== 1)
+      return;
+    void keepNeighbours(opened.neighbours, copyIndex);
+    return stopNeighbours;
+  }, [opened, nearReady, copyIndex, visible, zoom]);
 
   const boxesByPage = useMemo(
     () =>
@@ -439,8 +577,13 @@ export default function ScanPane({
     return () => flashes.forEach((flash) => flash.cancel());
   }, [loaded]);
 
+  const restRef = useRef<number>();
+  useEffect(() => () => window.clearTimeout(restRef.current), [lookAround]);
+
   const onScroll = () => {
     remember();
+    window.clearTimeout(restRef.current);
+    restRef.current = window.setTimeout(lookAround, SCROLL_REST);
     const el = scrollerRef.current!;
     const line = el.getBoundingClientRect().top + el.clientHeight / 2;
     let seen = 1;
@@ -469,13 +612,20 @@ export default function ScanPane({
       >
         {pages.map((size, k) => (
           <Sheet
-            key={`${issueKey}-${k}`}
+            key={k}
             n={k + 1}
             size={size}
+            note={notes.find((note) => note.page === k + 1)}
             scan={scans?.[k]}
             width={sheetWidth}
-            // Every page starts loading at once; the one in view goes first.
-            inView={page === k + 1}
+            previewed={
+              around.near.includes(k + 1) || farPreviews.includes(k + 1)
+            }
+            sharp={
+              around.seen.includes(k + 1) ||
+              (viewReady && around.near.includes(k + 1))
+            }
+            inView={around.seen.includes(k + 1)}
             boxes={boxesByPage[k]}
             holes={holesByPage[k]}
             dimmed={focused}
@@ -484,6 +634,8 @@ export default function ScanPane({
             zoom={zoom}
             onPick={pick}
             onHot={setHotId}
+            onPreviewSettled={onPreviewSettled}
+            onSharpSettled={onSharpSettled}
           />
         ))}
       </div>

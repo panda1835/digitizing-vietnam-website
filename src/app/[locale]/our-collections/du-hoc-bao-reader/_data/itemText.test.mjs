@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "./testHooks.mjs";
 
-const { blocksOf, plainText, renderedText, runsOf } = await import(
+const { blocksOf, plainText, renderedText, runsOf, languageOf } = await import(
   "./itemText.ts"
 );
 
@@ -112,4 +112,16 @@ test("a drawing inside bold is copied as a drawing", () => {
     plainText("**Chùa [Hình: ngôi chùa]**"),
     "Chùa [Hình: ngôi chùa]"
   );
+});
+
+test("a Version is known by the language most of its text is in", () => {
+  const cases = [
+    ["## 東法留學保助會\n\n第四條 會員", "han"],
+    ["## Điều lệ hội\n\nHội Đông-Pháp du-học 保助", "quocNgu"],
+    ["## Discours\n\nMonsieur le Résident, à Huế, a été élevé là.", "french"],
+    ["[Hình: ngôi chùa có hai con rồng]\n\n留學報", "han"],
+    ["| 阮文 | 五元 |\n|---|---|\n| 黎氏 | 三元 |", "han"],
+  ];
+  for (const [markdown, language] of cases)
+    assert.equal(languageOf(markdown), language, markdown);
 });

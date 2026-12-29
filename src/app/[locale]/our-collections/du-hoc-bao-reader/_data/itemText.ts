@@ -127,3 +127,32 @@ export function renderedText(markdown: string) {
     .filter(Boolean)
     .join("\n");
 }
+
+export type Language = "han" | "quocNgu" | "french";
+
+// Written as strings: the site's TypeScript target has no "u" flag for literals.
+const HAN_LETTER = new RegExp("\\p{Script=Han}", "gu");
+const LATIN_WORD = new RegExp("\\p{Script=Latin}+", "gu");
+// Letters French never has; it shares the rest of Quốc ngữ's accents.
+const VIETNAMESE_LETTER = /[ăđơưĂĐƠƯ\u1ea0-\u1ef9]/;
+
+/**
+ * Above the few Vietnamese names in a French text, and well below the share of
+ * words with these letters in Quốc ngữ.
+ */
+const QUOC_NGU_SHARE = 0.15;
+
+/**
+ * The language most of an Item's text is in. The export doesn't say, and a
+ * Version's Mục is often the same in both languages.
+ */
+export function languageOf(markdown: string): Language {
+  // A drawing's description is ours, in Quốc ngữ whatever the Item is in.
+  const text = markdown.replace(/\[Hình:[^\]]*\]/g, "");
+  const words = text.match(LATIN_WORD) ?? [];
+  if ((text.match(HAN_LETTER) ?? []).length > words.length) return "han";
+  const vietnamese = words.filter((word) => VIETNAMESE_LETTER.test(word));
+  return vietnamese.length > words.length * QUOC_NGU_SHARE
+    ? "quocNgu"
+    : "french";
+}

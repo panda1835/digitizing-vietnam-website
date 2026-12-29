@@ -13,6 +13,8 @@ export type Item = {
   authors: string[];
   markdown: string;
   regions: Region[];
+  /** The Items of the same Issue that give this piece in another language. */
+  versions: string[];
 };
 
 export type IssueContents = {
@@ -26,7 +28,18 @@ export type IssueContents = {
   items: Pick<Item, "id" | "muc" | "title">[];
 };
 
-export type IssueData = { pages: [number, number][]; items: Item[] };
+/** A Duplicate Page, and the page it repeats; or a Stray Page, from another Issue. */
+export type PageNote =
+  | { page: number; role: "duplicate"; of: number }
+  | { page: number; role: "stray"; of: null };
+
+export type IssueData = {
+  pages: [number, number][];
+  page_notes: PageNote[];
+  /** The Printed Pages the Issue's scan lacks, by their printed numbers. */
+  missing_pages: number[];
+  items: Item[];
+};
 
 const UNBOXED = new Set(["Bìa", "Quảng cáo"]);
 
@@ -92,6 +105,19 @@ export function groupByMuc(items: IssueContents["items"]) {
     else groups.set(item.muc, [item]);
   }
   return Array.from(groups);
+}
+
+/** Page numbers in order, as ranges where they run on: "25–28, 31". */
+export function pageRanges(pages: number[]) {
+  const ranges: [number, number][] = [];
+  for (const page of pages) {
+    const last = ranges[ranges.length - 1];
+    if (last && page === last[1] + 1) last[1] = page;
+    else ranges.push([page, page]);
+  }
+  return ranges
+    .map(([from, to]) => (from === to ? `${from}` : `${from}–${to}`))
+    .join(", ");
 }
 
 /** What a link calls an Issue: its Số, or its whole key where that is unknown. */
