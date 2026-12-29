@@ -15,6 +15,7 @@ const nextConfig = {
       "our-collections/\\[collectionid\\]/\\[documentid\\]": [
         "./public/data/kho-tang-truyen-co-tich-viet-nam/**/*",
         "./public/data/kho-tang-truyen-co-tich-viet-nam-en/**/*",
+        "./public/data/tu-dien-nghe-thu-cong/book.md",
         "./public/data/truyen-co-co-ho/**/*",
         "./public/data/truyen-co-ma/**/*",
       ],

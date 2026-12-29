@@ -11,6 +11,7 @@ export default function BookViews({
   textLabel,
   manifestUrl,
   canvasId,
+  entryCanvasId,
   children,
 }: {
   showPdf: boolean;
@@ -18,6 +19,8 @@ export default function BookViews({
   textLabel: string;
   manifestUrl: string;
   canvasId: string;
+  /** The scan the Entry named in ?muc= starts on. */
+  entryCanvasId?: string;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -43,7 +46,10 @@ export default function BookViews({
           if (!active && id === "pdf" && query.has("muc")) {
             query.delete("canvasId");
           }
-          if (!active && id === "text" && query.get("canvasId")) {
+          // Several Entries can start on one scan, so the scan alone can't say
+          // which was open; drop it only once the reader has left its scan.
+          const scan = query.get("canvasId");
+          if (!active && id === "text" && scan && scan !== entryCanvasId) {
             query.delete("muc");
             query.delete("ten");
             query.delete("chu-thich");

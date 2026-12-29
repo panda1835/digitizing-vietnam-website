@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import {
   getLocalizedCollection,
   getLocalizedItemLanguages,
@@ -38,6 +39,11 @@ import {
   hasPdfPageMapping,
 } from "./searchable-text/book-reader/data";
 import BookViews from "./BookViews";
+import NgheThuCongReader from "../../../research/folklore-studies/tu-dien-nghe-thu-cong/NgheThuCongReader";
+import {
+  getSlugByPdfPage,
+  getStartPdfPage,
+} from "../../../research/folklore-studies/tu-dien-nghe-thu-cong/pdfPages";
 
 const merriweather = Merriweather({ weight: "300", subsets: ["vietnamese"] });
 
@@ -147,6 +153,9 @@ const CollectionItemViewer = async ({
   const collectionId = params.collectionid;
   const documentId = params.documentid;
   const book = getBookConfig(collectionId, documentId, locale);
+  const isNgheThuCong =
+    collectionId === "dan-toc-viet-nam-ngon-ngu-van-hoa" &&
+    documentId === "tu-dien-back-khoa-nghe-thu-cong-truyen-thong-o-viet-nam";
   const originalCanvasId = searchParams?.canvasId || "";
   const currentPage = searchParams?.page || "1";
   const currentTopic = searchParams?.topic || "";
@@ -209,33 +218,46 @@ const CollectionItemViewer = async ({
   }
 
   const hasBookViews =
-    !!book && documentType === "document" && hasPdfPageMapping(book);
+    documentType === "document" &&
+    (isNgheThuCong || (!!book && hasPdfPageMapping(book)));
   const showPdf = hasBookViews && searchParams?.view !== "text";
   let viewerCanvasId = originalCanvasId;
   let textEntrySlug = searchParams?.muc;
-  if (book && hasBookViews) {
-    if (showPdf && !viewerCanvasId && textEntrySlug) {
-      const pdfPage = getEntryBySlug(book, textEntrySlug)?.startPdfPage;
+  let entryCanvasId: string | undefined;
+  if (hasBookViews) {
+    if (showPdf && textEntrySlug) {
+      const pdfPage = book
+        ? getEntryBySlug(book, textEntrySlug)?.startPdfPage
+        : getStartPdfPage(textEntrySlug);
       if (pdfPage) {
         const canvases = await getPdfCanvases(manifestUrl);
-        viewerCanvasId = canvases[pdfPage - 1]?.["@id"] ?? "";
+        entryCanvasId = canvases[pdfPage - 1]?.["@id"];
+        viewerCanvasId ||= entryCanvasId ?? "";
       }
     } else if (!showPdf && !textEntrySlug && originalCanvasId) {
       const canvases = await getPdfCanvases(manifestUrl);
       const pdfPage =
         canvases.findIndex((canvas) => canvas["@id"] === originalCanvasId) + 1;
-      textEntrySlug = getEntryByPdfPage(book, pdfPage)?.muc;
+      textEntrySlug = book
+        ? getEntryByPdfPage(book, pdfPage)?.muc
+        : getSlugByPdfPage(pdfPage);
     }
   }
 
-  const bookText = book && !showPdf && (
-    <BookReader
-      book={book}
-      muc={textEntrySlug}
-      highlightName={searchParams?.ten}
-      targetFootnote={searchParams?.["chu-thich"]}
-    />
-  );
+  const bookText =
+    !showPdf &&
+    (book ? (
+      <BookReader
+        book={book}
+        muc={textEntrySlug}
+        highlightName={searchParams?.ten}
+        targetFootnote={searchParams?.["chu-thich"]}
+      />
+    ) : isNgheThuCong ? (
+      <Suspense>
+        <NgheThuCongReader defaultSlug={textEntrySlug} />
+      </Suspense>
+    ) : null);
 
   return (
     <div className="flex flex-col w-full items-center">
@@ -430,6 +452,7 @@ const CollectionItemViewer = async ({
             textLabel={t("BookReader.searchText")}
             manifestUrl={manifestUrl}
             canvasId={viewerCanvasId}
+            entryCanvasId={entryCanvasId}
           >
             {bookText}
           </BookViews>
