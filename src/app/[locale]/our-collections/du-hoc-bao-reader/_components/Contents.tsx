@@ -1,16 +1,104 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { Fragment, useEffect, useRef, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
 
 import { cn } from "@/lib/utils";
-import { groupByMuc, type IssueContents } from "../_data/issues";
+import { entryHelp, groupByMuc, type IssueContents } from "../_data/issues";
 import { useIssueName } from "./useIssueName";
 
 const listClass =
   "min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain p-2";
 const rowClass =
   "w-full rounded px-3 py-2 text-start [overflow-wrap:anywhere] hover:bg-black/5 aria-[current=true]:bg-[#f4e7cf] aria-[current=true]:font-semibold";
+
+function PrintedContents({
+  issue: { entries, items },
+  activeId,
+  onPickItem,
+}: {
+  issue: IssueContents;
+  activeId: string | null;
+  onPickItem: (id: string) => void;
+}) {
+  const t = useTranslations("DuHocBaoReader");
+  const locale = useLocale();
+  const illegible = entries.some(({ title, pages }) =>
+    `${title}${pages}`.includes("□")
+  );
+  return (
+    <ul
+      aria-label={t("printedContents")}
+      lang="vi"
+      className={cn(listClass, "text-sm")}
+    >
+      {illegible && (
+        <li lang={locale} className="px-3 py-2 text-[#595959]">
+          {t("printedIllegible")}
+        </li>
+      )}
+      {entries.map((entry, k) => {
+        const help = entryHelp(entry, items);
+        const line = (
+          <>
+            <span className="w-6 flex-none tabular-nums text-[#595959]">
+              {entry.n}
+            </span>
+            <span className="min-w-0 flex-1">
+              {entry.title}
+              {entry.author && (
+                <span className="font-normal text-[#595959]">
+                  {" "}
+                  · {entry.author}
+                </span>
+              )}
+              {help && (
+                <span className="block font-normal text-[#595959]">{help}</span>
+              )}
+            </span>
+            {entry.pages && (
+              <span
+                lang={locale}
+                className="flex-none font-normal tabular-nums text-[#595959]"
+              >
+                {t("printedPages", { pages: entry.pages })}
+              </span>
+            )}
+          </>
+        );
+        const { item } = entry;
+        return (
+          <Fragment key={k}>
+            {entry.section && entry.section !== entries[k - 1]?.section && (
+              <li className="px-3 pb-1 pt-3 font-semibold text-[#85590f]">
+                {entry.section}
+              </li>
+            )}
+            <li className="max-w-[52rem]">
+              {item ? (
+                <button
+                  type="button"
+                  className={cn(rowClass, "flex gap-2")}
+                  aria-current={item === activeId || undefined}
+                  onClick={() => onPickItem(item)}
+                >
+                  {line}
+                </button>
+              ) : (
+                <div className="flex gap-2 px-3 py-2 [overflow-wrap:anywhere]">
+                  {line}
+                </div>
+              )}
+            </li>
+          </Fragment>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Picked in place of a Mục. */
+const PRINTED = Symbol("printed Mục lục");
 
 export default function Contents({
   issues,
@@ -27,12 +115,17 @@ export default function Contents({
 }) {
   const t = useTranslations("DuHocBaoReader");
   const name = useIssueName();
-  const items = issues.find((issue) => issue.key === issueKey)?.items ?? [];
+  const locale = useLocale();
+  const open = issues.find((issue) => issue.key === issueKey);
+  const items = open?.items ?? [];
   const groups = groupByMuc(items);
-  const [picked, setPicked] = useState(
+  const [picked, setPicked] = useState<string | typeof PRINTED | undefined>(
     () => items.find((item) => item.id === activeId)?.muc
   );
-  const current = groups.find(([muc]) => muc === picked) ?? groups[0];
+  const printed = picked === PRINTED && open?.entries.length ? open : null;
+  const current = printed
+    ? null
+    : groups.find(([muc]) => muc === picked) ?? groups[0];
   const issueListRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
@@ -57,7 +150,8 @@ export default function Contents({
               className={rowClass}
               aria-current={issue.key === issueKey || undefined}
               onClick={() => {
-                setPicked(undefined);
+                // Someone reading the printed Mục lục goes on to the next Issue's.
+                if (picked !== PRINTED) setPicked(undefined);
                 onPickIssue(issue.key);
               }}
             >
@@ -95,29 +189,51 @@ export default function Contents({
             </button>
           </li>
         ))}
-      </ul>
-      <ul
-        key={`${issueKey}-${current?.[0]}`}
-        aria-label={t("titles")}
-        lang="vi"
-        className={cn(
-          listClass,
-          "text-sm md:grid md:grid-cols-2 md:content-start md:gap-x-2"
-        )}
-      >
-        {current?.[1].map((item) => (
-          <li key={item.id}>
+        {open && open.entries.length > 0 && (
+          <li lang={locale} className="mt-2 border-t border-black/15 pt-2">
             <button
               type="button"
               className={rowClass}
-              aria-current={item.id === activeId || undefined}
-              onClick={() => onPickItem(item.id)}
+              aria-current={!!printed || undefined}
+              onClick={() => setPicked(PRINTED)}
             >
-              {item.title}
+              {t("printedContents")}
             </button>
           </li>
-        ))}
+        )}
       </ul>
+      {printed && (
+        <PrintedContents
+          key={issueKey}
+          issue={printed}
+          activeId={activeId}
+          onPickItem={onPickItem}
+        />
+      )}
+      {current && (
+        <ul
+          key={`${issueKey}-${current[0]}`}
+          aria-label={t("titles")}
+          lang="vi"
+          className={cn(
+            listClass,
+            "text-sm md:grid md:grid-cols-2 md:content-start md:gap-x-2"
+          )}
+        >
+          {current[1].map((item) => (
+            <li key={item.id}>
+              <button
+                type="button"
+                className={rowClass}
+                aria-current={item.id === activeId || undefined}
+                onClick={() => onPickItem(item.id)}
+              >
+                {item.title}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

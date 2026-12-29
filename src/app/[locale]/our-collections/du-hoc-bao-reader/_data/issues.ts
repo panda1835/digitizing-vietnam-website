@@ -17,6 +17,17 @@ export type Item = {
   versions: string[];
 };
 
+/** An entry of the Mục lục an Issue prints on its cover, as printed. */
+export type PrintedEntry = {
+  n: string | null;
+  title: string;
+  author: string | null;
+  pages: string | null;
+  section: string | null;
+  /** The Item it leads to, if one was found. */
+  item: string | null;
+};
+
 export type IssueContents = {
   /** "so-29", "so-27-28", or "file-74" where the Số is unknown. */
   key: string;
@@ -26,6 +37,8 @@ export type IssueContents = {
   /** The printed Hán date in Bảo Đại years; its month null if unreadable. */
   han: { year: number; month: number | null } | null;
   items: Pick<Item, "id" | "muc" | "title">[];
+  /** Empty where the printed Mục lục can't be read. */
+  entries: PrintedEntry[];
 };
 
 /** A Duplicate Page, and the page it repeats; or a Stray Page, from another Issue. */
@@ -105,6 +118,16 @@ export function groupByMuc(items: IssueContents["items"]) {
     else groups.set(item.muc, [item]);
   }
   return Array.from(groups);
+}
+
+/** Its Item's title, for a printed entry that can't all be read, unless that can't either. */
+export function entryHelp(
+  { title, item }: Pick<PrintedEntry, "title" | "item">,
+  items: IssueContents["items"]
+) {
+  if (!title.includes("□")) return null;
+  const found = items.find(({ id }) => id === item)?.title;
+  return found && !found.includes("□") ? found : null;
 }
 
 /** Page numbers in order, as ranges where they run on: "25–28, 31". */

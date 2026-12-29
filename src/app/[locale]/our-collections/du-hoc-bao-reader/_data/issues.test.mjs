@@ -4,8 +4,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "./testHooks.mjs";
 
-const { findIssue, formatIssueDate, pageRanges, placeFrom, queryFor } =
-  await import("./issues.ts");
+const {
+  entryHelp,
+  findIssue,
+  formatIssueDate,
+  pageRanges,
+  placeFrom,
+  queryFor,
+} = await import("./issues.ts");
 
 const dated = (date, han = null) => ({ date, han });
 
@@ -76,4 +82,16 @@ test("missing Printed Pages are given as ranges where they run on", () => {
   assert.equal(pageRanges([25, 26, 27, 28]), "25–28");
   assert.equal(pageRanges([10]), "10");
   assert.equal(pageRanges([3, 4, 9, 12, 13, 14]), "3–4, 9, 12–14");
+});
+
+test("an entry of the printed Mục lục that can't all be read is helped by its Item's title", () => {
+  const items = [
+    { id: "p15-1", muc: "Bài Quốc ngữ", title: "Giá trị của thanh niên" },
+    { id: "p13-1", muc: "Bài chữ Hán", title: "□□□ (chữ Hán)" },
+  ];
+  const help = (title, item) => entryHelp({ title, item }, items);
+  assert.equal(help("□□□ — id —", "p15-1"), "Giá trị của thanh niên");
+  assert.equal(help("Giá trị thanh niên", "p15-1"), null);
+  assert.equal(help("□□□ (chữ Hán)", "p13-1"), null);
+  assert.equal(help("□□□", null), null);
 });
