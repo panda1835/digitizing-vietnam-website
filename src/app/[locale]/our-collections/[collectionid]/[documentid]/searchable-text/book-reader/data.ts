@@ -19,7 +19,7 @@ import { join } from "path";
 
 import { parseEntryMarkdown, type ParsedEntry } from "./parseEntryMarkdown";
 
-// Reader configuration supplied by the Collection Item page.
+// Reader configuration for a Collection Item.
 export interface BookConfig {
   /** Prefix for the loader's console messages. */
   id: string;
@@ -43,6 +43,47 @@ export interface BookConfig {
   search: "story-name-index" | "story-titles";
   /** The Book's own labels: BookReader.<messagesKey> in messages/*.json. */
   messagesKey: string;
+}
+
+const folkLiterature = "vietnamese-folk-literature";
+const ethnicGroups = "dan-toc-viet-nam-ngon-ngu-van-hoa";
+const flatBookIds = new Set([
+  "truyen-co-dan-gian-cham",
+  "truyen-co-co-ho",
+  "truyen-co-ma",
+]);
+
+export function getBookConfig(
+  collectionId: string,
+  documentId: string,
+  locale: string
+): BookConfig | undefined {
+  if (collectionId === folkLiterature && documentId === "truyen-co-tich-viet-nam") {
+    const dataFolder = "kho-tang-truyen-co-tich-viet-nam";
+    return {
+      id: dataFolder,
+      dataFolder,
+      translationFolder: locale === "en" ? `${dataFolder}-en` : undefined,
+      tocShape: "parts",
+      prefaceMuc: "loi-noi-dau",
+      search: "story-name-index",
+      messagesKey: "khoTang",
+    };
+  }
+
+  if (
+    flatBookIds.has(documentId) &&
+    (collectionId === folkLiterature || collectionId === ethnicGroups)
+  ) {
+    return {
+      id: documentId,
+      dataFolder: documentId,
+      tocShape: "flat",
+      prefaceMuc: "loi-gioi-thieu",
+      search: "story-titles",
+      messagesKey: "storyTitles",
+    };
+  }
 }
 
 const dataDir = (book: BookConfig) =>

@@ -1077,17 +1077,7 @@
       "searchLabel": "Search tale names in the Story Name Index",
       "noResults": "No matching tale names."
     },
-    "cham": {
-      "searchPlaceholder": "Search story titles…",
-      "searchLabel": "Search story titles",
-      "noResults": "No matching stories."
-    },
-    "coHo": {
-      "searchPlaceholder": "Search story titles…",
-      "searchLabel": "Search story titles",
-      "noResults": "No matching stories."
-    },
-    "ma": {
+    "storyTitles": {
       "searchPlaceholder": "Search story titles…",
       "searchLabel": "Search story titles",
       "noResults": "No matching stories."

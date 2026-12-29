@@ -9,7 +9,9 @@ import {
   getWindowIds,
 } from "mirador/dist/es/src/state/selectors";
 
-class Mirador extends Component<MiradorProps> {
+type Props = MiradorProps & { pdfActive?: boolean };
+
+class Mirador extends Component<Props> {
   private mountTimer?: ReturnType<typeof setTimeout>;
   private viewer?: ReturnType<typeof mirador.viewer>;
   private cancelCanvasSync?: () => void;
@@ -22,13 +24,15 @@ class Mirador extends Component<MiradorProps> {
     }, 0);
   }
 
-  componentDidUpdate(previous: MiradorProps) {
+  componentDidUpdate(previous: Props) {
     const { config, pdfActive } = this.props;
     const canvasId = config.windows[0].canvasId;
     if (
       pdfActive === previous.pdfActive &&
       canvasId === previous.config.windows[0].canvasId
-    ) return;
+    ) {
+      return;
+    }
 
     this.cancelCanvasSync?.();
     this.cancelCanvasSync = undefined;

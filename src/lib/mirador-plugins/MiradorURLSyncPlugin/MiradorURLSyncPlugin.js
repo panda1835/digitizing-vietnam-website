@@ -11,14 +11,10 @@ import { setCanvas } from "mirador/dist/es/src/state/actions";
  * @param {String} canvasId Canvas id from manifest
  */
 function insertCanvasIdIntoURL(canvasId) {
-  const searchParams = new URLSearchParams(window.location.search);
-  searchParams.set("canvasId", canvasId);
-  window.history.replaceState(
-    {},
-    "",
-    `${window.location.pathname}?${searchParams.toString()}`
-  );
-  window.dispatchEvent(new PopStateEvent("popstate")); // manually trigger popstate event
+  const url = new URL(window.location.href);
+  if (url.searchParams.get("canvasId") === canvasId) return;
+  url.searchParams.set("canvasId", canvasId);
+  window.history.replaceState(null, "", url);
 }
 
 /**

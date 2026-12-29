@@ -1078,17 +1078,7 @@
       "searchLabel": "Tìm tên truyện trong Bảng tra cứu tên truyện",
       "noResults": "Không tìm thấy tên truyện phù hợp."
     },
-    "cham": {
-      "searchPlaceholder": "Tìm tên truyện…",
-      "searchLabel": "Tìm theo tên truyện",
-      "noResults": "Không tìm thấy truyện phù hợp."
-    },
-    "coHo": {
-      "searchPlaceholder": "Tìm tên truyện…",
-      "searchLabel": "Tìm theo tên truyện",
-      "noResults": "Không tìm thấy truyện phù hợp."
-    },
-    "ma": {
+    "storyTitles": {
       "searchPlaceholder": "Tìm tên truyện…",
       "searchLabel": "Tìm theo tên truyện",
       "noResults": "Không tìm thấy truyện phù hợp."

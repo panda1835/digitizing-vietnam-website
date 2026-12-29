@@ -31,13 +31,12 @@ import PhilippheBinh from "./searchable-text/the-han-nom-catholic-prayer-philipp
 import StreetCries from "./street-cries/StreetCries";
 import SaigonMarkets from "./saigon-markets/SaigonMarkets";
 import BookReader from "./searchable-text/book-reader/BookReader";
-import { getBookConfig } from "./searchable-text/book-reader/books";
 import {
+  getBookConfig,
   getEntryByPdfPage,
   getEntryBySlug,
   hasPdfPageMapping,
 } from "./searchable-text/book-reader/data";
-import ViewModeLinks from "./ViewModeLinks";
 import BookViews from "./BookViews";
 
 const merriweather = Merriweather({ weight: "300", subsets: ["vietnamese"] });
@@ -209,7 +208,8 @@ const CollectionItemViewer = async ({
     }
   }
 
-  const hasBookViews = !!book && documentType === "document" && hasPdfPageMapping(book);
+  const hasBookViews =
+    !!book && documentType === "document" && hasPdfPageMapping(book);
   const showPdf = hasBookViews && searchParams?.view !== "text";
   let viewerCanvasId = originalCanvasId;
   let textEntrySlug = searchParams?.muc;
@@ -229,14 +229,12 @@ const CollectionItemViewer = async ({
   }
 
   const bookText = book && !showPdf && (
-    <div className={hasBookViews ? "pt-4" : "pt-10"}>
-      <BookReader
-        book={book}
-        muc={textEntrySlug}
-        highlightName={searchParams?.ten}
-        targetFootnote={searchParams?.["chu-thich"]}
-      />
-    </div>
+    <BookReader
+      book={book}
+      muc={textEntrySlug}
+      highlightName={searchParams?.ten}
+      targetFootnote={searchParams?.["chu-thich"]}
+    />
   );
 
   return (
@@ -279,13 +277,6 @@ const CollectionItemViewer = async ({
         <div id="document-header-divider" className="mt-[32px]">
           <Separator />
         </div>
-
-        {hasBookViews && (
-          <ViewModeLinks
-            pdfLabel={t("BookReader.readPdf")}
-            textLabel={t("BookReader.searchText")}
-          />
-        )}
 
         {/* Content */}
         {collectionId === "vietnam-sound" &&
@@ -435,6 +426,8 @@ const CollectionItemViewer = async ({
           <BookViews
             key={manifestUrl}
             showPdf={showPdf}
+            pdfLabel={t("BookReader.readPdf")}
+            textLabel={t("BookReader.searchText")}
             manifestUrl={manifestUrl}
             canvasId={viewerCanvasId}
           >
@@ -462,7 +455,7 @@ const CollectionItemViewer = async ({
               {documentType === "document" && (
                 <MiradorViewer
                   manifestUrl={manifestUrl}
-                  canvasId={viewerCanvasId}
+                  canvasId={originalCanvasId}
                 />
               )}
             </div>
