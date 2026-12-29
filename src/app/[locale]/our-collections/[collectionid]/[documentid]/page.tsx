@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import {
   getLocalizedCollection,
   getLocalizedItemLanguages,
@@ -36,6 +37,8 @@ import {
   getEntryBySlug,
 } from "./searchable-text/book-reader/data";
 import ViewModeLinks from "./ViewModeLinks";
+import NgheThuCongReader from "../../../research/folklore-studies/tu-dien-nghe-thu-cong/NgheThuCongReader";
+import { getStartPdfPage } from "../../../research/folklore-studies/tu-dien-nghe-thu-cong/startPdfPage";
 
 const merriweather = Merriweather({ weight: "300", subsets: ["vietnamese"] });
 
@@ -159,6 +162,10 @@ const CollectionItemViewer = async ({
         messagesKey: documentId === "truyen-co-co-ho" ? "coHo" : "ma",
       }
     : undefined;
+  const isNgheThuCong =
+    collectionId === "dan-toc-viet-nam-ngon-ngu-van-hoa" &&
+    documentId === "tu-dien-back-khoa-nghe-thu-cong-truyen-thong-o-viet-nam";
+  const hasViewModes = hasFolktaleViews || isNgheThuCong;
   const originalCanvasId = searchParams?.canvasId || "";
   const currentPage = searchParams?.page || "1";
   const currentTopic = searchParams?.topic || "";
@@ -168,10 +175,13 @@ const CollectionItemViewer = async ({
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
   const manifestUrl = `${backendUrl}/get-manifest?item-slug=${documentId}&locale=${locale}`;
 
-  const entryPdfPage =
-    folktaleBook && searchParams?.view === "pdf" && searchParams.muc
-      ? getEntryBySlug(folktaleBook, searchParams.muc)?.startPdfPage
-      : undefined;
+  const openMuc = searchParams?.view === "pdf" ? searchParams.muc : undefined;
+  let entryPdfPage: number | undefined;
+  if (openMuc && folktaleBook) {
+    entryPdfPage = getEntryBySlug(folktaleBook, openMuc)?.startPdfPage;
+  } else if (openMuc && isNgheThuCong) {
+    entryPdfPage = getStartPdfPage(openMuc);
+  }
   const viewerCanvasId =
     originalCanvasId ||
     (entryPdfPage ? await getCanvasIdOfPdfPage(manifestUrl, entryPdfPage) : "");
@@ -269,7 +279,7 @@ const CollectionItemViewer = async ({
           <Separator />
         </div>
 
-        {hasFolktaleViews && (
+        {hasViewModes && (
           <ViewModeLinks
             pdfLabel={t("BookReader.readPdf")}
             textLabel={t("BookReader.searchText")}
@@ -462,8 +472,12 @@ const CollectionItemViewer = async ({
           <div className="pt-4">
             <BookReader book={folktaleBook} muc={searchParams?.muc} />
           </div>
+        ) : isNgheThuCong && searchParams?.view !== "pdf" ? (
+          <Suspense>
+            <NgheThuCongReader />
+          </Suspense>
         ) : (
-          <div className={hasFolktaleViews ? "flex flex-row" : "flex flex-row mt-10"}>
+          <div className={hasViewModes ? "flex flex-row" : "flex flex-row mt-10"}>
             {/* Item viewer */}
             <div className="w-full relative">
               {/* Video/audio type */}
