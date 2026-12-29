@@ -28,6 +28,8 @@ import {
 import BorgiaCollectionItemView from "../the-borgia-tonchinensis-collection/_components/BorgiaCollectionItemView";
 import { NU_GIOI_CHUNG_COLLECTION_SLUG } from "../nu-gioi-chung-reader/_data/collection";
 import ReaderCard from "../nu-gioi-chung-reader/_components/ReaderCard";
+import { DU_HOC_BAO_COLLECTION_SLUG } from "../du-hoc-bao-reader/_data/collection";
+import DuHocBaoReaderCard from "../du-hoc-bao-reader/_components/ReaderCard";
 
 import { Metadata } from "next";
 import { stripHtmlTags, getStrapiImageUrl } from "@/utils/seo";
@@ -261,6 +263,7 @@ const OurCollections = async ({
       {collectionId === NU_GIOI_CHUNG_COLLECTION_SLUG && (
         <ReaderCard />
       )}
+      {collectionId === DU_HOC_BAO_COLLECTION_SLUG && <DuHocBaoReaderCard />}
       <Separator className=" w-full" />
       <FeatureArticle highlights={featuredBlogs} locale={locale} />
     </div>

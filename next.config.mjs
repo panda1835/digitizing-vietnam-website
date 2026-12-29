@@ -18,10 +18,12 @@ const nextConfig = {
     },
     // That same computed path makes the tracer take in all of public/data. Nữ
     // Giới Chung's 80 MB of PDFs are only ever fetched by the browser, and
-    // would push the bundle towards Vercel's 250 MB limit.
+    // would push the bundle towards Vercel's 250 MB limit. The same goes for Du
+    // học báo's data.
     outputFileTracingExcludes: {
       "our-collections/\\[collectionid\\]/\\[documentid\\]": [
         "./public/data/nu-gioi-chung/**/*",
+        "./public/data/du-hoc-bao/**/*",
       ],
     },
   },
