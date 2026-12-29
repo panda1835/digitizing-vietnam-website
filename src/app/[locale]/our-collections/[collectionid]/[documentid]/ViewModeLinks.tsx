@@ -12,7 +12,7 @@ export default function ViewModeLinks({
 }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const activeView = searchParams.get("view") === "pdf" ? "pdf" : "text";
+  const activeView = searchParams.get("view") === "text" ? "text" : "pdf";
   const views = [
     { id: "pdf", label: pdfLabel },
     { id: "text", label: textLabel },

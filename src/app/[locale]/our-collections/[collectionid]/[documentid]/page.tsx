@@ -169,7 +169,7 @@ const CollectionItemViewer = async ({
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
   const manifestUrl = `${backendUrl}/get-manifest?item-slug=${documentId}&locale=${locale}`;
 
-  const showPdf = searchParams?.view === "pdf";
+  const showPdf = searchParams?.view !== "text";
   const entryPdfPage =
     folktaleBook && showPdf && searchParams?.muc
       ? getEntryBySlug(folktaleBook, searchParams.muc)?.startPdfPage

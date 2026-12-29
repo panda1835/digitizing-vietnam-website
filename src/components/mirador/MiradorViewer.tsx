@@ -66,7 +66,7 @@ const MiradorViewer = ({
               : createMiradorURLSyncPlugin(
                   () =>
                     !!container.current?.isConnected &&
-                    new URLSearchParams(window.location.search).get("view") === "pdf"
+                    new URLSearchParams(window.location.search).get("view") !== "text"
                 ),
           ]}
         />
