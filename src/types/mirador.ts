@@ -20,4 +20,5 @@ interface MiradorProps {
     }>;
   };
   plugins?: any;
+  pdfActive?: boolean;
 }

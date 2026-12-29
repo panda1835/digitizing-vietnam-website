@@ -36,6 +36,7 @@ import {
   getEntryBySlug,
 } from "./searchable-text/book-reader/data";
 import ViewModeLinks from "./ViewModeLinks";
+import BookViews from "./BookViews";
 
 const merriweather = Merriweather({ weight: "300", subsets: ["vietnamese"] });
 
@@ -168,8 +169,9 @@ const CollectionItemViewer = async ({
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
   const manifestUrl = `${backendUrl}/get-manifest?item-slug=${documentId}&locale=${locale}`;
 
+  const showPdf = searchParams?.view === "pdf";
   const entryPdfPage =
-    folktaleBook && searchParams?.view === "pdf" && searchParams.muc
+    folktaleBook && showPdf && searchParams?.muc
       ? getEntryBySlug(folktaleBook, searchParams.muc)?.startPdfPage
       : undefined;
   const viewerCanvasId =
@@ -458,7 +460,20 @@ const CollectionItemViewer = async ({
               muc={searchParams?.muc}
             />
           </div>
-        ) : folktaleBook && searchParams?.view !== "pdf" ? (
+        ) : folktaleBook && documentType === "document" ? (
+          <BookViews
+            key={manifestUrl}
+            showPdf={showPdf}
+            manifestUrl={manifestUrl}
+            canvasId={viewerCanvasId}
+          >
+            {!showPdf && (
+              <div className="pt-4">
+                <BookReader book={folktaleBook} muc={searchParams?.muc} />
+              </div>
+            )}
+          </BookViews>
+        ) : folktaleBook && !showPdf ? (
           <div className="pt-4">
             <BookReader book={folktaleBook} muc={searchParams?.muc} />
           </div>
