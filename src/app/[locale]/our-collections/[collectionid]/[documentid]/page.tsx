@@ -31,10 +31,11 @@ import PhilippheBinh from "./searchable-text/the-han-nom-catholic-prayer-philipp
 import StreetCries from "./street-cries/StreetCries";
 import SaigonMarkets from "./saigon-markets/SaigonMarkets";
 import BookReader from "./searchable-text/book-reader/BookReader";
+import { getBookConfig } from "./searchable-text/book-reader/books";
 import {
-  type BookConfig,
   getEntryByPdfPage,
   getEntryBySlug,
+  hasPdfPageMapping,
 } from "./searchable-text/book-reader/data";
 import ViewModeLinks from "./ViewModeLinks";
 import BookViews from "./BookViews";
@@ -146,20 +147,7 @@ const CollectionItemViewer = async ({
 
   const collectionId = params.collectionid;
   const documentId = params.documentid;
-  const hasFolktaleViews =
-    (collectionId === "vietnamese-folk-literature" ||
-      collectionId === "dan-toc-viet-nam-ngon-ngu-van-hoa") &&
-    (documentId === "truyen-co-co-ho" || documentId === "truyen-co-ma");
-  const folktaleBook: BookConfig | undefined = hasFolktaleViews
-    ? {
-        id: documentId,
-        dataFolder: documentId,
-        tocShape: "flat",
-        prefaceMuc: "loi-gioi-thieu",
-        search: "story-titles",
-        messagesKey: documentId === "truyen-co-co-ho" ? "coHo" : "ma",
-      }
-    : undefined;
+  const book = getBookConfig(collectionId, documentId, locale);
   const originalCanvasId = searchParams?.canvasId || "";
   const currentPage = searchParams?.page || "1";
   const currentTopic = searchParams?.topic || "";
@@ -168,24 +156,6 @@ const CollectionItemViewer = async ({
   const t = await getTranslations();
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
   const manifestUrl = `${backendUrl}/get-manifest?item-slug=${documentId}&locale=${locale}`;
-
-  const showPdf = searchParams?.view !== "text";
-  let viewerCanvasId = originalCanvasId;
-  let textEntrySlug = searchParams?.muc;
-  if (folktaleBook) {
-    if (showPdf && !viewerCanvasId && textEntrySlug) {
-      const pdfPage = getEntryBySlug(folktaleBook, textEntrySlug)?.startPdfPage;
-      if (pdfPage) {
-        const canvases = await getPdfCanvases(manifestUrl);
-        viewerCanvasId = canvases[pdfPage - 1]?.["@id"] ?? "";
-      }
-    } else if (!showPdf && !textEntrySlug && originalCanvasId) {
-      const canvases = await getPdfCanvases(manifestUrl);
-      const pdfPage =
-        canvases.findIndex((canvas) => canvas["@id"] === originalCanvasId) + 1;
-      textEntrySlug = getEntryByPdfPage(folktaleBook, pdfPage)?.muc;
-    }
-  }
 
   let collectionItemData: any = {};
   let collectionTitle = "";
@@ -239,6 +209,36 @@ const CollectionItemViewer = async ({
     }
   }
 
+  const hasBookViews = !!book && documentType === "document" && hasPdfPageMapping(book);
+  const showPdf = hasBookViews && searchParams?.view !== "text";
+  let viewerCanvasId = originalCanvasId;
+  let textEntrySlug = searchParams?.muc;
+  if (book && hasBookViews) {
+    if (showPdf && !viewerCanvasId && textEntrySlug) {
+      const pdfPage = getEntryBySlug(book, textEntrySlug)?.startPdfPage;
+      if (pdfPage) {
+        const canvases = await getPdfCanvases(manifestUrl);
+        viewerCanvasId = canvases[pdfPage - 1]?.["@id"] ?? "";
+      }
+    } else if (!showPdf && !textEntrySlug && originalCanvasId) {
+      const canvases = await getPdfCanvases(manifestUrl);
+      const pdfPage =
+        canvases.findIndex((canvas) => canvas["@id"] === originalCanvasId) + 1;
+      textEntrySlug = getEntryByPdfPage(book, pdfPage)?.muc;
+    }
+  }
+
+  const bookText = book && !showPdf && (
+    <div className={hasBookViews ? "pt-4" : "pt-10"}>
+      <BookReader
+        book={book}
+        muc={textEntrySlug}
+        highlightName={searchParams?.ten}
+        targetFootnote={searchParams?.["chu-thich"]}
+      />
+    </div>
+  );
+
   return (
     <div className="flex flex-col w-full items-center">
       <div className="flex-col mb-20 w-full">
@@ -280,7 +280,7 @@ const CollectionItemViewer = async ({
           <Separator />
         </div>
 
-        {hasFolktaleViews && (
+        {hasBookViews && (
           <ViewModeLinks
             pdfLabel={t("BookReader.readPdf")}
             textLabel={t("BookReader.searchText")}
@@ -431,63 +431,19 @@ const CollectionItemViewer = async ({
             documentId={documentId}
             canvasId={originalCanvasId}
           />
-        ) : collectionId === "vietnamese-folk-literature" &&
-          documentId === "truyen-co-tich-viet-nam" ? (
-          <div className="pt-10">
-            <BookReader
-              book={{
-                id: "kho-tang-truyen-co-tich-viet-nam",
-                dataFolder: "kho-tang-truyen-co-tich-viet-nam",
-                translationFolder:
-                  locale === "en"
-                    ? "kho-tang-truyen-co-tich-viet-nam-en"
-                    : undefined,
-                tocShape: "parts",
-                prefaceMuc: "loi-noi-dau",
-                search: "story-name-index",
-                messagesKey: "khoTang",
-              }}
-              muc={searchParams?.muc}
-              highlightName={searchParams?.ten}
-              targetFootnote={searchParams?.["chu-thich"]}
-            />
-          </div>
-        ) : (collectionId === "vietnamese-folk-literature" &&
-            documentId === "truyen-co-dan-gian-cham") ||
-          (collectionId === "dan-toc-viet-nam-ngon-ngu-van-hoa" &&
-            documentId === "truyen-co-dan-gian-cham") ? (
-          <div className="pt-10">
-            <BookReader
-              book={{
-                id: "truyen-co-dan-gian-cham",
-                dataFolder: "truyen-co-dan-gian-cham",
-                tocShape: "flat",
-                prefaceMuc: "loi-gioi-thieu",
-                search: "story-titles",
-                messagesKey: "cham",
-              }}
-              muc={searchParams?.muc}
-            />
-          </div>
-        ) : folktaleBook && documentType === "document" ? (
+        ) : hasBookViews ? (
           <BookViews
             key={manifestUrl}
             showPdf={showPdf}
             manifestUrl={manifestUrl}
             canvasId={viewerCanvasId}
           >
-            {!showPdf && (
-              <div className="pt-4">
-                <BookReader book={folktaleBook} muc={textEntrySlug} />
-              </div>
-            )}
+            {bookText}
           </BookViews>
-        ) : folktaleBook && !showPdf ? (
-          <div className="pt-4">
-            <BookReader book={folktaleBook} muc={textEntrySlug} />
-          </div>
+        ) : bookText ? (
+          bookText
         ) : (
-          <div className={hasFolktaleViews ? "flex flex-row" : "flex flex-row mt-10"}>
+          <div className="flex flex-row mt-10">
             {/* Item viewer */}
             <div className="w-full relative">
               {/* Video/audio type */}

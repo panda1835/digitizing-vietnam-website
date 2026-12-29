@@ -7,6 +7,8 @@
 - **Item Viewer** — what renders a Collection Item's content: Mirador (IIIF images, the default), a media embed, or a custom reader for a digitized text.
 - **Book Reader** — the Item Viewer for a digitized Book, driven by a book config (its Collection Item, public data folder, table-of-contents shape, search source and labels). It shows a contents panel with search beside the open Entry, with previous/next links and Footnote popovers. It serves Kho Tàng, Truyện cổ dân gian Chăm, Truyện cổ Cơ Ho and Truyện cổ Mạ.
 
+Books with IIIF scans and a scan-page mapping in the table of contents start in **Read PDF** and offer **Search Text**. Use `start_pdf_page` for an Entry and `introduction_start_pdf_page` for a Part or Bibliography introduction. These numbers are 1-based positions in the IIIF canvas sequence. Search Text opens the last mapped Entry that starts on or before the current scan.
+
 ## Kho Tàng Truyện Cổ Tích Việt Nam
 
 The Collection Item `truyen-co-tich-viet-nam` in `vietnamese-folk-literature`: Nguyễn Đổng Chi's book, shown in full as digitized text by a custom reader instead of Mirador.
