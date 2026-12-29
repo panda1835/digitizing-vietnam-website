@@ -45,4 +45,16 @@ const ScrollBar = React.forwardRef<
 ))
 ScrollBar.displayName = ScrollAreaPrimitive.ScrollAreaScrollbar.displayName
 
-export { ScrollArea, ScrollBar }
+/** Center an item inside its ScrollArea without scrolling the surrounding page. */
+function centerScrollAreaItem(item: HTMLElement | null) {
+  const viewport = item?.closest<HTMLElement>("[data-radix-scroll-area-viewport]")
+  if (!item || !viewport) return
+
+  const bounds = item.getBoundingClientRect()
+  const itemCenter = bounds.top + bounds.height / 2
+  const viewportTop = viewport.getBoundingClientRect().top + viewport.clientTop
+  const viewportCenter = viewportTop + viewport.clientHeight / 2
+  viewport.scrollTop += itemCenter - viewportCenter
+}
+
+export { ScrollArea, ScrollBar, centerScrollAreaItem }

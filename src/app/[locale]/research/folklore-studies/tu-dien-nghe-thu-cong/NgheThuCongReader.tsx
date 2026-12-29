@@ -22,7 +22,7 @@ import { useTranslations } from "next-intl";
 import { merriweather } from "@/fonts/merriweather";
 
 import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ScrollArea, centerScrollAreaItem } from "@/components/ui/scroll-area";
 import {
   type Components,
   Markdown,
@@ -174,6 +174,7 @@ export default function NgheThuCongReader({
   const renderEntryButton = (item: Entry) => (
     <button
       key={item.slug}
+      ref={item === entry ? centerScrollAreaItem : undefined}
       type="button"
       onClick={() => selectEntry(item.slug)}
       aria-current={item === entry ? "true" : undefined}
