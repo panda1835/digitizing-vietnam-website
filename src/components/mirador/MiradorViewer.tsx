@@ -1,6 +1,9 @@
 "use client";
 import dynamic from "next/dynamic";
-import MiradorURLSyncPlugin from "../../lib/mirador-plugins/MiradorURLSyncPlugin";
+import { useRef } from "react";
+import MiradorURLSyncPlugin, {
+  createMiradorURLSyncPlugin,
+} from "@/lib/mirador-plugins/MiradorURLSyncPlugin/MiradorURLSyncPlugin";
 
 // Mirador accesses browser globals while its module is evaluated. Keeping the
 // dynamic boundary in this shared component makes every document page safe to
@@ -12,12 +15,28 @@ const Mirador = dynamic(() => import("@/components/mirador/Mirador"), {
   ),
 });
 
-const MiradorViewer = ({ manifestUrl, canvasId }) => {
+const MiradorViewer = ({
+  manifestUrl,
+  canvasId,
+  pdfActive,
+}: {
+  manifestUrl: string;
+  canvasId: string;
+  pdfActive?: boolean;
+}) => {
+  const container = useRef<HTMLDivElement>(null);
+  const bookView = pdfActive !== undefined;
+
   return (
-    <div className="mirador ">
-      {/* Mirador */}
+    <div
+      ref={container}
+      className={
+        bookView
+          ? "relative my-6 h-[calc(100vh-4rem)] supports-[height:100dvh]:h-[calc(100dvh-4rem)]"
+          : "mirador"
+      }
+    >
       <Mirador
-        // className=""
         config={{
           id: "mirador",
           window: {
@@ -45,7 +64,16 @@ const MiradorViewer = ({ manifestUrl, canvasId }) => {
             },
           ],
         }}
-        plugins={[MiradorURLSyncPlugin]}
+        pdfActive={pdfActive}
+        plugins={[
+          bookView
+            ? createMiradorURLSyncPlugin(
+                () =>
+                  !!container.current?.isConnected &&
+                  new URLSearchParams(window.location.search).get("view") !== "text"
+              )
+            : MiradorURLSyncPlugin,
+        ]}
       />
     </div>
   );

@@ -6,14 +6,18 @@ const withNextIntl = createNextIntlPlugin();
 const nextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
-    // The Kho Tàng Truyện reader reads its Book's markdown with fs at request
-    // time via computed paths the tracer can't follow, so ship the files with
+    // Book Reader loads markdown at request time through computed paths
+    // the tracer can't follow, so ship the files with
     // the Collection Item route's serverless bundle explicitly. Brackets are
     // escaped: keys are picomatch globs matched against the route.
     outputFileTracingIncludes: {
+      "/api/han-nom-dictionary/taberd": ["./data/dictionaries/taberd/json/*.json"],
       "our-collections/\\[collectionid\\]/\\[documentid\\]": [
         "./public/data/kho-tang-truyen-co-tich-viet-nam/**/*",
         "./public/data/kho-tang-truyen-co-tich-viet-nam-en/**/*",
+        "./public/data/tu-dien-nghe-thu-cong/book.md",
+        "./public/data/truyen-co-co-ho/**/*",
+        "./public/data/truyen-co-ma/**/*",
       ],
     },
     // That same computed path makes the tracer take in all of public/data. Nữ

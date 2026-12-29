@@ -144,6 +144,16 @@ export default async function CaDaoTucNguPage({
       icon: Search,
     },
     {
+      key: "co-ho-folktales",
+      href: "/our-collections/vietnamese-folk-literature/truyen-co-co-ho",
+      icon: Search,
+    },
+    {
+      key: "ma-folktales",
+      href: "/our-collections/vietnamese-folk-literature/truyen-co-ma",
+      icon: Search,
+    },
+    {
       key: "kho-tang",
       href: "/research/folklore-studies/kho-tang-tuc-ngu",
       icon: Search,

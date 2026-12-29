@@ -256,7 +256,16 @@
           "name": "Từ Điển Taberd",
           "description": "Từ điển Dictionarium Anamitico Latinum, lần đầu xuất bản năm 1884 và được tái bản năm 2004, do Giám mục người Pháp A.J.L. Taberd biên soạn, ghi chép cả chữ Nôm và chữ Quốc Ngữ thời kì đầu. Từ điển này lưu giữ nhiều từ cổ của tiếng Việt, trở thành nguồn tư liệu quan trọng để nghiên cứu và bảo tồn lịch sử chữ viết Việt Nam. Phiên bản trực tuyến, được số hóa từ ấn bản năm 2004, cho phép tra cứu theo bộ thủ theo nét hoặc theo chữ Quốc Ngữ, đồng thời bao gồm các tham chiếu về thực vật, thảo dược và chi tiết lịch sử khác. Dù có thể còn sai sót, đây vẫn là công cụ hữu ích cho các học giả và người yêu thích ngôn ngữ, và rất cần sự góp ý từ độc giả để hoàn thiện hơn.",
           "search-placeholder": "Tra cứu Hán Nôm hoặc Quốc Ngữ",
-          "author": "Aditum A J. L. Taberd"
+          "author": "Aditum A J. L. Taberd",
+          "search-unavailable": "Tính năng tra cứu Taberd tạm thời không khả dụng.",
+          "entries-unavailable": "Tính năng tra cứu mục từ tạm thời không khả dụng. Bạn vẫn có thể tìm trong các trang quét.",
+          "ocr-heading": "“{keyword}” được nhắc đến trong các mục từ khác",
+          "ocr-count": "Tìm thấy {count, number} kết quả. Văn bản nhận dạng tự động (OCR) có thể có sai sót. Kí tự Hán Nôm không được hiển thị hay tìm kiếm ở đây vì kết quả OCR kí tự Hán Nôm chưa đáng tin cậy; chỉ khớp phần kí tự Quốc ngữ.",
+          "ocr-scan": "Mở bản quét {scan}",
+          "ocr-printed-page": "<label>Trang:</label> {page}",
+          "ocr-page": "Trang {page}/{total}",
+          "ocr-previous": "Kết quả trước",
+          "ocr-next": "Kết quả tiếp theo"
         },
         "tu-dien-chu-nom-tay": {
           "name": "Từ điển chữ Nôm Tày",
@@ -393,6 +402,16 @@
           "title": "Tuyển tập Truyện cổ Dân gian Chăm",
           "description": "Tra cứu bản số hóa của tuyển tập 58 truyện cổ dân gian Chăm, do Trung tâm Nghiên cứu Văn hóa Chăm Ninh Thuận sưu tầm.",
           "cta": "Tra cứu Truyện cổ Chăm"
+        },
+        "co-ho-folktales": {
+          "title": "Truyện cổ Cơ Ho",
+          "description": "Tra cứu bản số hóa tập truyện cổ của người Cơ Ho ở Lâm Đồng, do Hoàng Thị Thiệu và Hồ Choóc sưu tập (Nhà xuất bản Văn hóa Dân tộc, 1988).",
+          "cta": "Tra cứu Truyện cổ Cơ Ho"
+        },
+        "ma-folktales": {
+          "title": "Truyện cổ Mạ",
+          "description": "Tra cứu bản số hóa tập 21 truyện cổ của người Mạ ở Lâm Đồng, do Tạ Văn Thông sưu tầm (Nhà xuất bản Văn hóa, 1986).",
+          "cta": "Tra cứu Truyện cổ Mạ"
         },
         "dictionary": {
           "title": "Từ điển Thành ngữ, Tục ngữ, Ca dao Việt Nam",
@@ -1039,6 +1058,8 @@
     }
   },
   "BookReader": {
+    "readPdf": "Đọc PDF",
+    "searchText": "Đọc bản số hóa",
     "aiTranslationDisclosure": "Phiên bản tiếng Anh được dịch tự động với sự hỗ trợ của AI. Nếu phát hiện sai sót, vui lòng cho chúng tôi biết qua email info@digitizingvietnam.com.",
     "contentsTitle": "Mục lục",
     "partTab": "Phần {n}",
@@ -1057,7 +1078,7 @@
       "searchLabel": "Tìm tên truyện trong Bảng tra cứu tên truyện",
       "noResults": "Không tìm thấy tên truyện phù hợp."
     },
-    "cham": {
+    "storyTitles": {
       "searchPlaceholder": "Tìm tên truyện…",
       "searchLabel": "Tìm theo tên truyện",
       "noResults": "Không tìm thấy truyện phù hợp."

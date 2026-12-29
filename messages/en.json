@@ -255,7 +255,16 @@
           "name": "Taberd Dictionary",
           "description": "The Dictionarium Anamitico Latinum, first published in 1884 and reprinted in 2004, was compiled by French bishop A.J.L. Taberd and records both Nom and early Quốc Ngữ scripts. It preserves many archaic Vietnamese words, serving as an essential resource for studying and safeguarding the history of Vietnamese writing. The online version, digitized from the 2004 edition, allows searches by radical-stroke or Quốc Ngữ glyphs and includes references to plants, herbs, and other historical details. Though some errors may occur, it remains a practical tool for scholars and language enthusiasts, with reader feedback encouraged for improvement.",
           "search-placeholder": "Search Hán Nôm or Quốc Ngữ",
-          "author": "Aditum A J. L. Taberd"
+          "author": "Aditum A J. L. Taberd",
+          "search-unavailable": "Taberd search is temporarily unavailable.",
+          "entries-unavailable": "Dictionary entry lookup is temporarily unavailable. You can still search the scanned pages.",
+          "ocr-heading": "“{keyword}” mentioned in other entries",
+          "ocr-count": "{count, plural, one {# result found} other {# results found}}. The text comes from OCR and may contain errors. Hán Nôm is not shown or searched here because OCR of Hán Nôm is not yet reliable; only Quốc Ngữ is matched.",
+          "ocr-scan": "Open scan {scan}",
+          "ocr-printed-page": "<label>Page:</label> {page}",
+          "ocr-page": "Page {page} of {total}",
+          "ocr-previous": "Previous results",
+          "ocr-next": "Next results"
         },
         "tu-dien-chu-nom-tay": {
           "name": "A Dictionary of Nôm Tày",
@@ -392,6 +401,16 @@
           "title": "Chăm Folktales Anthology",
           "description": "Explore a digitized anthology of 58 Chăm folktales collected by the Ninh Thuận Center for Chăm Cultural Studies.",
           "cta": "Search Chăm Folktales"
+        },
+        "co-ho-folktales": {
+          "title": "Cơ Ho Folktales",
+          "description": "Explore a digitized collection of folktales of the Cơ Ho people of Lâm Đồng, collected by Hoàng Thị Thiệu and Hồ Choóc (Văn hóa Dân tộc Publishing House, 1988).",
+          "cta": "Search Cơ Ho Folktales"
+        },
+        "ma-folktales": {
+          "title": "Mạ Folktales",
+          "description": "Explore a digitized collection of 21 folktales of the Mạ people of Lâm Đồng, collected by Tạ Văn Thông (Văn hóa Publishing House, 1986).",
+          "cta": "Search Mạ Folktales"
         },
         "dictionary": {
           "title": "Dictionary of Vietnamese Idioms, Proverbs and Folk Verses",
@@ -1038,6 +1057,8 @@
     }
   },
   "BookReader": {
+    "readPdf": "Read PDF",
+    "searchText": "Search text",
     "aiTranslationDisclosure": "The English version of the text was translated automatically with the help of AI. If you notice any errors, please let us know at info@digitizingvietnam.com.",
     "contentsTitle": "Contents",
     "partTab": "Part {n}",
@@ -1056,7 +1077,7 @@
       "searchLabel": "Search tale names in the Story Name Index",
       "noResults": "No matching tale names."
     },
-    "cham": {
+    "storyTitles": {
       "searchPlaceholder": "Search story titles…",
       "searchLabel": "Search story titles",
       "noResults": "No matching stories."

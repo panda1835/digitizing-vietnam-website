@@ -18,7 +18,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 
 import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ScrollArea, centerScrollAreaItem } from "@/components/ui/scroll-area";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn, normalizeSearchText } from "@/lib/utils";
 import type {
@@ -199,6 +199,7 @@ export default function BookReaderClient({
   const renderEntryButton = (item: Entry, label: string, number?: number) => (
     <button
       key={item.muc}
+      ref={item.muc === entry.muc ? centerScrollAreaItem : undefined}
       type="button"
       onClick={() => selectEntry(item.muc)}
       aria-current={item.muc === entry.muc ? "true" : undefined}
