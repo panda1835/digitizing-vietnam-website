@@ -24,8 +24,16 @@ export default function ViewModeLinks({
         const query = new URLSearchParams(searchParams.toString());
         query.set("view", id);
         const active = id === activeView;
-        // A canvasId left from an earlier look at the scans would win over the open Entry's page.
-        if (id === "pdf" && !active) query.delete("canvasId");
+        if (!active) {
+          // An entry explicitly chosen in OCR wins when opening the scans.
+          if (id === "pdf" && query.has("muc")) query.delete("canvasId");
+          // Resolve the visible scan to its OCR entry when opening the text.
+          if (id === "text" && query.get("canvasId")) {
+            query.delete("muc");
+            query.delete("ten");
+            query.delete("chu-thich");
+          }
+        }
 
         return (
           <Link

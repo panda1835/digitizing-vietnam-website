@@ -452,6 +452,25 @@ export const getEntryBySlug = (
   return found && entries[found.index];
 };
 
+/** The entry whose first scan is closest to, and no later than, the given page. */
+export const getEntryByPdfPage = (
+  book: BookConfig,
+  pdfPage: number
+): Entry | undefined => {
+  let match: Entry | undefined;
+  for (const entry of loadBook(book).entries) {
+    const start = entry.startPdfPage;
+    if (
+      start !== undefined &&
+      start <= pdfPage &&
+      start >= (match?.startPdfPage ?? 1)
+    ) {
+      match = entry;
+    }
+  }
+  return match;
+};
+
 /** An Entry with its neighbours and parsed body; undefined for an unknown slug. */
 export const lookupEntry = (
   book: BookConfig,

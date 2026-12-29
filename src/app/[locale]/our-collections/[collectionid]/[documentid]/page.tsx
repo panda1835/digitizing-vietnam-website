@@ -33,6 +33,7 @@ import SaigonMarkets from "./saigon-markets/SaigonMarkets";
 import BookReader from "./searchable-text/book-reader/BookReader";
 import {
   type BookConfig,
+  getEntryByPdfPage,
   getEntryBySlug,
 } from "./searchable-text/book-reader/data";
 import ViewModeLinks from "./ViewModeLinks";
@@ -111,16 +112,15 @@ export async function generateMetadata({
   };
 }
 
-/** The canvas of a manifest showing a 1-based PDF page; "" (the first scan) when it can't be read. */
-const getCanvasIdOfPdfPage = async (manifestUrl: string, pdfPage: number) => {
+const getPdfCanvases = async (manifestUrl: string) => {
   try {
     const manifest = await fetcher(manifestUrl, {
       next: { revalidate: 60 * 30 }, // Cache for 30 minutes
     });
-    return manifest.sequences[0].canvases[pdfPage - 1]["@id"] as string;
+    return (manifest.sequences?.[0]?.canvases ?? []) as { "@id": string }[];
   } catch (error) {
-    console.error("Error finding the scan of a PDF page:", error);
-    return "";
+    console.error("Error loading PDF canvases:", error);
+    return [];
   }
 };
 
@@ -170,13 +170,22 @@ const CollectionItemViewer = async ({
   const manifestUrl = `${backendUrl}/get-manifest?item-slug=${documentId}&locale=${locale}`;
 
   const showPdf = searchParams?.view !== "text";
-  const entryPdfPage =
-    folktaleBook && showPdf && searchParams?.muc
-      ? getEntryBySlug(folktaleBook, searchParams.muc)?.startPdfPage
-      : undefined;
-  const viewerCanvasId =
-    originalCanvasId ||
-    (entryPdfPage ? await getCanvasIdOfPdfPage(manifestUrl, entryPdfPage) : "");
+  let viewerCanvasId = originalCanvasId;
+  let textEntrySlug = searchParams?.muc;
+  if (folktaleBook) {
+    if (showPdf && !viewerCanvasId && textEntrySlug) {
+      const pdfPage = getEntryBySlug(folktaleBook, textEntrySlug)?.startPdfPage;
+      if (pdfPage) {
+        const canvases = await getPdfCanvases(manifestUrl);
+        viewerCanvasId = canvases[pdfPage - 1]?.["@id"] ?? "";
+      }
+    } else if (!showPdf && !textEntrySlug && originalCanvasId) {
+      const canvases = await getPdfCanvases(manifestUrl);
+      const pdfPage =
+        canvases.findIndex((canvas) => canvas["@id"] === originalCanvasId) + 1;
+      textEntrySlug = getEntryByPdfPage(folktaleBook, pdfPage)?.muc;
+    }
+  }
 
   let collectionItemData: any = {};
   let collectionTitle = "";
@@ -469,13 +478,13 @@ const CollectionItemViewer = async ({
           >
             {!showPdf && (
               <div className="pt-4">
-                <BookReader book={folktaleBook} muc={searchParams?.muc} />
+                <BookReader book={folktaleBook} muc={textEntrySlug} />
               </div>
             )}
           </BookViews>
         ) : folktaleBook && !showPdf ? (
           <div className="pt-4">
-            <BookReader book={folktaleBook} muc={searchParams?.muc} />
+            <BookReader book={folktaleBook} muc={textEntrySlug} />
           </div>
         ) : (
           <div className={hasFolktaleViews ? "flex flex-row" : "flex flex-row mt-10"}>
