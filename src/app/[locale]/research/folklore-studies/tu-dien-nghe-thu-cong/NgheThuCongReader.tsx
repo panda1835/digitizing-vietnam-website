@@ -77,7 +77,12 @@ const MARKDOWN_COMPONENTS: Components = {
   li: ({ children }) => <p className={PROSE_CLASSES}>- {children}</p>,
 };
 
-export default function NgheThuCongReader() {
+export default function NgheThuCongReader({
+  defaultSlug = "",
+}: {
+  /** The Entry to open when the URL names none. */
+  defaultSlug?: string;
+}) {
   const t = useTranslations("Tools.folklore-studies.nghe-thu-cong");
   const router = useRouter();
   const pathname = usePathname();
@@ -88,7 +93,7 @@ export default function NgheThuCongReader() {
   const [query, setQuery] = useState("");
   const articleRef = useRef<HTMLElement>(null);
   const scrollTargetRef = useRef<string>();
-  const muc = searchParams.get("muc") ?? "";
+  const muc = searchParams.get("muc") ?? defaultSlug;
 
   useEffect(() => {
     let cancelled = false;

@@ -19,7 +19,7 @@ import { join } from "path";
 
 import { parseEntryMarkdown, type ParsedEntry } from "./parseEntryMarkdown";
 
-// Reader configuration supplied by the Collection Item page.
+// Reader configuration for a Collection Item.
 export interface BookConfig {
   /** Prefix for the loader's console messages. */
   id: string;
@@ -43,6 +43,47 @@ export interface BookConfig {
   search: "story-name-index" | "story-titles";
   /** The Book's own labels: BookReader.<messagesKey> in messages/*.json. */
   messagesKey: string;
+}
+
+const folkLiterature = "vietnamese-folk-literature";
+const ethnicGroups = "dan-toc-viet-nam-ngon-ngu-van-hoa";
+const flatBookIds = new Set([
+  "truyen-co-dan-gian-cham",
+  "truyen-co-co-ho",
+  "truyen-co-ma",
+]);
+
+export function getBookConfig(
+  collectionId: string,
+  documentId: string,
+  locale: string
+): BookConfig | undefined {
+  if (collectionId === folkLiterature && documentId === "truyen-co-tich-viet-nam") {
+    const dataFolder = "kho-tang-truyen-co-tich-viet-nam";
+    return {
+      id: dataFolder,
+      dataFolder,
+      translationFolder: locale === "en" ? `${dataFolder}-en` : undefined,
+      tocShape: "parts",
+      prefaceMuc: "loi-noi-dau",
+      search: "story-name-index",
+      messagesKey: "khoTang",
+    };
+  }
+
+  if (
+    flatBookIds.has(documentId) &&
+    (collectionId === folkLiterature || collectionId === ethnicGroups)
+  ) {
+    return {
+      id: documentId,
+      dataFolder: documentId,
+      tocShape: "flat",
+      prefaceMuc: "loi-gioi-thieu",
+      search: "story-titles",
+      messagesKey: "storyTitles",
+    };
+  }
 }
 
 const dataDir = (book: BookConfig) =>
@@ -137,6 +178,7 @@ interface TocEssay {
   title: string;
   markdown_file: string;
   footnote_count: number;
+  start_pdf_page?: number;
 }
 
 interface TocSection {
@@ -152,6 +194,7 @@ interface TocPart {
   part_title: string;
   /** Path relative to the data folder, or null. */
   introduction: string | null;
+  introduction_start_pdf_page?: number;
   sections: TocSection[];
 }
 
@@ -160,11 +203,13 @@ interface TocBibliographySection {
   section_title: string;
   /** Path relative to the data folder. */
   markdown_file: string;
+  start_pdf_page?: number;
 }
 
 interface TocBibliography {
   title: string;
   introduction: string | null;
+  introduction_start_pdf_page?: number;
   sections: TocBibliographySection[];
 }
 
@@ -218,6 +263,7 @@ const sectionEntries = (dir: string, part: TocPart, section: TocSection) => {
       title: story.title,
       hasKhaoDi: story.has_khao_di,
       footnoteCount: story.footnote_count,
+      startPdfPage: story.start_pdf_page,
     },
     mdPath: join(dir, section.folder, story.markdown_file),
   }));
@@ -229,6 +275,7 @@ const sectionEntries = (dir: string, part: TocPart, section: TocSection) => {
       number: essay.essay_number,
       title: essay.title,
       footnoteCount: essay.footnote_count,
+      startPdfPage: essay.start_pdf_page,
     },
     mdPath: join(dir, section.folder, essay.markdown_file),
   }));
@@ -352,6 +399,7 @@ const buildPartsDivisions = (
       divisionId: partDivisionId(toc.parts[0]),
       title: toc.preface.title,
       footnoteCount: toc.preface.footnote_count,
+      startPdfPage: toc.preface.start_pdf_page,
     };
     add(preface, join(dir, toc.preface.markdown_file));
   }
@@ -365,6 +413,7 @@ const buildPartsDivisions = (
             muc: `${divisionId}-loi-dan`,
             divisionId,
             title: part.part_title,
+            startPdfPage: part.introduction_start_pdf_page,
           },
           part.introduction
         )
@@ -400,6 +449,7 @@ const buildPartsDivisions = (
             muc: `${divisionId}-loi-dan`,
             divisionId,
             title: bibliography.title,
+            startPdfPage: bibliography.introduction_start_pdf_page,
           },
           bibliography.introduction
         )
@@ -413,6 +463,7 @@ const buildPartsDivisions = (
           sectionId: section.section_id,
           sectionTitle: section.section_title,
           title: section.section_title,
+          startPdfPage: section.start_pdf_page,
         },
         section.markdown_file
       )
@@ -450,6 +501,28 @@ export const getEntryBySlug = (
   const { entries, bySlug } = loadBook(book);
   const found = bySlug.get(muc);
   return found && entries[found.index];
+};
+
+export const hasPdfPageMapping = (book: BookConfig): boolean =>
+  loadBook(book).entries.some(({ startPdfPage }) => (startPdfPage ?? 0) >= 1);
+
+/** The entry whose first scan is closest to, and no later than, the given page. */
+export const getEntryByPdfPage = (
+  book: BookConfig,
+  pdfPage: number
+): Entry | undefined => {
+  let match: Entry | undefined;
+  for (const entry of loadBook(book).entries) {
+    const start = entry.startPdfPage;
+    if (
+      start !== undefined &&
+      start <= pdfPage &&
+      start >= (match?.startPdfPage ?? 1)
+    ) {
+      match = entry;
+    }
+  }
+  return match;
 };
 
 /** An Entry with its neighbours and parsed body; undefined for an unknown slug. */
