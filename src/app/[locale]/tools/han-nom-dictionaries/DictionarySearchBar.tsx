@@ -25,13 +25,10 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import localFont from "next/font/local";
-import { Noto_Serif_SC } from "next/font/google";
 
 const NomNaTong = localFont({
   src: "../../../../fonts/NomNaTongLight/NomNaTong-Regular.ttf",
 });
-
-const notoSerifSC = Noto_Serif_SC({ weight: "500", subsets: ["latin"] });
 
 function isCJKChar(char: string): boolean {
   const codePoint = char.codePointAt(0);
@@ -339,7 +336,7 @@ export default function DictionarySearchBar({
                   className={buttonClass}
                 >
                   <span
-                    className={`${notoSerifSC.className} text-xl leading-none antialiased text-white`}
+                    className={`${NomNaTong.className} text-xl leading-none antialiased text-white`}
                   >
                     部
                   </span>
