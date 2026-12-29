@@ -11,14 +11,10 @@ import { setCanvas } from "mirador/dist/es/src/state/actions";
  * @param {String} canvasId Canvas id from manifest
  */
 function insertCanvasIdIntoURL(canvasId) {
-  const searchParams = new URLSearchParams(window.location.search);
-  searchParams.set("canvasId", canvasId);
-  window.history.replaceState(
-    {},
-    "",
-    `${window.location.pathname}?${searchParams.toString()}`
-  );
-  window.dispatchEvent(new PopStateEvent("popstate")); // manually trigger popstate event
+  const url = new URL(window.location.href);
+  if (url.searchParams.get("canvasId") === canvasId) return;
+  url.searchParams.set("canvasId", canvasId);
+  window.history.replaceState(null, "", url);
 }
 
 /**
@@ -26,7 +22,7 @@ function insertCanvasIdIntoURL(canvasId) {
  * This will run on first load, and works in conjunction with a canvasId initialisation option
  * @param {Object} action Payload object
  */
-function* onCanvasChange(action) {
+function* onCanvasChange(shouldSync, action) {
   const { canvasId, windowId } = action;
   const windowIds = yield select(getWindowIds);
 
@@ -41,20 +37,25 @@ function* onCanvasChange(action) {
 
   if (!targetCanvas) {
     const availableCanvases = yield select(getCanvases, { windowId });
-    yield put(setCanvas(windowId, availableCanvases[0].id));
+    if (availableCanvases.length) {
+      yield put(setCanvas(windowId, availableCanvases[0].id));
+    }
+    return;
   }
 
   // Update the URL
-  insertCanvasIdIntoURL(action.canvasId);
+  if (shouldSync()) insertCanvasIdIntoURL(canvasId);
 }
 
-const rootSaga = function* () {
-  yield takeEvery("mirador/SET_CANVAS", onCanvasChange);
-};
+export function createMiradorURLSyncPlugin(shouldSync = () => true) {
+  return {
+    component: () => null,
+    mode: "add",
+    saga: function* () {
+      yield takeEvery("mirador/SET_CANVAS", onCanvasChange, shouldSync);
+    },
+    target: "Window",
+  };
+}
 
-export default {
-  component: () => null, // No UI component
-  mode: "add",
-  saga: rootSaga,
-  target: "Window",
-};
+export default createMiradorURLSyncPlugin();
